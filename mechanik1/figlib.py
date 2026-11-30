@@ -50,8 +50,10 @@ class Fig:
         ln, = s.ax.plot(pts[:, 0], pts[:, 1], color=c, lw=lw, zorder=z, solid_joinstyle="round")
         if dash: ln.set_dashes(dash)
     def guide(s, p, q, c=GREY, lw=0.6): s.line(p, q, c=c, lw=lw, dash=(4, 3), z=1)
-    def poly(s, pts, fc=LIGHT, ec=INK, lw=0.9, z=1, alpha=1):
-        s.ax.add_patch(Polygon(np.array(pts, float), closed=True, fc=fc, ec=ec, lw=lw, zorder=z, joinstyle="round", alpha=alpha))
+    def poly(s, pts, fc=LIGHT, ec=INK, lw=0.9, z=1, alpha=1, dash=None):
+        p = Polygon(np.array(pts, float), closed=True, fc=fc, ec=ec, lw=lw, zorder=z, joinstyle="round", alpha=alpha)
+        if dash: p.set_linestyle((0, dash))
+        s.ax.add_patch(p)
     def circle(s, c, r, fc=LIGHT, ec=INK, lw=0.9, z=1, dash=None):
         p = Circle(c, r, fc=fc, ec=ec, lw=lw, zorder=z)
         if dash: p.set_linestyle((0, dash))
@@ -132,6 +134,24 @@ class Fig:
     def angle(s, c, r, a0, a1, label=None, col=INK, **k): s.arc(c, r, a0, a1, col=col, lw=0.7, label=label, **k)
     def moment(s, c, r, a0=210, a1=-30, col=M, label=None, lr=None):
         s.arc(c, r, a0, a1, col=col, lw=1.3, arrow=True, label=label, lr=lr)
+
+
+    def mvec(s, p, q, c=M, lw=1.5, dash=None, z=5):
+        """Momentvektor: Pfeil mit Doppelspitze."""
+        p, q = np.array(p, float), np.array(q, float); u = unit(q - p); hl = 0.17 + 0.055 * lw
+        s.arrow(p, q, c=c, lw=lw, dash=dash, z=z)
+        s.head(q - u * hl * 0.75, u, c=c, hl=hl, z=z)
+    def ell(s, o, c3, r, a0, a1, plane="xy", col=INK, lw=0.9, dash=None, arrow=False, z=4, n=80):
+        """Kreisbogen im Raum (schiefe Projektion), Mittelpunkt c3, Radius r, Winkel in Grad."""
+        t = np.linspace(rad(a0), rad(a1), n); c3 = np.array(c3, float)
+        if plane == "xy": pts3 = [c3 + r * np.array([np.cos(a), np.sin(a), 0]) for a in t]
+        elif plane == "yz": pts3 = [c3 + r * np.array([0, np.cos(a), np.sin(a)]) for a in t]
+        else: pts3 = [c3 + r * np.array([np.cos(a), 0, np.sin(a)]) for a in t]
+        pts = np.array([s.proj(o, *q) for q in pts3])
+        if arrow:
+            s.path(pts[:-4], c=col, lw=lw, dash=dash, z=z); s.head(pts[-1], pts[-1] - pts[-5], c=col, hl=0.17 + 0.055 * lw, z=z)
+        else: s.path(pts, c=col, lw=lw, dash=dash, z=z)
+        return pts
 
     # ---------- Konstruktionselemente ----------
     def hatch(s, p, q, side=-1, step=0.2, ln=0.22, c=GREY, lw=0.6, edge=True):

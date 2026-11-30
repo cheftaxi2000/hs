@@ -41,6 +41,8 @@ Hängt $vr$ über eine Zwischengröße $s$ von der Zeit ab, $t |-> s(t)$ und $s 
 #merke[
   Ein Vektor kann sich auf zwei Arten ändern: Er kann *länger oder kürzer* werden, und er kann sich *drehen*. Die Ableitung erfasst beides. Insbesondere hat ein Vektor konstanter _Länge_ im Allgemeinen nicht die Ableitung null.
 ]
+#fg("k02_aendern", [Die zwei Arten, wie sich ein Vektor ändert. Links wird er nur länger, die Änderung $Delta vr$ liegt in seiner Richtung. In der Mitte dreht er sich nur, seine Spitze läuft auf einem Kreis, und für kleine $Delta t$ steht $Delta vr$ senkrecht auf $vr$. Rechts beides zugleich.])
+
 
 == Schnelligkeit und Geschwindigkeit
 
@@ -69,6 +71,8 @@ Genau diese fehlende Richtungsinformation holen wir uns jetzt. Die Schnelligkeit
 #intu[
   Die Schnelligkeit ist das, was der Tacho zeigt: eine Zahl. Die Geschwindigkeit ist Tacho _und_ Kompass zusammen: wie schnell und wohin. Ein Auto, das mit konstant 50 km/h im Kreisverkehr fährt, hat konstante Schnelligkeit, aber seine Geschwindigkeit ändert sich ständig, weil sich die Richtung ändert.
 ]
+#fg("k02_kreisverkehr", [Ein Auto fährt mit konstant 50 km/h im Kreisverkehr. Die Geschwindigkeitspfeile sind überall gleich lang (gleiche Schnelligkeit), zeigen aber in verschiedene Richtungen. Rechts dieselben vier Pfeile vom selben Punkt aus gezeichnet: Die Geschwindigkeit ändert sich, obwohl der Tacho dasselbe anzeigt.])
+
 
 == Zusammenhang mit dem Ortsvektor
 
@@ -142,6 +146,8 @@ Für $vr = r ve_r$ gilt $dot(vr) = dot(r) ve_r + r dot(ve)_r$. Den Einheitsvekto
 Der Faktor $sin theta$ erscheint, weil der Breitenkreis, auf dem sich $psi$ ändert, den Radius $r sin theta$ hat. Damit ist
 #gl($ vv = dot(r) ve_r + r dot(theta) ve_theta + r sin theta thin dot(psi) ve_psi. $)
 
+#fg("k02_sphaer", [Die sphärische Basis im Punkt $M$. $ve_r$ zeigt vom Ursprung weg, $ve_theta$ längs des Meridians nach unten, $ve_psi$ längs des Breitenkreises. Der Breitenkreis durch $M$ hat den Radius $r sin theta$ (rot gestrichelt), deshalb steht dieser Faktor vor $dot(psi)$.])
+
 #bsp[Achsenspitze des Kreisels][
   Zu $r = R$, $theta = pi\/6 + theta_0 sin(Omega_1 t)$, $psi = Omega_2 t$ (Beispiel aus Kapitel 1) gehört
   $ vv = R theta_0 Omega_1 cos(Omega_1 t) ve_theta + R Omega_2 sin[pi\/6 + theta_0 sin(Omega_1 t)] ve_psi. $
@@ -171,6 +177,8 @@ $ vv = dot(phi) ve_z times vr. $
 #intu[
   Das Kreuzprodukt schneidet automatisch den Anteil von $vr$ weg, der parallel zur Achse liegt (dort ist es null), und lässt nur den Abstand von der Achse übrig. Deshalb ist es egal, welchen Achsenpunkt man als Ursprung nimmt. Und weil das Kreuzprodukt senkrecht auf beiden Faktoren steht, ist $vv$ automatisch tangential zum Kreis. Die Formel $vv = vom times vr$ enthält also die ganze Geometrie der Kreisbewegung.
 ]
+#fg("k02_achspunkt", [Warum der Achsenpunkt egal ist. Die Vektoren $vr$ (von $O$ aus) und $vr'$ (von $O'$ aus) zeigen beide auf $M$ und unterscheiden sich nur um ein Stück längs der Achse. Das Kreuzprodukt mit $vom$ macht dieses Stück zu null. Übrig bleibt nur der Abstand $R$ (rot gestrichelt), und $vv$ ist tangential zum Kreis.])
+
 
 #fehler[
   - $dot(ve)_rho$ vergessen und $vv = dot(rho) ve_rho + dot(z) ve_z$ schreiben. Der Term $rho dot(phi) ve_phi$ entsteht genau aus der Drehung von $ve_rho$.
