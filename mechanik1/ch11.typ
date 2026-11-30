@@ -17,6 +17,8 @@ Fachwerke sind Tragwerke aus Stäben, die in *Knoten* verbunden sind: Brücken, 
 
 Diese Voraussetzungen idealisieren die Wirklichkeit: Echte Knoten sind oft geschweißt oder genietet und übertragen auch ein wenig Biegemoment, und Stäbe haben Eigengewicht. Für die Frage «Welche Kräfte tragen die Stäbe?» ist das Modell aber meist genau genug.
 
+#fg("k11_ideal", [Links ein wirklicher Knoten: Die Stäbe sind mit Nieten an ein Knotenblech angeschlossen. Rechts das Modell des idealen Fachwerks: gerade, gewichtslose Stäbe, die sich in einem reibungsfreien Gelenk treffen.])
+
 Die Verbindungsstellen der Stäbe und die Lager heißen *Knoten*. Sie können als Gelenke, durch Verschweißen oder durch kleinere Platten mit Nieten ausgeführt sein. Das Modell des idealen Fachwerks nimmt an, dass die Knoten so «weich» sind, dass sie als reibungsfreie Gelenke gelten, dass die Stäbe so leicht sind, dass man ihre Gewichte gegen die übrigen Lasten vernachlässigen darf, und dass alle Lasten nur in den Knoten angreifen. Das idealisiert die Wirklichkeit stark, liefert aber als erste Abschätzung der Haupteinflüsse brauchbare Ergebnisse.
 
 Schneidet man einen einzelnen Stab frei, greifen an ihm nur zwei Kräfte an, je eine an jedem Ende. Nach Kapitel 6 können zwei Kräfte nur im Gleichgewicht sein, wenn sie auf derselben Wirkungslinie liegen, also auf der Stabachse:
@@ -46,6 +48,8 @@ $u = 0$ ist notwendig für statische Bestimmtheit (aber wie in Kapitel 10 nicht 
 Die Herleitung nochmals ausgeschrieben: Jeder Stab ist eine Pendelstütze und bringt genau eine Unbekannte, die Stabkraft; dazu kommen $r$ Lagerkraftkomponenten, also $n = s + r$ Unbekannte. Jeder Knoten liefert zwei Komponentenbedingungen, also $m = 2k$ Gleichungen. Damit $u = n - m = s + r - 2k$. Die Bedingung $u = 0$ ist notwendig, aber nicht hinreichend (eine ungünstige äußere Lagerung, zum Beispiel mit Wirkungslinien durch einen Punkt, kann das System trotzdem beweglich machen). Beispiele: Ein Fachwerk mit $s = 9$ Stäben, $k = 5$ Knoten und $r = 3$ hat $u = 9 + 3 - 10 = 2$: es ist innerlich zweifach unbestimmt, aber statisch bestimmt gelagert. Eines mit $s = 7$, $k = 5$ und $r = 4$ hat $u = 7 + 4 - 10 = 1$: innerlich bestimmt, aber äußerlich einfach unbestimmt gelagert. Im Raum liefert jeder Knoten drei Gleichungen: $u = s + r - 3k$.
 
 Das Grundbauelement ist das *Dreieck*: die einfachste in sich unverschiebliche Stabfigur (ein Viereck aus Stäben ist ein Mechanismus). Jeder weitere Knoten, der mit zwei neuen Stäben an bestehende Knoten angeschlossen wird, erhält die Bestimmtheit.
+
+#fg("k11_dreieck", [Links: Ein Dreieck aus drei gelenkig verbundenen Stäben kann seine Form nicht ändern, denn drei Seitenlängen legen ein Dreieck fest. Mitte: Ein Viereck kann es; schon eine kleine Kraft klappt es zu einem Parallelogramm zusammen (gestrichelt). Rechts: Eine Diagonale teilt es in zwei Dreiecke und macht es steif.])
 
 == Knotengleichgewicht
 
@@ -86,6 +90,8 @@ Stäbe mit $S = 0$ heißen *Nullstäbe*. Man findet sie oft ohne Rechnung:
 - *Belasteter Knoten mit zwei Stäben*, Last in Richtung des einen Stabs: Der andere ist ein Nullstab.
 Nullstäbe sind nicht überflüssig. Sie halten die Knoten fest, verhindern Beweglichkeit bei anderen Lasten und verkürzen die Knicklänge gedrückter Stäbe.
 
+#fg("k11_nullstab", [Die drei Regeln für Nullstäbe (gestrichelt, «0»). Links: Zwei Stäbe, die nicht in einer Linie liegen, können sich ohne Last nicht gegenseitig im Gleichgewicht halten. Mitte: Die beiden Stäbe in einer Linie gleichen sich aus; quer dazu hat nur der dritte Stab einen Anteil, also muss er null sein. Rechts: Die Last wird vom Stab in ihrer Richtung allein aufgenommen.])
+
 == Dreikräfteschnitt (Ritter-Schnitt)
 
 Will man nur einzelne Stabkräfte, ist es mühsam, sich Knoten für Knoten vorzuarbeiten. Schneller ist ein Schnitt durch das ganze Fachwerk.
@@ -115,6 +121,8 @@ Entfernt man den Stab mit der gesuchten Kraft und ersetzt ihn durch die beiden K
   Leistungen: $S_6$ zieht $D$ nach rechts und $E$ nach links, $F$ nach unten in $C$:
   $ tilde(PP) = S_6 (-tilde(omega) a) + (-S_6)(tilde(omega) a) + (-F)(2 a tilde(omega)) = 0 quad => quad S_6 = -F. $
 ]
+#fg("k11_pdvl", [Das Beispielfachwerk ohne Stab 6. Es wird zu einem Mechanismus: Das linke Dreieck dreht um $A$, das rechte um $B$, und beide teilen sich den Knoten $C$. Blau die virtuellen Geschwindigkeiten der Knoten, an denen Kräfte angreifen. Die Stabkraft $S_6$ zieht an $D$ und $E$ (als Zug angenommen); das Ergebnis $S_6 = -F$ heißt Druck.])
+
 
 Beim Wählen des virtuellen Zustands achtet man darauf, dass er den Satz der projizierten Geschwindigkeiten _am entfernten Stab verletzt_ und sonst mit allen übrigen Bindungen (inneren und äußeren) verträglich ist. Dann erscheinen bei reibungsfreien Bindungen keine überflüssigen Unbekannten: Auch die Lagerkräfte tragen nichts bei und müssen für die gesuchte Stabkraft gar nicht berechnet werden. Der Zustand ist ein wirklicher Bewegungszustand des Mechanismus, deshalb kann man die Tildes zur Vereinfachung weglassen.
 

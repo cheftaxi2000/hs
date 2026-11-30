@@ -236,6 +236,10 @@ class Fig:
     def save(s, name):
         W, H = s.fit()
         if W > s.w + 0.01 or H > s.h + 0.01: print(f"  fit {name}: {s.w:.1f}x{s.h:.1f} -> {W:.2f}x{H:.2f}")
-        s.fig.savefig(os.path.join(OUT, name + ".svg"), format="svg", transparent=True)
+        fn = os.path.join(OUT, name + ".svg")
+        s.fig.savefig(fn, format="svg", transparent=True)
+        import re
+        t = re.sub(r"(-?\d+\.\d{3,})", lambda m: f"{float(m.group(1)):.2f}".rstrip("0").rstrip("."), open(fn).read())
+        open(fn, "w").write(re.sub(r"\n\s*(L|C|M|Q|z)", r" \1", t))
         s.fig.savefig(os.path.join(PNG, name + ".png"), dpi=220, facecolor="white")
         plt.close(s.fig)
