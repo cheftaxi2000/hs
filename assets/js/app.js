@@ -3,7 +3,7 @@ import { openFeedback } from './feedback.js';
 
 /* the five scripts, with the PDFs that live next to their sources in this repository */
 const SUBJECTS = [
-  { group: 'Mechanik 1', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 139, size: '7.2 MB', lang: 'Deutsch',
+  { group: 'Mechanik 1', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 159, size: '11.7 MB', lang: 'Deutsch',
     desc: 'Kinematik des Punktes und des starren Körpers, Kräfte und Momente, Statik, Fachwerke, Reibung, Seile, Beanspruchung.' },
   { group: 'Analysis 1', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 110, size: '4.9 MB', lang: 'Deutsch',
     desc: 'Folgen und Funktionen, Differentialrechnung, komplexe Zahlen, Integralrechnung, Reihen und Taylor.' },
