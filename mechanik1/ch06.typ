@@ -17,8 +17,10 @@ Der Gedanke ist uns schon aus Kapitel 5 vertraut. Dort haben wir gesehen, dass d
 Das ist eine Definition über das, was die Kräfte _leisten_, nicht über ihr Aussehen. Zwei Kräftegruppen dürfen ganz verschieden aussehen (andere Anzahl, andere Angriffspunkte) und sind trotzdem äquivalent, wenn der starre Körper sie nicht unterscheiden kann. Der Test ist einfach, weil wir die Leistung am starren Körper schon kennen: $PP = vv_O dot.c vR + vom dot.c vM_O$.
 
 #bsp[Zwei Kräfte auf einem Balkenstück][
-  Zwei Kräfte mit demselben Vektor $vF$ greifen an den Punkten $A_1$ und $A_2$ eines Balkenstücks an. Die Einzelkraft $2 vF$ in der Mitte zwischen $A_1$ und $A_2$ ist ihnen statisch äquivalent: Ihre Leistung stimmt bei jeder Starrkörperbewegung überein (nach der Formel $PP = vv_O dot.c vR + vom dot.c vM_O$). Ersetzt man dagegen die zweite Kraft durch $2 vF$ in $A_2$, so haben die beiden Gruppen zwar bei einer Drehung um das Ende $P$ des Stücks dieselbe Leistung, aber nicht bei jeder Bewegung. Sie sind nicht äquivalent.
+  Zwei Kräfte mit demselben Vektor $vF$ greifen an den Punkten $A_1$ und $A_2$ eines Balkenstücks an. Die Einzelkraft $2 vF$ in der Mitte zwischen $A_1$ und $A_2$ ist ihnen statisch äquivalent: Ihre Leistung stimmt bei jeder Starrkörperbewegung überein (nach der Formel $PP = vv_O dot.c vR + vom dot.c vM_O$). Ersetzt man dagegen beide Kräfte durch $2 vF$ in $A_2$, so haben die beiden Gruppen zwar bei jeder Translation dieselbe Leistung (gleiche Resultierende), aber nicht bei einer Drehung um das Ende $P$ des Stücks. Sie sind nicht äquivalent.
 ]
+#fg("k06_aequiv", [Der Test «gleiche Leistung bei jeder Starrkörperbewegung» am Balkenstück, hier mit einer Drehung um das Ende $P$. Die (blauen) Geschwindigkeiten wachsen linear mit dem Abstand von $P$. Links und Mitte ist die Leistung gleich, weil $2 vF$ in der Mitte genau den mittleren Abstand hat. Rechts sitzt $2 vF$ zu weit außen: Bei der Drehung leistet es mehr. Diese Gruppe ist nicht äquivalent, obwohl die Resultierende stimmt.])
+
 
 #intu[
   Hinter der Definition stecken physikalische Ideen. In der Statik betrachtet man Kräftegruppen an ruhenden Körpern, deren Verformbarkeit man vernachlässigt. Setzt sich der erstarrte Körper aus irgendeinem Grund (zum Beispiel wegen Stabilitätsverlust) in Bewegung, ist es naheliegend, nur solche Kräftegruppen gleichwertig zu nennen, die bei _allen_ denkbaren Starrkörperbewegungen im nächsten Augenblick gleich viel Energie pro Zeit zuführen (Antrieb) oder entziehen (Widerstand). Statische Äquivalenz ist also eine augenblickliche _energetische_ Gleichwertigkeit.
@@ -47,7 +49,11 @@ Das ist eine Definition über das, was die Kräfte _leisten_, nicht über ihr Au
 
 Graphisch bildet man die Resultierende, indem man die Kraftpfeile aneinanderhängt (_Kräftepolygon_, Parallelogrammregel für zwei Kräfte); die Resultierende ist der Pfeil vom Anfang des ersten zum Ende des letzten.
 
-Ein Beispiel für kontinuierliche Verteilungen: Ein Massenpunkt $M$ liege im Mittelpunkt eines halbkreisförmigen Drahtes vom Radius $r$ und ziehe ihn mit einer radial gerichteten Linienkraftdichte konstanten Betrags $f$ an. Auf das Bogenelement $r dif phi$ entfällt die Kraft $f r dif phi$, radial gerichtet. Die Komponenten der Resultierenden sind Integrale: $R_x = -f r integral cos phi dif phi = 0$, $R_y = -f r integral sin phi dif phi = -2 f r$. Die Resultierende liegt (wie man aus der Symmetrie schon sieht) in $y$-Richtung, ihr Betrag ist die Kraftdichte mal die Länge $2 r$ der Projektion des Drahtes auf die $y$-Achse.
+#fg("k06_polygon", [Die Resultierende als Kräftepolygon. Man hängt die Kraftpfeile (nur ihre Vektoren, ohne Angriffspunkte) Spitze an Fuß aneinander. $vR$ zeigt vom Anfang des ersten zur Spitze des letzten Pfeils. Wo $vR$ am Körper angreift, sagt das Polygon nicht; dafür braucht man das Moment.])
+
+Ein Beispiel für kontinuierliche Verteilungen: Ein Massenpunkt $M$ liege im Mittelpunkt eines halbkreisförmigen Drahtes vom Radius $r$ und ziehe ihn mit einer radial gerichteten Linienkraftdichte konstanten Betrags $f$ an. Auf das Bogenelement $r dif phi$ entfällt die Kraft $f r dif phi$, radial gerichtet. Die Komponenten der Resultierenden sind Integrale: $R_x = -f r integral cos phi dif phi = 0$, $R_y = -f r integral sin phi dif phi = -2 f r$. Die Resultierende liegt (wie man aus der Symmetrie schon sieht) in $y$-Richtung, ihr Betrag ist die Kraftdichte mal die Länge $2 r$ der Projektion des Drahtes auf die $x$-Achse, also auf die Richtung senkrecht zu $vR$.
+
+#fg("k06_halbkreis", [Der Draht wird überall radial zum Mittelpunkt $M$ gezogen. Zerlegt man zwei symmetrisch liegende Teilkräfte (gestrichelt), heben sich ihre waagrechten Anteile auf, die senkrechten addieren sich. Übrig bleibt $vR$ nach unten, mit dem Betrag $f$ mal $2r$.])
 
 === Das Moment einer Einzelkraft
 
@@ -77,9 +83,13 @@ Oft interessiert nicht das ganze Momentvektor, sondern nur, wie stark die Kraft 
 
 Für zwei Punkte $B, B'$ auf der Achse ist $vM_(B') = vM_B + arrow(B' B) times vF$, und der Zusatzterm steht senkrecht auf $arrow(B' B) parallel ve_zeta$, hat also die Projektion null. Das erklärt die Unabhängigkeit von $B$.
 
+#fg("k06_achsmoment", [Das Achsenmoment als «Schatten» des Momentvektors. Die Kraft ${A | vF}$ zeigt schräg aus der grauen Ebene heraus, die die Achse $zeta$ und den Punkt $A$ enthält. Ihr Moment bezüglich $B$ ist der grüne Vektor $vM_B$, bezüglich $B'$ der andere grüne Vektor $vM_(B')$. Projiziert man beide senkrecht auf die Achse (gestrichelt), erhält man zwei gleich lange dicke Strecken. Das ist $M_zeta$, und es hängt nicht davon ab, welchen Achsenpunkt man nimmt.])
+
 #satz[Wann das Achsenmoment verschwindet][
   $M_zeta = 0$ genau dann, wenn die Wirkungslinie der Kraft die Achse *schneidet* oder zu ihr *parallel* ist. Sonst ist $|M_zeta| = a |vF_perp|$ mit dem Kraftanteil $vF_perp$ senkrecht zur Achse und seinem Abstand $a$ von der Achse.
 ]
+#fg("k06_achstuer", [Der Satz an einer Tür mit der Scharnierachse $zeta$. Links: Kraft parallel zur Achse, die Tür dreht nicht. Mitte: Die Wirkungslinie zielt auf die Achse und schneidet sie (roter Punkt), die Tür dreht nicht. Rechts: Die Kraft zeigt quer zur Achse und an ihr vorbei, tangential zum Bogen, den die Klinke beim Öffnen beschreibt. Nur sie dreht die Tür, mit $M_zeta = a F$. Eine beliebige Kraft zerlegt man in diese drei Anteile; nur der dritte zählt.])
+
 
 #intu[
   Eine Tür dreht um ihre Scharnierachse. Drückst du in Richtung der Scharniere (die Wirkungslinie trifft die Achse) oder ziehst du die Tür nach oben (parallel zur Achse), bewegt sie sich nicht. Nur der Anteil, der quer zur Achse an ihr vorbeizielt, dreht. Daraus folgt eine Regel, die in räumlichen Aufgaben viel Arbeit spart: Wähle Momentenachsen, die möglichst viele unbekannte Kräfte schneiden. Deren Momente fallen dann aus der Gleichung.
@@ -114,6 +124,8 @@ also
 
 *Das Grundverfahren der graphischen Statik.* Zwei Kräfte in einer Ebene, deren Wirkungslinien sich in $S$ schneiden, kann man längs ihrer Wirkungslinien nach $S$ verschieben, dort nach der Parallelogrammregel addieren und die Summe wieder längs ihrer eigenen Wirkungslinie an einen beliebigen Punkt schieben. So reduziert man ebene Kräftegruppen geometrisch zu einer Einzelkraft. Das war früher ein Standardwerkzeug der Ingenieure; heute rechnet man meist. Für zwei nicht parallele Kräfte in _verschiedenen_ Ebenen gibt es dagegen keine äquivalente Einzelkraft (denn $vR dot.c vM != 0$: es entsteht eine echte Schraube, siehe Abschnitt 6.5).
 
+#fg("k06_graphisch", [Graphische Reduktion zweier Kräfte in der Ebene. Beide Kräfte gleiten längs ihrer Wirkungslinien (grau gestrichelt) in den Schnittpunkt $S$ und werden dort nach der Parallelogrammregel addiert. Die Summe $vR$ darf anschließend längs ihrer eigenen Wirkungslinie (strichpunktiert) an jeden anderen Punkt wandern.])
+
 === Parallelverschiebung einer Kraft
 
 Eine einzelne Kraft ${A | vF}$ soll nach $B$ verschoben werden. Man fügt in $B$ die _Nullgruppe_ $vF, -vF$ hinzu (sie ändert nichts, denn ihre Resultierende und ihr Moment sind null). Dann bleiben die Kraft $vF$ in $B$ und das Kräftepaar aus der ursprünglichen Kraft in $A$ und der entgegengesetzten in $B$.
@@ -140,6 +152,8 @@ wobei $a_1, a_2$ die Abstände der Wirkungslinie von $vR$ zu den Wirkungslinien 
 
 Weil $vR = bold(0)$ ist, fällt in $vM_P = vM_O + arrow(P O) times vR$ der Zusatzterm weg. Das Moment eines Kräftepaars ist ein *freier Vektor*. Man darf ein Kräftepaar am starren Körper beliebig verschieben und in seiner Ebene drehen, und man darf $F$ und $b$ verändern, solange das Produkt $b F$ gleich bleibt. Deshalb zeichnet man ein Kräftepaar oft nur als gebogenen Pfeil mit dem Wert $M$.
 
+#fg("k06_paarfrei", [Für den starren Körper sind alle diese Kräftepaare gleich: Man darf das Paar verschieben, in seiner Ebene drehen oder halb so breit und doppelt so stark machen. Es zählen nur das Produkt $b F$ und der Drehsinn. Deshalb genügt rechts der gebogene Pfeil $M$.])
+
 #intu[
   Ein Kräftepaar ist «reine Drehwirkung». Zwei Hände am Lenkrad: Die eine zieht, die andere drückt. Das Lenkrad wird nirgendwohin geschoben, es wird nur gedreht. Ein Kräftepaar lässt sich nie durch eine einzelne Kraft ersetzen, und umgekehrt kann eine Einzelkraft nie ein reines Moment sein. Kraft und Kräftepaar sind die beiden Grundbausteine jeder Belastung.
 ]
@@ -161,6 +175,8 @@ Ist $vR = bold(0)$, so verschwindet $vM_O$ entweder für alle Bezugspunkte oder 
   - *Zwei* Kräfte sind nur dann im Gleichgewicht, wenn sie gleich groß, entgegengesetzt sind und auf *derselben Wirkungslinie* liegen.
   - *Drei* nichtparallele Kräfte in einer Ebene sind nur dann im Gleichgewicht, wenn sich ihre Wirkungslinien in *einem Punkt* schneiden und ihre Vektoren ein geschlossenes Dreieck bilden.
 ]
+#fg("k06_gleichgewicht", [Links: Zwei gleich große, entgegengesetzte Kräfte auf derselben Wirkungslinie heben sich auf. Mitte: Liegen sie versetzt, bleibt ein Kräftepaar, und der Körper würde sich drehen. Rechts: Drei Kräfte sind im Gleichgewicht, wenn ihre Wirkungslinien durch einen Punkt $S$ gehen und ihre Pfeile, aneinandergehängt, ein geschlossenes Dreieck bilden.])
+
 
 #warum[Zwei bzw. drei Kräfte][
   _Zwei Kräfte:_ $vR = bold(0)$ erzwingt $vF_2 = -vF_1$. Dann bilden sie ein Kräftepaar mit Moment $b F$; es verschwindet nur für $b = 0$, also gleiche Wirkungslinie.

@@ -35,6 +35,8 @@ Ein Körper, dessen Punkte sich beliebig gegeneinander verschieben dürfen, ist 
 
   Was daraus folgt: Sind alle _Abstände_ konstant, sind auch alle _Winkel_ konstant (ein Dreieck mit festen Seitenlängen hat feste Winkel). Der Körper behält also seine Gestalt und kann sich nur noch als Ganzes verschieben und drehen. Genau das wird sich in Kapitel 3 als große Vereinfachung erweisen.
 ]
+#fg("k01_starr", [Links ein starrer Körper zu zwei Zeiten $t_1$ und $t_2$. Er hat sich verschoben und gedreht, aber das Dreieck $P Q R$ in ihm hat dieselben Seiten $d_1, d_2, d_3$ und damit dieselben Winkel. Rechts ein verformbarer Körper (ein Schwamm), der zusammengedrückt wird: Der Abstand von $P$ und $Q$ ändert sich. Gestrichelt die Form vorher.])
+
 
 Wo der starre Körper als Modell zulässig ist, hängt von der Fragestellung ab. Für die Bahn der Erde um die Sonne ist die Erde eine starre Kugel. Für die Ausbreitung eines Erdbebens ist sie es nicht, dort ist ihre Verformbarkeit der springende Punkt. Dasselbe gilt für ein Auto: Für die Fahrt um die Kurve genügt der starre Körper, für das Verhalten bei einem Aufprall nicht.
 
@@ -45,6 +47,8 @@ Lage und Bewegung sind immer _relativ_. «Der Zug fährt mit 100 km/h» heißt: 
 #defn[Bezugskörper][
   Ein *Bezugskörper* $B$ ist ein starrer Körper, relativ zu dem Lagen und Bewegungen gemessen werden. Man denkt ihn sich in Gedanken auf den ganzen Raum ausgedehnt. Im Bezugskörper legt man einen körperfesten *Ursprung* $O$ und drei zueinander senkrechte, gerichtete Achsen $x, y, z$ fest, die ein *Rechtssystem* bilden: Zeigt der Daumen der rechten Hand in $x$-Richtung und der Zeigefinger in $y$-Richtung, so zeigt der Mittelfinger in $z$-Richtung.
 ]
+#fg("k01_bezug", [Bewegung ist relativ. Der Fahrgast ruht relativ zum Wagen und bewegt sich relativ zum Boden mit 100 km/h. Beide Aussagen sind richtig, sie beziehen sich auf verschiedene Bezugskörper. Rechts das Rechtssystem: Krümmt man die Finger der rechten Hand von der $x$- zur $y$-Achse (grüner Pfeil), zeigt der Daumen in $z$-Richtung.])
+
 
 Stell dir einen kleinen Beobachter vor, der fest mit dem Bezugskörper verbunden ist, eine Uhr trägt und zu jedem Zeitpunkt die Abstände und Winkel zu «seinen» Punkten messen kann. Was er messen kann, sind die Koordinaten. Welchen Gegenstand man als Bezugskörper nimmt, ist eine Frage der Zweckmäßigkeit: Erdboden, Motorgehäuse, Labortisch -- man wählt so, dass sich das Problem am einfachsten beschreiben lässt. Der Bezugskörper darf selbst relativ zu einem anderen Bezugskörper in Bewegung sein.
 
@@ -94,6 +98,8 @@ Aus der Zeichnung liest man die Umrechnung ab:
 #warum[Umrechnung von $(x, y)$ nach $phi$][
   Im rechtwinkligen Dreieck $O M_x M_(x y)$ sind $x = rho cos phi$ die Ankathete und $y = rho sin phi$ die Gegenkathete. Teilt man die zweite Gleichung durch die erste, kürzt sich $rho$: $tan phi = y\/x$. Aber Vorsicht: Der Tangens wiederholt sich alle $180°$. Zu $(x, y) = (1, 1)$ und $(x, y) = (-1, -1)$ gehört derselbe Wert $y\/x = 1$, aber der erste Punkt liegt bei $phi = 45°$, der zweite bei $225°$. Das Vorzeichen von $x$ und $y$ einzeln entscheidet über den Quadranten. Im Taschenrechner steht dafür meist die Funktion «atan2» oder «arg».
 ]
+#fg("k01_atan", [Die Falle beim Tangens: $(1, 1)$ und $(-1, -1)$ liegen auf derselben Geraden durch $O$ und haben denselben Quotienten $y\/x = 1$, aber die Winkel $45°$ und $225°$.])
+
 
 Zylindrische Koordinaten sind nicht ganz so eindeutig wie kartesische. Jedes Tripel $(rho, phi, z)$ legt genau eine Lage fest, aber nicht umgekehrt: Der Winkel $phi$ ist nur bis auf Vielfache von $2 pi$ bestimmt, und auf der $z$-Achse selbst ($rho = 0$) ist er überhaupt nicht definiert, denn von dort aus gibt es keine «Richtung». Solche Stellen heißen *Koordinatensingularitäten*.
 
@@ -160,6 +166,8 @@ Hält man in einem Koordinatensatz zwei Koordinaten fest und lässt nur die drit
 )
 
 In allen drei Fällen stehen die drei Koordinatenlinien in jedem Punkt *senkrecht aufeinander*. Man nennt die Koordinaten deshalb *orthogonal*. Bei kartesischen Koordinaten sind die Linien Geraden (_geradlinig_ orthogonal), bei den anderen beiden mindestens eine ein Kreis (_krummlinig_ orthogonal). Genau diese Orthogonalität macht die Basisvektoren des nächsten Abschnitts so handlich.
+
+#fg("k01_flaechen", [Links: Durch einen Punkt $M$ gehen der Zylinder $rho = "konst."$, die Halbebene $phi = "konst."$ und die Ebene $z = "konst."$ Wo sich je zwei davon schneiden, liegen die Koordinatenlinien: der radiale Strahl ($rho$-Linie, blau), der Kreis ($phi$-Linie, grün) und die Senkrechte ($z$-Linie, rot). Rechts dasselbe für sphärische Koordinaten: Kugel, Kegel und Halbebene; die Linien sind Strahl, Breitenkreis und Meridian. In $M$ stehen die drei Linien jeweils senkrecht aufeinander.])
 
 == Die vektorielle Darstellung
 

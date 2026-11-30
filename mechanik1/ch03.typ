@@ -101,6 +101,8 @@ Betrachte einen Kreiszylinder (Rad), der auf einer ruhenden Ebene rollt. Der mat
 
 Jeder Punkt $M$ bewegt sich dann auf einer Kugel mit Radius $overline(O M)$, seine Geschwindigkeit steht zu jeder Zeit senkrecht auf $arrow(O M)$. Das Beispiel ist der Spielzeugkreisel oder jede Drehbewegung eines Körpers um einen festen Punkt (Kugelgelenk).
 
+#fg("k03_kreiselung", [Kreiselung eines Spielzeugkreisels. Die Spitze $O$ bleibt in Ruhe, jeder andere Punkt $M$ läuft auf einer Kugel um $O$ (grau gestrichelt angedeutet), seine Geschwindigkeit steht senkrecht auf $arrow(O M)$. Die momentane Drehachse $O mu$ geht durch $O$, ändert aber ihre Richtung mit der Zeit.])
+
 Der Unterschied zur Rotation: Die Drehachse ist nicht mehr fest. Man kann aber zeigen (Satz von Euler), dass es zu jedem Zeitpunkt trotzdem eine Gerade $O mu$ durch $O$ gibt, deren Punkte momentan ruhen -- die *momentane Rotationsachse*. Zum Beweis betrachtet man zwei Punkte $M, N$ und die zu $vv_M, vv_N$ senkrechten Ebenen durch $O$. Ihre Schnittgerade besteht aus Punkten, deren Geschwindigkeit nach dem SdpG verschwinden muss. Dann sind die Geschwindigkeiten aller anderen Punkte nach dem SdpG proportional zu ihrem Abstand von $O mu$: Es liegt wieder $vv = vom times vr$ vor, mit
 #gl($ vom = omega ve_mu, $)
 aber jetzt mit einem Einheitsvektor $ve_mu$, dessen Richtung _zeitabhängig_ ist. $omega$ ist dann nicht mehr die Ableitung eines einzelnen Winkels, denn die kleinen Drehwinkel aufeinanderfolgender Augenblicke liegen in verschiedenen Ebenen.
@@ -138,6 +140,8 @@ Für die Rotation: Für einen beliebigen weiteren Punkt $M$ gilt $vv_M = vv_B + 
   - *1. Invariante:* Die Rotationsgeschwindigkeit $vom$ ist für alle Bezugspunkte dieselbe. Sie gehört zum Körper, nicht zu einem Punkt.
   - *2. Invariante:* Der Anteil der Geschwindigkeit in Richtung von $vom$ ist für alle Punkte gleich: $vv_omega := ((vom dot.c vv_B) / omega^2) vom$, denn $vom dot.c vv_M = vom dot.c vv_B$ (das Skalarprodukt mit $vom$ löscht den Term $vom times arrow(B M)$).
 ]
+#fg("k03_invarianten", [Die beiden Invarianten an drei Punkten $B$, $B'$, $M$ eines Körpers (räumlich gezeichnet, $zeta$ ist die Zentralachse). Jede Geschwindigkeit besteht aus einem Anteil längs $vom$, der für alle Punkte gleich ist (gestrichelt, nach rechts), und einem Drehanteil quer dazu, der mit dem Abstand von der Achse wächst und je nach Seite die Richtung wechselt. $vom$ selbst ist für alle Punkte dieselbe.])
+
 
 Beim Wechsel des Bezugspunkts ändert sich also nur der Anteil von $vv_B$ _senkrecht_ zu $vom$.
 
@@ -198,6 +202,8 @@ Die Schraube *degeneriert*, wenn $vom dot.c vv_B = 0$ ist, also $vv_omega = bold
 ]
 
 Das ist der Normalfall in den Aufgaben: ein Rad, ein Stab, ein Kolben, eine Kurbel. Alle Punkte auf einer Senkrechten zur Bewegungsebene bewegen sich gleich, es genügt also, einen _ebenen Schnitt_ des Körpers in der $x y$-Ebene zu betrachten. Seine Lage ist durch drei Zahlen bestimmt: $x_B, y_B$ eines Punktes $B$ und den Winkel $phi$ einer festen Verbindungsstrecke $B M$ gegen die $x$-Achse.
+
+#fg("k03_eben", [Links: Bei einer ebenen Bewegung bewegen sich alle parallelen Schnitte des Körpers gleich, man darf also einen einzigen Schnitt betrachten. Rechts: Die Lage dieses Schnitts ist durch drei Zahlen festgelegt, die Koordinaten $x_B, y_B$ eines Punktes und den Winkel $phi$ einer körperfesten Strecke $B M$.])
 
 Mit $vrho = rho(cos phi ve_x + sin phi ve_y)$ ($rho$ konstant) ist $dot(vrho) = dot(phi) ve_z times vrho$. Vergleich mit der Grundgleichung liefert für die Kinemate
 #gl($ vom = dot(phi) ve_z, wide vv_B = dot(x)_B ve_x + dot(y)_B ve_y perp vom. $)
@@ -264,6 +270,8 @@ Technische Mechanismen (Getriebe, Fachwerke mit entferntem Stab, Kurbeltriebe) b
 #satz[Parallelogrammregel][
   Vier gelenkig zu einem (nicht entarteten) Parallelogramm verbundene Stäbe haben gegenüberliegend jeweils gleiche Rotationsgeschwindigkeit: $vom_(A B) = vom_(C D)$ und $vom_(B C) = vom_(D A)$. Die Lage der Momentanzentren spielt dabei keine Rolle.
 ]
+#fg("k03_parallelogramm", [Gelenkparallelogramm, in $A$ gelagert. Weil gegenüberliegende Seiten immer parallel bleiben, drehen sie sich gleich schnell: $A B$ und $C D$ mit $omega_1$, $B C$ und $D A$ mit $omega_2$.])
+
 
 #warum[Beweisidee][
   Wir dürfen $A$ in Ruhe annehmen (eine Translation von $A$ addiert sich zu allen Geschwindigkeiten und ändert keine Rotation). Dann haben $B$ und $D$ die Geschwindigkeiten $a omega_1$ bzw. $b omega_4$. Die Geschwindigkeit von $C$ ist die von $B$ plus der Anteil $b omega_2$ aus der Drehung von $B C$. Der Satz der projizierten Geschwindigkeiten für $C D$ liefert: Von $vv_C$ trägt nur die Komponente $b omega_2$ bei (die andere steht senkrecht zu $C D$), und dasselbe muss in $D$ herauskommen. Aus der Geometrie des Parallelogramms folgt $omega_2 = omega_4$; analog mit dem SdpG für $B C$ folgt $omega_1 = omega_3$.
@@ -302,6 +310,8 @@ Spezialfälle: Hält man das Sonnenrad fest ($omega_1 = 0$), ist $omega = R_2 om
 Die Begriffe Polbahn lassen sich auf die Kreiselung verallgemeinern. Bei einer Kreiselung um $O$ durchläuft die momentane Rotationsachse im Raum eine Kegelfläche mit Spitze $O$, den *festen Polkegel*, und im Körper eine zweite Kegelfläche, den *beweglichen Polkegel*. Beide Kegel haben in jedem Augenblick die Momentanachse als gemeinsame Mantellinie, deren Punkte die Geschwindigkeit null haben. Die Kreiselung ist also ein Abrollen des beweglichen auf dem festen Polkegel.
 
 Ein Beispiel ist der *Kollergang* (Mühle): Ein Rad mit Radius $R$ rollt auf einer horizontalen Ebene, während sich seine horizontale Achse der Länge $L$ um die senkrechte Achse durch $O$ dreht. Die Momentanachse ist durch die beiden momentan ruhenden Punkte $O$ und den Berührungspunkt $A$ des Rades bestimmt. Die Polkegel sind gerade Kreiskegel. Die momentane Rotation lässt sich in zwei Teile zerlegen: die Drehung des Rades mit $omega_1$ um seine Achse und die Drehung der Achse mit $omega_2$ um die Senkrechte. Weil der Berührungspunkt ruht, müssen sich beide Anteile dort aufheben: $omega_1 R = omega_2 L$.
+
+#fg("k03_kollergang", [Der Kollergang in der Seitenansicht. Das Rad rollt auf dem Boden, seine Achse dreht sich um die senkrechte Welle. Momentan ruhen $O$ und der Berührungspunkt $A$, also ist $O A$ die Momentanachse. Die Winkelgeschwindigkeit $vom$ liegt auf ihr und ist die Summe aus der Eigendrehung $vom_1$ des Rades und der Drehung $vom_2$ um die Senkrechte. Grau der feste Polkegel (um die Senkrechte), grün punktiert der bewegliche (um die Radachse); er rollt auf dem festen ab.])
 
 #fehler[
   - Das Momentanzentrum für einen _festen_ Punkt halten. Es hat nur momentan die Geschwindigkeit null (und im Allgemeinen keineswegs die Beschleunigung null), und es wandert.

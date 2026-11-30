@@ -44,6 +44,8 @@ Jeder Komponente der Bindungskräfte und -momente («Bindungskomponente») entsp
 #defn[Reibungsfreie Bindung][
   In einer (unnachgiebigen) Bindung heißen Bindungskräfte parallel zu den in der Bindung erlaubten Geschwindigkeiten *Reibungskräfte*, entsprechend Bindungsmomente *Reibungsmomente*. Verschwinden sie alle, heißt die Bindung *reibungsfrei*. Eine reibungsfreie Unterlage kann also nur senkrecht zu sich selbst drücken. Reibung behandeln wir in Kapitel 12.
 ]
+#fg("k08_reibfrei", [Links eine reibungsfreie Unterlage: Sie kann nur senkrecht zu sich drücken. Rechts eine raue Unterlage: Die Kontaktkraft $vR$ hat zusätzlich einen Anteil $vF_R$ längs der Fläche, die Reibungskraft (Kapitel 12).])
+
 
 Zur Definition der Reibung: In einer Bindung (zwischen starren Körpern, unnachgiebig, ohne Antrieb) sind Bindungskräfte, die parallel zu einer zulässigen virtuellen Geschwindigkeit der Bindung stehen, Reibungskräfte. Bei einem Körper auf einer Unterlage ist die Berührung genau dann reibungsfrei, wenn die Wirkungslinie der Bindungskraft in Richtung der Flächennormalen liegt. Bei einem Gelenk in einem ebenen System, das eine Kraft mit zwei Komponenten und eventuell ein Moment $M_R$ auf den Stab ausübt, ist die virtuelle Rotation um das Gelenk zulässig; ein Moment $M_R$ wäre also ein Reibungsmoment. Virtuelle Translationen in Richtung der Kraftkomponenten sind unzulässig, diese Komponenten sind keine Reibungskräfte.
 
@@ -56,6 +58,8 @@ Zur Definition der Reibung: In einer Bindung (zwischen starren Körpern, unnachg
 Die *virtuelle Leistung* einer Kraft ist, genau wie in Kapitel 5, $tilde(PP) = vF dot.c tilde(vv)$. Für einen starren Körper mit virtueller Kinemate ${tilde(vv)_B, tilde(vom)}$ ist $tilde(PP) = tilde(vv)_B dot.c vR + tilde(vom) dot.c vM_B$.
 
 *Was zulässig heißt, hängt von den Bindungen ab.* Liegt ein Rad auf einer starren Unterlage, ist die virtuelle Geschwindigkeit des Berührungspunkts nur zulässig, wenn sie in der Tangentialebene liegt; jede andere würde die Unterlage durchdringen oder zum Abheben führen (die Bindung lösen). Bei einem starren Körper müssen die virtuellen Geschwindigkeiten außerdem dem Satz der projizierten Geschwindigkeiten genügen. Bei Mechanismen aus mehreren Körpern bestimmt man einen zulässigen virtuellen Bewegungszustand mit der Kinematik von Kapitel 3: Geben wir zum Beispiel an einem ebenen System aus zwei gelenkig verbundenen starren Stäben $A B$ und $B C$ die virtuelle Geschwindigkeit des Punkts $C$ vor (horizontal, Betrag $v$), so ist der ganze virtuelle Bewegungszustand eindeutig bestimmt: Stab $A B$ dreht um das Lager $A$, und Stab $B C$ dreht momentan um sein Momentanzentrum.
+
+#fg("k08_zulaessig", [Drei virtuelle Geschwindigkeiten $tilde(vv)$ für einen Klotz auf einer starren Unterlage. Nur die linke ist mit der Bindung verträglich. Die mittlere würde die Unterlage durchdringen, die rechte hebt den Klotz ab und löst damit die einseitige Bindung. Als gedachte Bewegung darf man trotzdem jede wählen; die rechte benutzt man gezielt, wenn man die Normalkraft $N$ ausrechnen will.])
 
 *Einseitige Bindungen.* Die Bindungskraft einer einseitigen Bindung zeigt immer gegen die «freie» Raumhälfte: Die Unterlage kann nur drücken. Ein zulässiger virtueller Bewegungszustand darf eine einseitige Bindung _nicht lösen_. Ein starrer Zylinder ist für den Kolben darin eine _vollständige_ Bindung, denn die einzig mögliche Bewegung des Kolbens (axial) löst sie nicht.
 
@@ -99,6 +103,8 @@ Bernoulli hat das PdvL stillschweigend bei der Bewegung eines physikalischen Pen
 == Der Hauptsatz der Statik
 
 Wählt man als virtuellen Bewegungszustand eine *Starrkörperbewegung des ganzen Systems* (als wäre es eingefroren), so leisten die inneren Kräfte insgesamt nichts: Sie treten paarweise als $vF, -vF$ auf, und bei einer Starrkörperbewegung heben sich ihre Leistungen auf. Übrig bleibt die Leistung der äußeren Kräfte, $tilde(PP) = tilde(vv)_O dot.c vR^((a)) + tilde(vom) dot.c vM_O^((a))$. Soll sie für _jede_ Kinemate $\{tilde(vv)_O, tilde(vom)\}$ verschwinden, so folgt:
+
+#fg("k08_innen", [Warum die inneren Kräfte beim Hauptsatz herausfallen. Im Gelenk $B$ wirken $vF$ auf den einen und $-vF$ auf den anderen Stab. Bei einer Starrkörperbewegung des ganzen Systems haben beide Seiten des Gelenks dieselbe virtuelle Geschwindigkeit $tilde(vv)$, und ihre Leistungen heben sich auf.])
 
 #satz[Hauptsatz der Statik][
   Alle *äußeren* Kräfte (einschließlich der äußeren Bindungskräfte), die auf ein materielles System in einer Ruhelage wirken, müssen notwendigerweise im Gleichgewicht sein:

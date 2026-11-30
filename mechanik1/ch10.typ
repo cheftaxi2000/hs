@@ -13,6 +13,8 @@ Schneidet man ein System an einer Verbindung auf, so werden die inneren Bindungs
 #merke[
   An einer Schnittstelle trägt man die Verbindungskräfte an beiden Teilen *entgegengesetzt gleich* ein: $B_x, B_y$ am einen Teil, $-B_x, -B_y$ am anderen. Man führt also pro Gelenk nur zwei neue Unbekannte ein, nicht vier. Für jeden freigeschnittenen starren Körper stehen dann wieder drei (eben) Gleichgewichtsbedingungen zur Verfügung.
 ]
+#fg("k10_zerlegen", [Zerlegen am Gelenk $B$. Links das System, rechts die beiden Teile. Am linken Stab wirken im Gelenk $B_x, B_y$, am rechten nach dem Reaktionsprinzip $-B_x, -B_y$. Das sind nur zwei neue Unbekannte. Mit den Lagerkräften in $A$ und $C$ hat man 6 Unbekannte und 6 Gleichungen.])
+
 
 Die Gleichungen am Gesamtsystem sind die Summe der Gleichungen an den Teilen und bringen nichts Neues, aber sie sind oft der bequemste Einstieg, weil in ihnen die Gelenkkräfte nicht vorkommen.
 
@@ -65,6 +67,8 @@ Sucht man nur _eine_ Größe, ist das PdvL oft schneller.
   $ tilde(PP) = (G L sin beta - S L cos beta) dot(tilde(beta)) = 0 quad => quad S = G tan beta. $
   Eine Gleichung, eine Unbekannte, kein Freischnitt der Einzelteile.
 ]
+#fg("k10_leiterpdvl", [Die virtuelle Bewegung der Stehleiter. Gestrichelt die in Gedanken weiter gespreizte Lage. Das Gelenk $C$ sinkt (die Last $G$ leistet positiv), die Seilenden gehen auseinander (die Seilkräfte $S$ leisten negativ), die Füße gleiten waagrecht (die Bodenkräfte $N_A, N_B$ leisten nichts). Die blauen Pfeile sind die virtuellen Geschwindigkeiten.])
+
 
 Die Verfahren im Überblick: Das PdvL betrachtet das System _ohne Zerlegung_ in der Ruhelage, führt die Lasten (und nur die gesuchten Bindungskräfte) ein, wählt einen zweckmäßigen virtuellen Bewegungszustand und löst $tilde(PP) = 0$. Zwei Faustregeln für die Wahl:
 
@@ -78,6 +82,8 @@ Beim Mechanismus mit Feder dreht man zum Beispiel $A D$ virtuell mit $dot(tilde(
   $ P = Q (a - b) / (2a). $
   Wählt man $a$ und $b$ fast gleich, kann $P$ beliebig klein gegen $Q$ werden. Der Preis: Das Seilende muss sehr weit gezogen werden, die Last hebt sich nur ein wenig. Genau das drückt der Name «Differentialflaschenzug» aus.
 ]
+#fg("k10_flaschenzug", [Der Differentialflaschenzug. Dreht die obere Doppelrolle (Radien $a$ und $b$) virtuell mit $tilde(omega)$, wird rechts Kette mit $a tilde(omega)$ hochgezogen und links mit $b tilde(omega)$ nachgelassen. Die untere Rolle steigt daher nur mit $(a - b) tilde(omega)\/2$, während das Kettenende mit $a tilde(omega)$ gezogen wird. Gleiche Leistung ergibt $P = Q (a - b)\/(2a)$.])
+
 
 #intu[
   Das PdvL ist das Hebelgesetz in allgemeiner Form: Was man an Kraft spart, muss man an Weg zulegen. Beim Flaschenzug zieht man mit kleiner Kraft, aber viel Seil, die Last hebt sich nur wenig. Leistung hinein = Leistung heraus. Kennt man bei einer Maschine das Übersetzungsverhältnis der _Geschwindigkeiten_, kennt man sofort das umgekehrte Verhältnis der _Kräfte_.

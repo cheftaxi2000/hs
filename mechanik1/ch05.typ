@@ -30,6 +30,8 @@ Eine Kraft mit $PP = 0$ heißt *momentan leistungslos*. Das ist der Fall, wenn i
 
 Zwei Beispiele für leistungslose Kräfte: Die Lorentzkraft $vF = q thin vv times vB$ auf eine bewegte Ladung im Magnetfeld steht immer senkrecht auf $vv$ (Kreuzprodukt!) und leistet nichts. Auch die Kontaktkräfte $vN$ und $-vN$ an einer reibungsfreien punktförmigen Berührung zweier aufeinander gleitender Körper sind leistungslos, denn sie stehen senkrecht auf den Geschwindigkeiten der Berührungspunkte.
 
+#fg("k05_leistungslos", [Drei leistungslose Kräfte. Links greifen Normal- und Haftkraft am Berührungspunkt $Z$ des rollenden Rades an, und $Z$ ruht gerade. Mitte: Die Fadenkraft $vS$ am Pendel steht senkrecht auf der Bahn. Rechts: Die Lorentzkraft auf eine Ladung im Magnetfeld steht immer senkrecht auf $vv$, sie lenkt die Ladung auf einen Kreis, ohne sie schneller oder langsamer zu machen.])
+
 == Leistung bei Rotation: Das Moment entsteht
 
 Eine Kraft ${A | vF}$ greife an einem Körper an, der mit der Winkelgeschwindigkeit $vom$ um eine Achse durch $O$ rotiert. Die Geschwindigkeit des Angriffspunkts ist $vv_A = vom times vr_A$ (Kapitel 3). Damit
@@ -54,6 +56,8 @@ Mit $vom = omega ve_z$ wird die Leistung bei Rotation um die $z$-Achse
 #bsp[Schraubenschlüssel][
   Der Schlüssel hat die Länge $0.25$ m, du drückst am Ende mit $100$ N. Senkrecht zum Schlüssel: $M = 100 dot 0.25 = 25$ N m. Drückst du unter $60°$ zur Schlüsselachse, so hat die Wirkungslinie den Abstand $a = 0.25 sin 60° approx 0.217$ m von der Schraube, $M approx 21.7$ N m. Längs des Schlüssels ($0°$) ist $a = 0$ und damit $M = 0$: Eine Kraft, deren Wirkungslinie durch den Bezugspunkt geht, hat dort kein Moment.
 ]
+#fg("k05_schluessel", [Der Schraubenschlüssel aus dem Beispiel, von oben. Grün der Hebelarm $a$: das Lot von der Schraube auf die Wirkungslinie (gestrichelt). Je schräger man drückt, desto kürzer wird $a$; drückt man längs des Griffs, geht die Wirkungslinie durch die Schraube und $a = 0$.])
+
 
 Die Einheit des Moments ist N m. Sie stimmt dimensionsmäßig mit der Energie überein, aber ein Moment ist eine Kraftwirkung, keine Energie (man schreibt deshalb nicht «Joule»).
 
@@ -91,6 +95,8 @@ Das ist die wichtigste Formel des ganzen ersten Teils. Sie sagt: Was eine noch s
 
   Die Leistung ist das «Skalarprodukt der Dualen». Diese Dualität wird in Kapitel 6 vollständig ausgenutzt.
 ]
+#fg("k05_dual", [Links beschreibt die Kinemate, wie sich der starre Körper bewegt, rechts beschreibt die Dyname, was die Kräfte an ihm tun, beide im selben Punkt $B$. Die Leistung paart jeweils die Partner: Geschwindigkeit mit Resultierender, Winkelgeschwindigkeit mit Moment.])
+
 
 Die Formel gilt nicht nur für zwei Kräfte. Man erweitert sie ohne Weiteres auf beliebig viele Einzelkräfte und sogar auf verteilte Flächen- und Raumkräfte (die Summen werden zu Integralen); ihre Gestalt bleibt dabei dieselbe. Sie ist der Ausgangspunkt der gesamten Statik im folgenden Teil.
 
@@ -103,6 +109,8 @@ Die Formel gilt nicht nur für zwei Kräfte. Man erweitert sie ohne Weiteres auf
 
   Beide Wege stimmen überein. Das Ergebnis ist negativ: Hebt der Arm die Last, bremst die Last den Arm. Der zweite Weg ist meist der schnellere, wenn die Geschwindigkeit des Angriffspunkts nicht schon gegeben ist.
 ]
+#fg("k05_kran", [Der Kranarm aus dem Beispiel. $vv_B$ steht senkrecht auf dem Arm, die Last $vG$ zeigt nach unten. Der Hebelarm der Last bezüglich $A$ ist die waagrechte Strecke $L cos alpha$.])
+
 
 // ALLTAG-BEGIN
 == Wo man das im Alltag und im Beruf braucht

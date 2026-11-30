@@ -18,7 +18,11 @@ Daraus folgt sofort:
 
 Wie bildet sich das *Seilpolygon*? Ein gewichtsloses Seil werde in $A$ durch die Kraft ${A | vS_0}$ gehalten. Das Seilstück $A B$ nimmt die Richtung dieser Kraft an, der Seilzug in $A B$ ist ihr Betrag. Greift in $B$ eine Last ${B | vF_1}$ an, muss am Knoten $B$ Gleichgewicht herrschen: Das Seilstück $B C$ stellt sich parallel zum negativen Summenvektor $vS_1 = -(vS_0 + vF_1)$ ein, und dessen Betrag ist der Seilzug in $B C$. Eine weitere Last ${C | vF_2}$ richtet das Stück $C D$ parallel zu $-(vS_0 + vF_1 + vF_2)$. Jede Last «knickt» das Seil also in die Richtung, die das Knotengleichgewicht verlangt.
 
+#fg("k13_polygon", [Ein gewichtsloses Seil mit zwei Lasten bildet ein Seilpolygon: Zwischen den Lasten ist es gerade. Rechts das Gleichgewicht am Knoten $B$: Die Last $vF_1$ und die beiden Seilkräfte, die in Richtung der Seilstücke ziehen, bilden ein geschlossenes Dreieck.])
+
 Den Beweis für die Rolle erhält man durch die Momentenbedingung um die Rollenachse: Betrachtet man Rolle und angrenzende Seilstücke als System, ist die Lagerkraft in der reibungsfreien Achse ohne Moment. Die Seilzüge links und rechts haben denselben Hebelarm (den Rollenradius), also müssen sie gleich groß sein, egal in welche Richtung das Seil läuft.
+
+#fg("k13_rolle", [Seil über einer reibungsfrei gelagerten Rolle. Beide Seilkräfte greifen tangential an, also beide mit dem Hebelarm $r$ bezüglich der Achse. Die Momentenbedingung verlangt $S_1 = S_2$, unabhängig davon, unter welchem Winkel das Seil abläuft.])
 
 Lässt man die Zahl der Lasten über alle Grenzen wachsen, ihre Beträge und die Abstände gegen null gehen, wird aus dem Vieleck eine Kurve, die nur noch dort Ecken hat, wo Einzelkräfte angreifen. Diesen Grenzfall (das kontinuierlich belastete Seil) behandeln wir jetzt für das Eigengewicht.
 
@@ -53,6 +57,8 @@ Die letzte Formel ist bemerkenswert einfach: Die Seilkraft in einem Punkt ist da
 
 *Folgerung aus $S = p y$.* Ein Seil, das in $B$ befestigt und in $C$ über eine kleine, reibungsfrei drehbare Rolle gelegt wird, hängt mit seinem freien Ende genau bis zur Leitlinie, der $x$-Achse. Denn am Ende ist $S = p y$ das Gewicht des freien Stücks, das von der Rolle bis zum Ende herunterhängt, und das ist gerade die Länge $y$ der Rolle über der Leitlinie.
 
+#fg("k13_leitlinie", [Die Kettenlinie mit ihrer Leitlinie (der $x$-Achse, im Abstand $a$ unter dem Scheitel $A$). Das Seil läuft in $C$ über eine kleine, reibungsfreie Rolle. Die Seilkraft dort ist $p y_C$, und genau so viel wiegt das frei hängende Stück, wenn es bis zur Leitlinie hinunterreicht.])
+
 *Aufhängen zwischen zwei Punkten.* Mit der Gleichung $y = a cosh(x\/a)$ ist die Gleichgewichtsform eines Seils gegebener Länge zwischen zwei Punkten $B, C$ noch nicht ganz gefunden, denn der Parameter $a$ und die Lage der Achsen sind unbekannt. Man schreibt $y = a cosh(x\/a)$ und $s = a sinh(x\/a)$ für beide Punkte an und nutzt, dass man die _Differenzen_ $x_C - x_B$, $y_C - y_B$ und $s_C - s_B$ (die Länge des Seils) kennt. Das ergibt Gleichungen für $a$ und die Lage der Achsen (nur numerisch lösbar).
 
 === Flach gespanntes Seil: Parabel
@@ -60,6 +66,8 @@ Die letzte Formel ist bemerkenswert einfach: Die Seilkraft in einem Punkt ist da
 Ist das Seil straff ($|x| << a$), entwickelt man $cosh$ und $sinh$ in eine Reihe:
 #gl($ y - a approx x^2 / (2a), wide s approx x + x^3 / (6 a^2). $)
 Die Kettenlinie wird zur *Parabel*. Für ein flaches Seil mit Spannweite $l$ zwischen gleich hohen Aufhängepunkten ist der Durchhang damit $f approx l^2 \/ (8a) = p l^2 \/ (8H)$. Verdoppelt man den Horizontalzug, halbiert sich der Durchhang.
+
+#fg("k13_durchhang", [Flach gespanntes Seil zwischen zwei Masten. Der Durchhang $f$ ist umgekehrt proportional zum Horizontalzug: Mit doppeltem Zug $2H$ (blau) hängt das Seil nur noch halb so tief durch. Ganz gerade wird es nie.])
 
 #bsp[Hochspannungsleitung][
   Ein Leiterseil mit $p = 20$ N/m hängt zwischen zwei Masten im Abstand $l = 300$ m mit einem Horizontalzug von $H = 20$ kN. Durchhang: $f approx p l^2\/(8H) = 20 dot 300^2\/(8 dot 20000) approx 11.3$ m. Die größte Seilkraft liegt an den Masten: $S = p y = H cosh(l\/(2a))$ mit $a = H\/p = 1000$ m, also $S approx H(1 + (l\/2a)^2\/2) = 20000 dot (1 + 0.0113) approx 20.2$ kN.
@@ -87,6 +95,8 @@ Ein Hinweis zur Annahme: Das Modell vernachlässigt die Biegesteifigkeit des Sei
 #intu[
   Jedes Stück Umschlingung vervielfacht die Haltekraft um denselben Faktor, wie Zinseszins. Bei $mu_0 = 0.3$ ergibt eine halbe Umschlingung den Faktor $e^(0.3 pi) approx 2.6$, eine ganze $6.6$, zwei ganze $43$, drei ganze $286$. Deshalb kann ein Matrose ein Schiff halten, indem er das Tau ein paar Mal um den Poller legt. Der Radius des Pollers spielt keine Rolle, nur der Winkel.
 ]
+#fg("k13_poller", [Links: Das Tau ist mehrmals um den Poller geschlungen. Eine kleine Kraft $S_1$ von Hand hält eine große Kraft $S_2$ vom Schiff. Rechts der Haltefaktor $e^(mu_0 alpha)$ für $mu_0 = 0.3$ bei einer halben bis drei Umschlingungen (logarithmische Skala): Jede weitere Umschlingung multipliziert ihn mit demselben Faktor $6.6$.])
+
 
 #bsp[Schiff am Poller][
   Schiffe werden an Land festgehalten, indem man das Tau mehrmals um einen kurzen Poller schlingt. Weil der Umschlingungswinkel sehr groß ist, genügt eine kleine Kraft $S_1$, die schon die Haftreibung des Seilendes am Boden (oder die Hand des Matrosen) liefert, um eine große Kraft $S_2$ am anderen Ende auszuhalten. Schon bei einer fünffachen Umschlingung ($alpha = 10 pi$) und $mu = 0.4$ ist $S_2\/S_1 = e^(0.4 dot 10 pi) = e^(4 pi) approx 2.9 dot 10^5$. Eine Hand mit 100 N hält damit rechnerisch 29 Millionen Newton, die Reibung gibt also praktisch beliebig viel Haltekraft her.

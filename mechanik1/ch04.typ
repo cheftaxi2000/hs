@@ -20,6 +20,8 @@ Kräfte treten in der Natur und in der Technik als Ursache von zwei Arten von Wi
 #intu[
   Warum reicht ein Vektor nicht? Probiere es mit einer Tür. Drückst du mit der Kraft $vF$ an der Klinke, geht sie leicht auf. Drückst du mit demselben Vektor direkt neben dem Scharnier, bewegt sich kaum etwas. Derselbe Betrag und dieselbe Richtung, aber eine völlig andere Wirkung: Der Ort, an dem die Kraft angreift, gehört zur Kraft. Deshalb schreiben wir ${A | vF}$ und nicht einfach $vF$.
 ]
+#fg("k04_tuer", [Eine Tür von oben gesehen, links das Scharnier. Dieselbe Kraft $vF$ öffnet die Tür, wenn sie an der Klinke angreift (großer Hebelarm $a$), und bewegt sie kaum, wenn sie neben dem Scharnier angreift. Der Angriffspunkt gehört zur Kraft.])
+
 
 Die Kraft ist also ein _Modellbegriff_: Sie wird als Ursache messbarer Phänomene definiert, als Wechselwirkung, die ein materielles System in Bewegung setzt, verformt oder einen vorhandenen Bewegungs- oder Verformungszustand ändert. Beispiele sind die Fallbewegung eines Gegenstands, die beschleunigte Drehung eines Turbinenrads unter dem Druck des Dampfes, die Gestaltänderung einer Stahlkugel im Kugellager oder die Durchbiegung einer Brücke unter den darauf fahrenden Fahrzeugen.
 
@@ -47,6 +49,8 @@ Auf makroskopischer Ebene (ohne Moleküle zu betrachten) unterscheidet man zwei 
 
 Beispiele für Fernkräfte: die Gravitation zwischen Sonne und Planeten, die elektromagnetischen Kräfte zwischen geladenen Teilchen, die induktiven Kräfte zwischen Stator und Rotor eines Elektromotors. Beispiele für Kontaktkräfte: die Kräfte zwischen Kugel und Ring im Kugellager, zwischen Dampf und Turbinenschaufel, zwischen Last und Träger und zwischen Träger und Stützen. Das Gewicht der Last ist dagegen eine Fernkraft (Gravitation). Berühren sich zwei Körper nicht mehr, verschwinden auch die Kontaktkräfte; Fernkräfte bleiben.
 
+#fg("k04_fernkontakt", [Links eine Fernkraft: Das Gewicht greift an jedem Volumenelement des Körpers an, ohne dass etwas ihn berührt. Rechts eine Kontaktkraft: Die Unterlage drückt nur dort, wo sie den Körper berührt, verteilt über die Berührungsfläche.])
+
 Zu den Einheiten: Das SI-Einheitensystem (auch MKS-System) geht von der Masse als dritter Grunddimension aus, neben Länge und Zeit. Die Einheit der Masse ist das Kilogramm (ursprünglich die Masse eines Liters Wasser), daneben Tonne und Gramm. Das ältere CGS-System verwendet Gramm und Zentimeter und kommt in manchen Publikationen noch vor; es unterscheidet sich nur durch die kleineren Einheiten.
 
 Kräfte, die von außen vorgegeben sind (Gewichte, Nutzlasten, Wind, Schnee), heißen *Lasten*. Kräfte, die sich erst als Antwort auf diese Lasten an Stützen, Lagern und Verbindungen einstellen, heißen *Reaktionen*, später *Bindungskräfte* oder *Lagerkräfte*. Eine wichtige Lektion der Statik ist, dass man die Lasten kennt und die Reaktionen ausrechnet.
@@ -65,6 +69,8 @@ Zwei Präzisierungen gehören zum Prinzip.
 *Wer ist wer?* Bei Kontaktkräften haben Kraft und Gegenkraft im Moment der Berührung denselben _geometrischen_ Angriffspunkt, den Berührungspunkt. Trotzdem sind es zwei verschiedene _materielle_ Punkte $A_1, A_2$, die zu verschiedenen Systemen gehören. Bezeichne sie deshalb verschieden, das verhindert Denkfehler beim Freischneiden.
 
 *Zusatzpostulat für Fernkräfte.* Bei Fernkräften liegen die Wirkungslinien von Kraft und Gegenkraft auf der Verbindungsgeraden von $A_1$ und $A_2$. Das schließt aus, dass Kraft und Gegenkraft zwar entgegengesetzte Vektoren haben, aber auf zwei parallelen, seitlich versetzten Wirkungslinien liegen. Solche zwei Kräfte würden ein Kräftepaar bilden (Kapitel 6) und zwei Körper ohne äußere Ursache in Drehung versetzen.
+
+#fg("k04_postulat", [Links: Kraft und Gegenkraft liegen auf der Verbindungsgeraden von $A_1$ und $A_2$. Rechts der Fall, den das Zusatzpostulat ausschließt: gleich große, entgegengesetzte Kräfte auf parallelen, versetzten Linien. Sie würden beide Körper ohne äußere Ursache in Drehung versetzen.])
 
 Beachte schließlich: Die in der Dynamik später auftretenden _Trägheitskräfte_ haben keine Reaktionen. Sie entsprechen keiner physikalischen Wechselwirkung und sind nur mathematische Hilfsvorstellungen («scheinbare Kräfte»).
 
@@ -101,6 +107,8 @@ Eine «Einzelkraft» in einem einzigen Punkt ist immer eine Idealisierung. Eine 
   - Die *Raumkraftdichte* $vf$ ist die Fernkraft je Volumeneinheit. Auf ein Volumenelement $dif V$ wirkt $dif vF = vf dif V$. Einheit N/m³. Beispiel: das Eigengewicht, $vf = gamma ve_g$ mit dem spezifischen Gewicht $gamma = rho g$.
   - Die *Linienkraftdichte* $vq$ ist die Kraft je Längeneinheit für Körper, die man als eindimensional modelliert (Balken, Draht). Auf ein Längenelement $dif x$ wirkt $dif vF = vq dif x$. Einheit N/m. Beispiel: Eigengewicht eines Balkens, Schneelast auf einem Träger.
 ]
+#fg("k04_staumauer", [Links eine Flächenkraftdichte: Der Wasserdruck steht senkrecht auf der Mauer und wächst linear mit der Tiefe $h$. Auf das Flächenstück $dif A$ wirkt die Kraft $p dif A$. Rechts eine Raumkraftdichte: Jedes Volumenelement $dif V$ trägt sein eigenes Gewicht $vf dif V$. (Die Linienkraftdichte am Balken zeigt die Abbildung weiter unten.)])
+
 
 Etwas genauer: Die Kontaktkräfte sind auf einer endlichen Fläche verteilt (_Flächenkräfte_), die Fernkräfte auf einem endlichen Raumteil (_Raumkräfte_). Betrachtet man den Körper als Kontinuum, gibt es unendlich viele Angriffspunkte. Wird das Flächenstück $Delta A$ kleiner, muss auch die zugehörige Kraft $Delta vF$ gegen null gehen, sonst wäre die Gesamtwirkung unendlich. Der Quotient bleibt endlich, und das ist die Dichte:
 $ vs = lim_(Delta A -> 0) (Delta vF) / (Delta A), wide vf = lim_(Delta V -> 0) (Delta vF) / (Delta V), wide vq = lim_(Delta s -> 0) (Delta vF) / (Delta s). $

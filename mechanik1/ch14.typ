@@ -36,11 +36,15 @@ Mit $ve_x$ in Achsrichtung (äußere Normale des betrachteten Schnittufers) und 
   table.hline(stroke: 0.7pt),
 )
 
+#fg("k14_sechs", [Die sechs Schnittgrößen am räumlichen Balken, angetragen im Flächenmittelpunkt $C$ der Schnittfläche (rosa). Rote einfache Pfeile sind Kräfte: die Normalkraft $N$ längs der Achse und die Querkräfte $Q_y, Q_z$ in der Schnittfläche. Grüne Doppelpfeile sind Momente: das Torsionsmoment $T$ um die Achse und die Biegemomente $M_y, M_z$ um die beiden Querachsen.])
+
 #fg("k14_schnitt", [Schnittgrößen am ebenen Balken. Am _positiven Schnittufer_ (äußere Normale in $+x$-Richtung, hier das rechte Ende des linken Teils) zeigen positive $N$, $Q_y$, $M_z$ in die positiven Koordinatenrichtungen, am negativen Schnittufer in die negativen.])
 
 #intu[
   Stell dir vor, du sägst den Balken durch und musst die beiden Hälften mit den Händen so zusammenhalten, dass nichts merkt, dass gesägt wurde. Du musst ziehen oder drücken ($N$), ein Abrutschen verhindern ($Q$), und du musst die Schnittflächen gegen Aufklappen festhalten ($M$). Was deine Hände dabei leisten müssen, ist die Beanspruchung: genau das, was vorher das Material leisten musste.
 ]
+#fg("k14_wirkung", [Was die einzelnen Schnittgrößen mit dem Träger machen: Die Normalkraft zieht ihn in die Länge (oder staucht ihn), die Querkraft schert benachbarte Querschnitte gegeneinander ab, das Torsionsmoment verdreht ihn um seine Achse, das Biegemoment biegt ihn.])
+
 
 #merke[
   Vorzeichenkonventionen für Schnittgrößen sind in Büchern und Vorlesungen *nicht einheitlich*. Dieses Skript verwendet die Konvention der Abbildung (positive Größen am positiven Schnittufer in positive Achsrichtung). Mit $y$ nach oben bedeutet $M_z > 0$: Der Balken hängt durch (Zug an der Unterseite). Verwende in der Prüfung die Konvention deiner Vorlesung und gib sie mit einer kleinen Skizze an.
@@ -71,6 +75,8 @@ Gleichwertig und oft schneller: Die Beanspruchung am positiven Schnittufer bei $
 #bsp[Vertikale Säule unter Eigengewicht][
   Bei verteilten Lasten darf man äquivalente Einzelkräfte einsetzen, aber erst _nach_ der Zerlegung. Eine homogene Säule (Gewicht $G$, Länge $L$) steht auf einer Unterlage. Schnitt im Abstand $x$ vom unteren Ende: Das Gewicht des oberen Stücks der Länge $L - x$ ist $G (L - x)\/L$ und wirkt nach unten, also $N(x) = -G (L - x)\/L$. Die Säule ist nur auf Druck beansprucht (negative Normalkraft), und zwar unten am stärksten ($N(0) = -G$), wo sie das ganze Gewicht trägt, oben null.
 ]
+#fg("k14_saeule", [Die Säule unter Eigengewicht. Beim Schnitt in der Höhe $x$ drückt das obere Stück (rosa) mit seinem Gewicht $G (L - x)\/L$ auf den Querschnitt. Die Normalkraft ist überall negativ (Druck), unten am größten und oben null.])
+
 
 #bsp[Balken auf zwei Stützen unter Gleichlast][
   Länge $L$, Gleichlast $q_0$ nach unten, also $q_y = -q_0$. Lagerkräfte: $A_y = B_y = q_0 L\/2$. Schnitt bei $x$, wir betrachten den rechten Teil (Länge $L - x$): Auf ihn wirken $B_y$ am Ende und die Teillast $q_0 (L - x)$ in seiner Mitte.
@@ -135,6 +141,8 @@ Daraus ergeben sich Regeln, mit denen man jedes Diagramm skizzieren und jede Rec
   [Einzelmoment], [unverändert], [Sprung um das Moment],
   table.hline(stroke: 0.7pt),
 )
+
+#fg("k14_regeln", [Die Tabelle als Bild. Oben die Belastung eines Balkenstücks, darunter der Verlauf der Querkraft $Q$ (rot) und des Biegemoments $M$ (grün). Jeder Verlauf ist «eine Stufe glatter» als der darüber: Wo $Q$ springt, hat $M$ einen Knick; wo $Q$ linear ist, ist $M$ eine Parabel.])
 
 #merke[
   - *Das Biegemoment ist extremal, wo die Querkraft null ist* (oder das Vorzeichen wechselt). Dort ist der Balken am stärksten auf Biegung beansprucht.

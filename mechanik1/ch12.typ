@@ -14,6 +14,8 @@ Die Kontaktkraft zwischen zwei Körpern wird zerlegt in die *Normalkraft* $vN$ (
 
 Zwei mikroskopische Ursachen stehen hinter der Reibung. Erstens die _Rauigkeit_ der Berührungsflächen: Lokal haben die Flächen verschiedene Richtungen der gemeinsamen Normalen, die sich tendenziell gegen die Bewegung verdrehen. Zweitens die Neigung von Molekülen, unter Druck oder Wärme Bindungen einzugehen, sobald sie sich nahe genug kommen. Das führt zu lokalen Verschweißungen, die den Gleitwiderstand erhöhen. Die Normalkräfte leisten bei zulässigen virtuellen Bewegungen nichts (sie stehen senkrecht), die Reibungskräfte (in der Tangentialebene) schon.
 
+#fg("k12_rauheit", [Die Berührung zweier Flächen unter der Lupe. Auch glatt wirkende Flächen sind rau. Sie berühren sich nur an wenigen Spitzen (rot), die sich verhaken und an denen die Moleküle aneinander haften. Deshalb kann die Kontaktkraft auch einen Anteil längs der Fläche haben.])
+
 Zum Experiment: Man verändert das Gewicht $G$ des Klotzes durch Standardgewichte, erhöht $F$ langsam bis zum Losreißen und hält dann die Geschwindigkeit konstant. Weil in der Ruhelage und bei gleichförmiger Translation die äußeren Kräfte im Gleichgewicht sein müssen, ist $vF_R = -vF$ und $N = G$. Die Vorzeichen von $F_R$ und $F$ sind also immer verschieden. Die Messungen lassen sich damit als Aussagen über $F_R$, $v$ und $|vN|$ lesen und auf beliebige Geometrien verallgemeinern.
 
 Die erste Feststellung: Die Funktion $F_R(v)$ ist in erster Näherung _proportional zum Normalkraftbetrag_. Der Quotient $f(v) = F_R(v)\/|N|$ hat für alle $|N|$ denselben Graphen. Seine qualitative Gestalt (Stahl auf Stahl, Aluminium auf Stahl, Gummi auf Asphalt) zeigt: Der Körper setzt sich in Bewegung, sobald $|f|$ den Grenzwert $mu_0$ erreicht, dann nimmt $|f|$ mit wachsender Schnelligkeit ab bis zum stationären Wert $mu_1$. Beide Zahlen hängen von der Materialpaarung und den Schmierverhältnissen ab. Wir vereinfachen diesen Übergang zu einem Sprung von $mu_0$ auf $mu_1$ (das Bild oben) und bekommen Haft- und Gleitreibungsgesetz.
@@ -67,6 +69,8 @@ Genauer: Haftreibungsgesetz heißt, dass an den materiellen Berührungspunkten d
   $ M_A < R mu_0 |N|. $
   Erhöht man das Antriebsmoment über diese Grenze hinaus, dreht das Rad durch. Man vergrößert die Grenze durch einen größeren Raddurchmesser, eine größere Haftreibungszahl oder eine größere vertikale Last auf dem Rad (deshalb sind Triebachsen von Lokomotiven schwer).
 ]
+#fg("k12_antrieb", [Das angetriebene Rad. Das Antriebsmoment $M_A$ dreht das Rad im Uhrzeigersinn; ohne Haftung würde der Berührungspunkt $Z$ nach hinten wegrutschen. Die Haftkraft $F_R$ verhindert das und zeigt deshalb nach vorn: Sie ist die Kraft, die das Fahrzeug vorwärts treibt. $F$ ist der Widerstand des gezogenen Wagenzugs in der Achse.])
+
 
 #bsp[Zwei Stäbe mit Reibung][
   Zwei gewichtslose Stäbe sind in den reibungsfreien Gelenken $A$ und $B$ gelagert und berühren sich in $C$ (Haftreibungszahl $mu_0$); der eine trägt eine vertikale Last $G$, der andere eine horizontale Last $F$. In welchem Bereich darf $F$ liegen, damit das System in Ruhe bleibt? Man trennt das System, damit Normalkraft und Reibungskraft in $C$ für jeden Stab als äußere Kräfte erscheinen. Die Richtung der Normalkraft steht wegen der einseitigen Bindung fest, die der Reibungskraft nicht: Erst das Vorzeichen von $F_R$ aus dem Gleichgewicht verrät sie. $F_R > 0$ entspricht einer Gleitgefahr wegen zu großem $G$, $F_R < 0$ einer Gleitgefahr wegen zu großem $F$. Die Haftbedingung $|F_R| <= mu_0 N$ deckt beide Fälle ab und liefert zwei Ungleichungen, die zusammen einen _Bereich_ für $F$ ergeben: eine untere und eine obere Grenze, beide aus $mu_0$ und $G$ berechnet. Zu kleines $F$ lässt den Stab wegen $G$ abrutschen, zu großes in die andere Richtung. Mit Zahlen ist das Beispiel in den Aufgaben am Kapitelende durchgerechnet.
@@ -89,6 +93,8 @@ Genauer: Haftreibungsgesetz heißt, dass an den materiellen Berührungspunkten d
   #gl($ vF_R = -mu_1 |vN| vv / (|vv|). $)
   Die Gleitreibungskraft hat den festen Betrag $mu_1 |vN|$ und ist der Relativgeschwindigkeit *entgegengerichtet*.
 ]
+#fg("k12_gleit", [Die Gleitreibung ist der _Relativgeschwindigkeit_ entgegengesetzt, nicht unbedingt der Bewegung. Links gleitet der Klotz auf ruhendem Boden nach rechts, die Reibung bremst ihn. Rechts liegt er auf einem Förderband, das schneller läuft als er. Relativ zum Band bewegt er sich nach hinten, also zieht ihn die Reibung nach vorn.])
+
 
 Beim Gleiten ist die Reibungskraft also _bekannt_ (keine zusätzliche Unbekannte), und ihre Leistung ist immer negativ: Sie entzieht dem System mechanische Energie und wandelt sie in Wärme um.
 
@@ -119,6 +125,8 @@ In einem wirklichen Gelenk reibt der Zapfen (Radius $r_L$) in der Bohrung. Die R
 beim Gleiten der relativen Drehung entgegengesetzt. Ein raues Gelenk in Ruhe kann also, anders als das ideale, ein begrenztes Moment übertragen. Dieselben Formeln gelten für kurze und lange Querlager von Wellen. Für ein Längslager gilt etwas anderes, siehe unten.
 
 Wie entsteht das Reibungsmoment im Gelenk? Bei reibungsfreier Berührung geht die Wirkungslinie der Zapfenkraft durch die Gelenkmitte $O$. Mit Reibung besteht die Zapfenkraft $vZ$ aus zwei Komponenten $vN$ und $vF_R$, von denen nur $vN$ durch die Gelenkmitte geht. Für die Reduktion auf $O$ (ebenes Problem) entsteht neben der Kraft ${O | vZ}$ ein Kräftepaar mit dem Moment $M_R = r_L F_R$ ($r_L$ Lagerradius): das *Reibungsmoment*. Ohne Bewegung zwischen Zapfen und Buchse ist es eine zusätzliche Unbekannte, die man aus dem Gleichgewicht bestimmt. Beispiel: Ein homogener Balken ist in $A$ in einem rauen Gelenk festgehalten und in $B$ reibungsfrei aufgelegt. Unbekannt sind $A_x, A_y, B_y, M_R$; die Komponentenbedingung in horizontaler Richtung zeigt $A_x = 0$, die zwei restlichen Gleichungen reichen für drei Unbekannte ($A_y, B_y, M_R$) nicht aus. Man bekommt nur den _Bereich_ von $M_R$, den die Haftbedingung erlaubt.
+
+#fg("k12_zapfen", [Raues Gelenk. Im Berührungspunkt $B$ wirken die Normalkraft $vN$ (zur Mitte $O$) und die Reibungskraft $vF_R$ (tangential). Ihre Summe $vZ$ geht an $O$ vorbei, im Abstand $r_L sin rho$; sie berührt den kleinen «Reibungskreis» (grün). Auf $O$ reduziert (rechts) bedeutet das: die Kraft $vZ$ in der Mitte plus ein Reibungsmoment $M_R$, das der Drehung entgegenwirkt.])
 
 Die Haftbedingung $|F_R| <= mu_0 N$ wird mit $r_L$ multipliziert und gibt links das Reibungsmoment. Rechts steht aber die unbekannte Normalkraft $N$, denn man kann $vZ$ nicht eindeutig in $N$ und $F_R$ zerlegen, solange der Berührungspunkt unbekannt ist. Man ersetzt deshalb $N$ durch den etwas größeren Betrag $|Z|$. Der Unterschied ist höchstens der Faktor $sqrt(1 + mu_0^2)$, für $mu_0 = 0.5$ etwa 12 %, was bei der großen Unsicherheit der Messwerte von $mu_0$ bedeutungslos ist. So entsteht die Form, die wir oben benutzt haben, $|M_R| <= mu_0 r_L |vZ|$.
 
