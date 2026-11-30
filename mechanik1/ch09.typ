@@ -15,6 +15,8 @@ Eine reibungsfreie Unterlage drückt mit verteilten Normalkräften auf die Berü
 #warum[Warum $vN$ innerhalb der Standfläche angreift][
   Betrachte eine beliebige Tangente an die Randkurve der Standfläche. Die Momente aller infinitesimalen Normalkräfte $dif vN$ bezüglich dieser Tangente haben dasselbe Vorzeichen, denn alle Berührungspunkte liegen auf derselben Seite der Tangente und alle Kräfte zeigen gleich (nach oben). Wegen der statischen Äquivalenz muss auch das Moment der Resultierenden $vN$ dieses Vorzeichen haben. Also liegt ihr Angriffspunkt $P$ auf derselben Seite jeder solchen Tangente wie die Berührungspunkte, das heißt innerhalb der Standfläche. Liefert die Rechnung einen Angriffspunkt außerhalb, ist das ein Widerspruch: Der Kontakt kommt in dieser Form nicht zustande, der Körper kippt.
 ]
+#fg("k09_standflaeche", [Links: Die Standfläche ist die kleinste konvexe Fläche um alle Berührungspunkte, so als legte man ein Gummiband um sie (grün). Durchstößt die Wirkungslinie von Gewicht und Lasten sie innen, steht der Körper; außerhalb kippt er. Rechts der dreibeinige Tisch von oben: Mit wachsender Seitenkraft $K$ wandert der Angriffspunkt von $vN$ von $S$ zum Rand; dort ist die Kippgrenze.])
+
 
 #bsp[Tisch mit seitlicher Kraft][
   Ein dreibeiniger Tisch steht auf einer rauen Ebene. Ohne Last ist seine Standfläche das Dreieck durch die drei Beinenden, und er ist standfest, solange der Schwerpunkt $S$ vertikal darüber liegt (Gewicht und Normalkraft müssen dieselbe Wirkungslinie haben). Nun greife in der Höhe $h$ über dem Boden zusätzlich eine horizontale Kraft $K$ an. Die Unterlage liefert die Normalkraft $N$ und die Reibungskraft $F_R$ (Angriffspunkt $P$). Komponentenbedingungen: $F_R = K$ und $N = G$. Die Momentenbedingung um $S$ verschiebt den Angriffspunkt von $N$ um $x = K h\/G$ gegenüber der Lotrechten durch $S$. Der Tisch kippt nicht, solange $P$ in der Standfläche bleibt, also für $x <= a$ (mit $a$ dem Abstand von $S$ zur Kippkante): $K <= G a\/h$. Außerdem muss die Reibung halten, $F_R <= mu_0 N$, also $K <= mu_0 G$. Die kleinere der beiden Grenzen entscheidet, ob der Tisch zuerst kippt oder gleitet.
@@ -56,6 +58,8 @@ Im Raum zählt man genauso:
   table.hline(stroke: 0.7pt),
 )
 
+#fg("k09_raumlager", [Räumliche Lager an einer Welle (grau), jeweils mit den Kraft- und Momentkomponenten, die das Lager aufbringen kann. Kugelgelenk: drei Kräfte, aber kein Moment, weil es alle Drehungen erlaubt. Kurzes Querlager: zwei Kräfte quer zur Welle. Längslager: eine Kraft in Achsrichtung. Einspannung: drei Kräfte und drei Momente (grün, Doppelpfeile).])
+
 Etwas mehr zu den einzelnen Lagern:
 
 *Auflager.* Es wirkt einseitig und verhindert die Bewegung der Berührungspunkte des Trägers in eine Halbebene; die Auflagerkraft zeigt gegen den anderen Halbraum. Bei reibungsfreier Auflage steht sie senkrecht zur Trägerachse. Beispiel: Ein Träger auf zwei Auflagern $A$, $B$ trage vertikale Lasten $F_1$ (im Abstand $a_1$ von $A$) und $F_2$ (im Abstand $a_2$ von $A$; die Auflager haben den Abstand $L$). Die Momentenbedingungen liefern $B_y = (F_1 a_1 + F_2 a_2)\/L$ und $A_y = (F_1 (L - a_1) + F_2 (L - a_2))\/L$. Wegen der einseitigen Bindung dürfen $A_y, B_y$ nicht negativ werden. Liegt $F_2$ weit hinter $B$ ($a_2 > L$), kann $A_y$ negativ werden: Dann hebt der Träger bei $A$ ab und bleibt in dieser Lage nicht in Ruhe. Aus $A_y >= 0$ folgt $F_2 (a_2 - L) <= F_1 (L - a_1)$.
@@ -73,6 +77,8 @@ Etwas mehr zu den einzelnen Lagern:
 #warum[Die Zapfenkraft geht durch die Gelenkmitte][
   Zeichnet man das Spiel zwischen Zapfen und Bohrung übertrieben, sieht man, dass die Berührungsstelle $B$ zunächst unbekannt ist. Bei reibungsfreiem Gelenk muss die Zapfenkraft aber längs der gemeinsamen Normalen im Berührungspunkt wirken. Diese Normale geht durch den Mittelpunkt des Zapfens. Also geht die Wirkungslinie der Zapfenkraft durch die Gelenkmitte, ihr Betrag und ihre Richtung ergeben sich erst aus dem Gleichgewicht.
 ]
+#fg("k09_zapfen", [Zapfen in der Bohrung, mit übertrieben großem Spiel. Die beiden berühren sich in $B$. Reibungsfrei wirkt die Kraft $vZ$ längs der gemeinsamen Normalen in $B$, und diese Normale geht durch die Mittelpunkte beider Kreise. Deshalb geht die Zapfenkraft durch die Gelenkmitte, egal wo $B$ liegt.])
+
 
 #intu[
   Frag bei jedem Lager: «Wenn ich hier anfasse und schiebe oder drehe: In welche Richtungen gibt es nach, in welche hält es dagegen?» Wo es dagegenhält, zeichnest du eine unbekannte Kraft (oder ein Moment) ein. Die Pfeilrichtung darfst du raten. Kommt am Ende eine negative Zahl heraus, zeigt die Kraft in Wirklichkeit in die Gegenrichtung.
@@ -109,6 +115,8 @@ Etwas mehr zu den einzelnen Lagern:
   $ A_x = 0, wide A_y = q_0 L, wide M_A - (L\/2) dot.c q_0 L = 0 quad => quad M_A = (q_0 L^2) / 2. $
   Die Einspannung muss ein Moment aufbringen, weil sonst nichts die Drehung um $A$ verhindert.
 ]
+#fg("k09_balken", [Die beiden Beispiele. Links der Balken auf zwei Stützen: Das Lager näher an der Last trägt mehr (die Pfeillängen sind maßstäblich). Rechts der Kragarm: Die Einspannung liefert eine Kraft und ein Moment $M_A$; ohne dieses Moment würde der Arm um $A$ herunterklappen.])
+
 
 === Mehrere Momentenbedingungen
 
@@ -143,6 +151,8 @@ Eine lineare Feder mit *Federkonstante* $k$ (N/m) übt bei der Längenänderung 
 aus, so gerichtet, dass sie in die ungespannte Länge zurückwill. Eine Drehfeder liefert entsprechend ein Moment $M = k_phi Delta phi$. Ein elastisch nachgiebiges Lager ist ein Lager mit Feder: Die Lagerkraft ist dann keine freie Unbekannte mehr, sondern durch die Einsenkung bestimmt. Damit bekommt man zusätzliche Gleichungen, die auch statisch unbestimmte Probleme lösbar machen (Beispiel: Feder zwischen zwei Stäben, Kapitel 10).
 
 Für ein elastisch nachgiebiges Lager gilt: Das Auflager $A$ mit Federkonstante $k$ übt die Auflagerkraft $A_y = k Delta y_A$ aus, wobei $Delta y_A$ die sich in der Ruhelage einstellende Verschiebung ist. Ein Zylindergelenk, das in zwei Richtungen elastisch verschiebbar ist, hat Komponenten $B_x = k_x Delta x_B$ und $B_y = k_y Delta y_B$. Zusätzlich können in jeder Richtung Reibungskräfte auftreten (Kapitel 12). Auch Einspannungen sind nicht unendlich steif: Man ersetzt sie durch eine lineare Drehfeder (Torsionsfeder), die bei einer Verdrehung $Delta phi$ ein Kräftepaar mit dem Moment $M = C Delta phi$ entwickelt ($C$ hat die Dimension Kraft mal Länge). Ist die Einspannung auch translatorisch nachgiebig, kommen entsprechende Zug- und Druckfedern dazu (elastische Einspannung). Bei großen Verformungen muss man nichtlineare Effekte berücksichtigen. Die Lager, die wir bisher betrachtet haben, heißen im Gegensatz dazu *feste Lager*: Sie sind eine Idealisierung, in der die Nachgiebigkeit des Lagers vernachlässigt wird.
+
+#fg("k09_feder", [Links: Eine Feder, um $Delta x$ gedehnt, zieht mit $F = k Delta x$ zurück in ihre ungespannte Länge. Rechts, auseinandergezogen gezeichnet: Die Lagerkraft wirkt vom Lager auf den Träger (nach oben), die Lagerreaktion vom Träger auf das Lager (nach unten). Sie sind gleich groß und entgegengesetzt.])
 
 === Gesucht ist die Ruhelage
 

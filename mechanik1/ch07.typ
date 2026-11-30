@@ -22,10 +22,14 @@ Soll das nicht nur für eine Richtung $ve$ gelten, sondern für _jede_ (wir dreh
 #bsp[Wippe][
   Kinder mit 30 kg und 20 kg sitzen auf einer Wippe, 3 m voneinander entfernt. Nimmt man das schwerere Kind als Ursprung, $x_1 = 0$, $x_2 = 3$ m: $x_S = (0 dot.c 30 + 3 dot.c 20)\/(30 + 20) = 1.2$ m. Der Drehpunkt liegt 1.2 m vom schwereren Kind entfernt. Kontrolle mit dem Hebelgesetz: $1.2 dot.c 30 = 36 = 1.8 dot.c 20$ ✓.
 ]
+#fg("k07_wippe", [Die Wippe aus dem Beispiel. Der Drehpunkt muss im Kräftemittelpunkt der beiden Gewichte liegen, 1.2 m vom schwereren Kind entfernt. Dann sind die Momente beider Gewichte um den Drehpunkt gleich groß und entgegengesetzt.])
+
 
 Für parallele Kräfte $vF_i = Z_i ve_z$ (Basis so gewählt, dass die Wirkungslinien parallel zur $z$-Achse liegen) hat die Reduktion auf den Ursprung eine besonders einfache Gestalt: Die Resultierende ist $vR = (sum Z_i) ve_z$, und das Moment $vM_O$ hat nur Komponenten in der $x y$-Ebene, denn $vM_O = sum arrow(O A_i) times Z_i ve_z$ steht senkrecht auf $ve_z$. Daraus folgt $vR dot.c vM_O = 0$. Nach Kapitel 6 kann man eine parallele Kräftegruppe deshalb *immer* auf eine Einzelkraft oder, für $vR = bold(0)$, auf ein Kräftepaar in einer zur $z$-Achse parallelen Ebene reduzieren. Für $vR != bold(0)$ ist die Wirkungslinie der Einzelkraft die Zentralachse.
 
 Warum heißt $S$ «Mittelpunkt»? Dreht man alle Kräfte einer _gleich gerichteten_ Gruppe um ihre Angriffspunkte um denselben Winkel, ändert sich die Resultierende nur in der Richtung, und ihre Wirkungslinie dreht sich um den festen Punkt $S$. Genau diesen Punkt meinen wir. Er hängt auch nicht davon ab, wo man den Ursprung des Koordinatensystems hinlegt: Verschiebt man ihn nach $O'$, haben alle Ortsvektoren den Zusatz $arrow(O' O)$, und die Formel liefert $vr'_S = vr_S + arrow(O' O)$. Der Punkt $S$ bleibt also am selben materiellen Ort des Körpers. Er ist eine Eigenschaft der Kräftegruppe, nicht des Koordinatensystems.
+
+#fg("k07_mittelpunkt", [Warum $S$ «Mittelpunkt» heißt. Links drei parallele Kräfte, ihre Resultierende $vR$ geht durch $S$. Rechts sind alle Kräfte um ihre Angriffspunkte gemeinsam gedreht: $vR$ dreht sich mit, aber ihre Wirkungslinie geht wieder durch denselben Punkt $S$.])
 
 == Linien- und flächenverteilte Kräfte
 
@@ -45,6 +49,8 @@ Bei kontinuierlichen Verteilungen werden die Summen zu Integralen, der Beitrag j
 Eine Dreieckslast tritt zum Beispiel als Schneelast auf einem Dach oder als Wasserdruck auf einer senkrechten Wand auf.
 
 Ein Trapez zerlegt man in ein Rechteck und ein Dreieck (zwei Ersatzkräfte), ein beliebiger Verlauf in einfache Teile oder man integriert.
+
+#fg("k07_trapez", [Eine Trapezlast ist die Summe einer Rechtecklast ($q_1$ über die ganze Länge) und einer Dreieckslast (von $0$ auf $q_2 - q_1$). Jeder Teil hat seine bekannte Ersatzkraft: $R_1 = q_1 L$ in der Mitte, $R_2 = (q_2 - q_1) L\/2$ bei $2L\/3$ von der Spitze des Dreiecks.])
 
 Für eine parallele Flächenlast $s(vr)$ auf einer Fläche gilt entsprechend $R = integral s dif A$ und $vr_S = (integral vr s dif A) \/ (integral s dif A)$. Ist die Last *uniform* ($s = "konst."$), kürzt sich $s$ heraus, und $S$ fällt mit dem rein geometrischen *Flächenmittelpunkt* zusammen:
 #gl($ vr_C = 1 / A integral vr dif A. $)
@@ -75,6 +81,8 @@ Jedes Volumenelement $dif V$ eines Körpers hat das Gewicht $dif G = gamma dif V
 #intu[
   Der Schwerpunkt ist der Punkt, an dem du einen Körper auf einer Fingerspitze balancieren könntest, in jeder Orientierung. Für alle Gleichgewichtsfragen darfst du das gesamte, über den Körper verschmierte Gewicht durch _eine_ Kraft $vG$ im Schwerpunkt ersetzen. Der Schwerpunkt muss dabei nicht im Material liegen: Bei einem Ring liegt er in der Mitte des Lochs. Bei Körpern in der Nähe der Erdoberfläche ist $g$ praktisch konstant, deshalb ist dort der Massenmittelpunkt der Schwerpunkt.
 ]
+#fg("k07_aufhaengen", [Den Schwerpunkt findet man durch Aufhängen. Hängt man eine Platte an einem Punkt auf, dreht sie sich, bis $S$ senkrecht unter dem Aufhängepunkt liegt (Lot gestrichelt). Zweimal an verschiedenen Punkten aufhängen und die Lote auf die Platte übertragen: Sie schneiden sich in $S$. Beim L-Profil liegt $S$ knapp neben dem Material.])
+
 
 Drei Dinge zum Schwerpunkt:
 
