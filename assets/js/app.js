@@ -5,14 +5,14 @@ import { openFeedback } from './feedback.js';
 const SUBJECTS = [
   { group: 'Mechanik 1', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 159, size: '11.7 MB', lang: 'Deutsch',
     desc: 'Kinematik des Punktes und des starren Körpers, Kräfte und Momente, Statik, Fachwerke, Reibung, Seile, Beanspruchung.' },
-  { group: 'Analysis 1', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 110, size: '4.9 MB', lang: 'Deutsch',
+  { group: 'Analysis 1', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 120, size: '5.2 MB', lang: 'Deutsch',
     desc: 'Folgen und Funktionen, Differentialrechnung, komplexe Zahlen, Integralrechnung, Reihen und Taylor.' },
   { group: 'Lineare Algebra', pdf: 'linalg1/Lineare_Algebra_Skript.pdf', pages: 137, size: '4.8 MB', lang: 'Deutsch',
     desc: 'Gleichungssysteme und Gauss, Matrizen, Determinanten, Vektorräume, lineare Abbildungen und Fraktale.' },
   { group: 'Informatik', pdf: 'informatics1/Informatics_Script.pdf', pages: 227, size: '6.6 MB', lang: 'Englisch',
     desc: 'Programmieren in C++: Ausdrücke, Kontrollfluss, Funktionen, Vektoren, Rekursion, Zeiger, Klassen, Datenstrukturen und Vererbung. Ab Kapitel 6 mit Schritt-für-Schritt-Erklärungen und Lösungswegen für Prüfungsaufgaben.' },
-  { group: 'Chemie', pdf: 'chemistry1/Chemistry_Script.pdf', pages: 120, size: '7.4 MB', lang: 'Englisch',
-    desc: 'Stöchiometrie, Gase, wässrige Lösungen, Thermodynamik, Atombau, Bindung, zwischenmolekulare Kräfte, Lösungen und Kinetik.' },
+  { group: 'Chemie', pdf: 'chemistry1/Chemistry_Script.pdf', pages: 140, size: '8.3 MB', lang: 'Englisch',
+    desc: 'Stöchiometrie, Gase, wässrige Lösungen, Thermodynamik, Atombau, Bindung, zwischenmolekulare Kräfte, Lösungen, Kinetik sowie Aktivierungsenergie, Arrhenius-Gleichung, Reaktionsmechanismen und Katalyse (Woche 11).' },
 ];
 const app = document.getElementById('app');
 const cover = (s) => `assets/covers/${s.pdf.split('/')[0]}.webp`;
