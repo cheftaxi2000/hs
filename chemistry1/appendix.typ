@@ -72,3 +72,9 @@
   $ ln(k_1/k_2) = E_a/R (1/T_2 - 1/T_1) "  (same reaction)", quad ln(k_1/k_2) = (E_(a,2) - E_(a,1))/(R T) "  (same " T", same " A")" $
   $[A] = [k]$, $E_a$ in J/mol, $T$ in K. Elementary step $alpha A + beta B ->$: rate $= k[A]^alpha [B]^beta$. Slowest step determines the rate; a catalyst lowers $E_a$ but leaves $Delta E$ and the equilibrium unchanged.
 ]
+
+#fs[Chemical equilibrium (Ch. 12)][
+  $ K_c = ([C]^gamma [D]^delta)/([A]^alpha [B]^beta), quad K_p = K_c (R T)^(Delta n) " with " R = 0.08314 "L bar mol"^(-1) "K"^(-1), quad K = k_f/k_r = e^(-Delta G°\/(R T)) $
+  $ Delta G = Delta G° + R T ln Q, quad ln K = -(Delta H°)/(R T) + (Delta S°)/R, quad K_"rev" = 1/K, quad K_(n times) = K^n, quad K_"sum" = K_1 K_2 $
+  $Q < K$: forward; $Q > K$: reverse. Solids and pure liquids not in $K$. Le Châtelier: only $T$ changes $K$; heating favours the endothermic direction; compression favours fewer moles of gas.
+]

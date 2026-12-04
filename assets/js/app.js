@@ -11,8 +11,8 @@ const SUBJECTS = [
     desc: 'Gleichungssysteme und Gauss, Matrizen, Determinanten, Vektorräume, lineare Abbildungen und Fraktale.' },
   { group: 'Informatik', pdf: 'informatics1/Informatics_Script.pdf', pages: 227, size: '6.6 MB', lang: 'Englisch',
     desc: 'Programmieren in C++: Ausdrücke, Kontrollfluss, Funktionen, Vektoren, Rekursion, Zeiger, Klassen, Datenstrukturen und Vererbung. Ab Kapitel 6 mit Schritt-für-Schritt-Erklärungen und Lösungswegen für Prüfungsaufgaben.' },
-  { group: 'Chemie', pdf: 'chemistry1/Chemistry_Script.pdf', pages: 140, size: '8.3 MB', lang: 'Englisch',
-    desc: 'Stöchiometrie, Gase, wässrige Lösungen, Thermodynamik, Atombau, Bindung, zwischenmolekulare Kräfte, Lösungen, Kinetik sowie Aktivierungsenergie, Arrhenius-Gleichung, Reaktionsmechanismen und Katalyse (Woche 11).' },
+  { group: 'Chemie', pdf: 'chemistry1/Chemistry_Script.pdf', pages: 157, size: '9.1 MB', lang: 'Englisch',
+    desc: 'Stöchiometrie, Gase, wässrige Lösungen, Thermodynamik, Atombau, Bindung, zwischenmolekulare Kräfte, Lösungen, Kinetik sowie Aktivierungsenergie, Arrhenius-Gleichung, Reaktionsmechanismen und Katalyse (Woche 11), chemisches Gleichgewicht (Woche 12).' },
 ];
 const app = document.getElementById('app');
 const cover = (s) => `assets/covers/${s.pdf.split('/')[0]}.webp`;
