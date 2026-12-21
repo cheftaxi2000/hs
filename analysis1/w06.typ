@@ -1,22 +1,10 @@
 #import "lib.typ": *
 
-= Komplexe Zahlen
+= Polarform, Eulerformel und Wurzeln
 
-#text(size: 9.5pt, style: "italic")[Vorlesung: Kapitel A (Anhang). Komplexe Zahlen erweitern die reelle Zahlengerade zu einer Ebene. Rechnen heisst dann: verschieben, drehen und strecken. Das macht viele Rechnungen mit Winkeln und Schwingungen einfacher und erklärt, warum jedes Polynom Nullstellen hat.]
+#woche(6, [A · PolyBook])[Eine komplexe Zahl ist ein Punkt der Ebene. In Polarkoordinaten (Betrag und Winkel) wird Multiplizieren zum Drehstrecken, und mit der Eulerformel $e^(i phi) = cos phi + i sin phi$ werden Potenzen und Wurzeln einfach.]
 
-== Komplexe Zahlen
-
-#idee[Die Gleichung $x^2 = -1$ hat keine reelle Lösung, denn Quadrate sind nie negativ. Man führt deshalb eine neue Zahl $i$ ein, die genau diese Gleichung löst, und rechnet mit ihr wie gewohnt. Das Überraschende: Diese eine neue Zahl genügt. Mit ihr hat _jede_ Polynomgleichung eine Lösung.]
-
-#defn[Komplexe Zahl][Eine komplexe Zahl hat die Form
-$ z = x + i y, wide x, y in RR, wide i^2 = -1. $
-- *Realteil:* $Re(z) = x$
-- *Imaginärteil:* $Im(z) = y$ (eine reelle Zahl, _ohne_ das $i$!)
-Die Menge aller komplexen Zahlen heisst $CC$. Zwei komplexe Zahlen sind gleich, wenn Real- _und_ Imaginärteil übereinstimmen.]
-
-#intu[Eine komplexe Zahl ist ein Punkt in der Ebene, der *Gaussschen Zahlenebene*: $x$ nach rechts, $y$ nach oben. Die reellen Zahlen sind die waagrechte Achse. $i$ liegt eine Einheit über der $0$. Man kann $z$ auch als Pfeil vom Ursprung zum Punkt $(x, y)$ sehen.]
-
-#alltag[Komplexe Zahlen sind kein Gedankenspiel, sondern Werkzeug: In der *Elektrotechnik* (wo man $j$ statt $i$ schreibt) rechnet man Wechselstromkreise mit komplexen Widerständen; eine Spule hat den Widerstand $j omega L$, ein Kondensator $1\/(j omega C)$. Ohne sie bräuchte man Differentialgleichungen, mit ihnen reicht das Ohmsche Gesetz. *Signalverarbeitung* (Handy, WLAN, MP3, JPEG), *Regelungstechnik* (Autopilot, Tempomat) und die *Quantenmechanik* sind ohne komplexe Zahlen nicht denkbar.]
+== Polarform und Eulerformel
 
 === Darstellungsformen
 
@@ -50,7 +38,7 @@ $r = |z|$ heisst *Betrag*, $phi = arg(z)$ *Argument* von $z$. Das Argument ist n
   image("figs/a03_euler.svg", width: 100%))
 
 #warum[Eulerformel mit Taylorreihen][
-  Setzt man $i phi$ in die Reihe $e^x = 1 + x + x^2\/2! + x^3\/3! + dots$ ein (Kapitel 5) und benutzt $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, so sortieren sich die Terme in zwei Gruppen:
+  Setzt man $i phi$ in die Reihe $e^x = 1 + x + x^2\/2! + x^3\/3! + dots$ ein (Kapitel 12) und benutzt $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, so sortieren sich die Terme in zwei Gruppen:
   $ e^(i phi) = underbrace((1 - phi^2/2! + phi^4/4! - dots), cos phi) + i underbrace((phi - phi^3/3! + phi^5/5! - dots), sin phi). $
 ]
 
@@ -79,43 +67,9 @@ $r = |z|$ heisst *Betrag*, $phi = arg(z)$ *Argument* von $z$. Das Argument ist n
   - $z = 4 e^(-i pi\/3)$: $x = 4 cos(-pi\/3) = 2$, $y = 4 sin(-pi\/3) = -2 sqrt(3)$. $z = 2 - 2sqrt(3) i$.
 ]
 
-=== Konjugiert komplexe Zahl
+== Rechnen in Polarform
 
-#grid(columns: (1fr, 4.6cm), column-gutter: 12pt, align: horizon,
-  defn[Konjugation][Die *konjugiert komplexe Zahl* $overline(z)$ entsteht durch Spiegelung an der reellen Achse:
-  $ z = x + i y & quad -> quad overline(z) = x - i y \
-    z = r e^(i phi) & quad -> quad overline(z) = r e^(-i phi) $
-  Das Vorzeichen des Imaginärteils (bzw. des Winkels) kehrt sich um.],
-  image("figs/a03_konj.svg", width: 100%))
-
-#formel[Eigenschaften][
-  #table(columns: (1fr, 1fr, 1fr), stroke: none, inset: (x: 4pt, y: 4pt),
-    [$z overline(z) = |z|^2 = x^2 + y^2$], [$overline(z + w) = overline(z) + overline(w)$], [$overline(z w) = overline(z) dot overline(w)$],
-    [$overline(z \/ w) = overline(z) \/ overline(w)$], [$overline(overline(z)) = z$], [$z + overline(z) = 2 Re(z), quad z - overline(z) = 2i Im(z)$],
-  )
-  Und: $z$ ist reell $<=>$ $z = overline(z)$.
-]
-
-#merke[$z overline(z) = |z|^2$ ist _immer reell und nicht negativ_. Das ist der Grund, warum man beim Dividieren mit dem Konjugierten des Nenners erweitert: Der Nenner wird dadurch reell.]
-
-== Rechenarten
-
-=== Addition und Subtraktion
-
-#grid(columns: (1fr, 5.2cm), column-gutter: 12pt, align: horizon,
-  [
-    Man addiert Real- und Imaginärteil getrennt:
-    $ z_1 plus.minus z_2 = (x_1 plus.minus x_2) + i (y_1 plus.minus y_2). $
-    Geometrisch ist das die *Vektoraddition*: Pfeile aneinanderhängen (Parallelogramm). Die Polarform hilft hier nicht, also immer kartesisch rechnen.
-
-    #bsp[Addition][
-      $z_1 = 3 + i$, $z_2 = 1 + 2i$:
-      $ z_1 + z_2 = 4 + 3i, quad z_1 - z_2 = 2 - i. $
-    ]
-  ],
-  image("figs/a03_add.svg", width: 100%))
-
-=== Multiplikation
+=== Multiplikation und Division in Polarform
 
 #formel[Multiplikation][
   $ "kartesisch:" quad (x_1 + i y_1)(x_2 + i y_2) = (x_1 x_2 - y_1 y_2) + i(x_1 y_2 + x_2 y_1) $
@@ -124,10 +78,6 @@ $r = |z|$ heisst *Betrag*, $phi = arg(z)$ *Argument* von $z$. Das Argument ist n
 ]
 
 #intu[Multiplizieren mit $z_2 = r_2 e^(i phi_2)$ ist eine *Drehstreckung*: um den Winkel $phi_2$ drehen und um den Faktor $r_2$ strecken. Spezialfall: Multiplikation mit $i = e^(i pi\/2)$ dreht um $90 degree$ gegen den Uhrzeigersinn. Zweimal mit $i$ multiplizieren dreht um $180 degree$, und das ist $-1$. Darum ist $i^2 = -1$ ganz natürlich.]
-
-#bsp[Kartesisch][
-  $(3 + i)(1 + 2 i) = 3 + 6i + i + 2i^2 = 3 + 7i - 2 = 1 + 7i$. Einfach ausmultiplizieren und $i^2 = -1$ benutzen.
-]
 
 #bsp[Polar und exponentiell][
   #grid(columns: (1fr, 4.6cm), column-gutter: 12pt, align: horizon,
@@ -141,25 +91,18 @@ $r = |z|$ heisst *Betrag*, $phi = arg(z)$ *Argument* von $z$. Das Argument ist n
   image("figs/a03_mult.svg", width: 100%))
 ]
 
-#alltag[Eine Drehung um $90 degree$ in einem Grafikprogramm ist nichts anderes als die Multiplikation aller Punkte mit $i$; eine Drehung um den Winkel $alpha$ ist die Multiplikation mit $e^(i alpha)$. Im Stromnetz sind Strom und Spannung oft zeitlich gegeneinander verschoben (Phasenverschiebung); diese Verschiebung ist einfach das Argument einer komplexen Zahl.]
 
-=== Division
+#alltag[Eine Drehung um $90 degree$ in einem Grafikprogramm ist nichts anderes als die Multiplikation aller Punkte mit $i$; eine Drehung um den Winkel $alpha$ ist die Multiplikation mit $e^(i alpha)$. Im Stromnetz sind Strom und Spannung oft zeitlich gegeneinander verschoben (Phasenverschiebung); diese Verschiebung ist einfach das Argument einer komplexen Zahl.]
 
 #formel[Division][
   $ "kartesisch:" quad z_1/z_2 = (z_1 overline(z_2))/(z_2 overline(z_2)) = (z_1 overline(z_2))/(|z_2|^2) wide "exponentiell:" quad z_1/z_2 = r_1/r_2 e^(i (phi_1 - phi_2)) $
   *Beträge dividieren, Winkel subtrahieren.* Kartesisch: mit dem Konjugierten des Nenners erweitern.
 ]
 
-#bsp[Kartesisch][
-  $ (3 + i)/(1 + 2 i) = ((3 + i)(1 - 2 i))/((1 + 2 i)(1 - 2 i)) = (3 - 6i + i - 2i^2)/(1 + 4) = (5 - 5i)/5 = 1 - i. $
-]
-
 #bsp[Polar und exponentiell][
   $z_1 = 4 e^(i pi\/6)$, $z_2 = 2 e^(i pi\/3)$:
   $ z_1/z_2 = 2 e^(i(pi\/6 - pi\/3)) = 2 e^(-i pi\/6) = 2(cos pi/6 - i sin pi/6) = sqrt(3) - i. $
 ]
-
-#merke[$1\/i = -i$, denn $i dot (-i) = -i^2 = 1$. Und allgemein $1\/z = overline(z)\/|z|^2$; für $|z| = 1$ ist also $1\/z = overline(z)$.]
 
 === Potenzieren
 
@@ -236,82 +179,13 @@ Sie liegen auf einem Kreis mit Radius $root(n, r)$ und bilden die Ecken eines re
   $-2 = 2 e^(i pi)$. Mit $z = x + i y$: $e^x = 2$ und $y = pi + 2 pi k$. Also $z = ln 2 + i (2k + 1) pi$, $k in ZZ$. Unendlich viele Lösungen, weil $e^z$ periodisch ist.
 ]
 
-== Polynomgleichungen
-
-=== Quadratische Gleichungen
-
-#satz[Mitternachtsformel über $CC$][$a z^2 + b z + c = 0$ hat die Lösungen
-$ z_(1,2) = (-b plus.minus sqrt(b^2 - 4 a c))/(2a). $
-Ist die Diskriminante $D = b^2 - 4 a c < 0$ (bei reellen Koeffizienten), so ist $sqrt(D) = i sqrt(|D|)$, und es gibt zwei *konjugiert komplexe* Lösungen.]
-
-#bsp[$x^2 + 2x + 3 = 0$][
-  $ x_(1,2) = (-2 plus.minus sqrt(4 - 12))/2 = (-2 plus.minus sqrt(-8))/2 = (-2 plus.minus i 2 sqrt(2))/2 = -1 plus.minus sqrt(2) i. $
-  Die beiden Lösungen sind konjugiert zueinander, wie es bei reellen Koeffizienten sein muss.
-]
-
-#bsp[Komplexe Koeffizienten: $z^2 - 2i z - 2 = 0$][
-  Die Formel gilt weiter, nur ist die Wurzel jetzt die einer komplexen Zahl:
-  $ z = (2i plus.minus sqrt((2 i)^2 + 8))/2 = (2i plus.minus sqrt(-4 + 8))/2 = (2 i plus.minus 2)/2 = plus.minus 1 + i. $
-  Hier sind die Lösungen _nicht_ konjugiert: Die Paar-Regel gilt nur bei reellen Koeffizienten. Ist die Diskriminante selbst komplex, berechnet man ihre Wurzel wie in Abschnitt 3.2.
-]
-
-#trick[Quadratisch ergänzen][Statt der Formel kann man auch ergänzen: $z^2 - 2 i z - 2 = (z - i)^2 - i^2 - 2 = (z - i)^2 - 1 = 0$, also $z - i = plus.minus 1$. Oft schneller und weniger fehleranfällig.]
-
-=== Polynome höherer Ordnung
-
-#satz[Fundamentalsatz der Algebra][Jedes Polynom vom Grad $n >= 1$ hat in $CC$ genau $n$ Nullstellen (mit Vielfachheit gezählt) und zerfällt in Linearfaktoren:
-$ p(z) = a_n (z - z_1)(z - z_2) dots (z - z_n). $]
-
-#satz[Konjugierte Paare][Hat ein Polynom *reelle* Koeffizienten, so sind seine Nullstellen entweder reell, oder sie treten in konjugierten Paaren auf: Ist $z_1$ eine Nullstelle, dann auch $overline(z_1)$. Das Produkt $(z - z_1)(z - overline(z_1)) = z^2 - 2 Re(z_1) z + |z_1|^2$ ist ein reelles quadratisches Polynom.]
-
-#warum[Konjugierte Paare][
-  Konjugieren ändert reelle Koeffizienten nicht. Aus $p(z_1) = 0$ folgt $0 = overline(p(z_1)) = sum overline(a_k) overline(z_1)^k = sum a_k overline(z_1)^k = p(overline(z_1))$.
-]
-
-#merke[Folgerung: Ein reelles Polynom von *ungeradem* Grad hat mindestens eine *reelle* Nullstelle, weil die komplexen Nullstellen paarweise auftreten.]
-
-#alltag[Wie eine Brücke, ein Gebäude oder ein Auto schwingt, steht in den Nullstellen eines Polynoms (dem «charakteristischen Polynom» seiner Schwingungsgleichung). Der Imaginärteil einer Nullstelle ist die Schwingungsfrequenz, der Realteil sagt, ob die Schwingung abklingt (negativ) oder sich aufschaukelt (positiv). Ingenieure prüfen deshalb, dass alle Nullstellen in der linken Halbebene liegen. Dass sie paarweise konjugiert auftreten, kommt daher, dass die Koeffizienten (Massen, Federn, Dämpfer) reell sind.]
-
-#rezept[Alle Nullstellen eines Polynoms finden][
-  + Ist eine komplexe Nullstelle $z_1$ gegeben, ist bei reellen Koeffizienten auch $overline(z_1)$ eine. Das Produkt $(z - z_1)(z - overline(z_1))$ ausrechnen (es ist reell).
-  + Polynomdivision durch dieses quadratische Polynom.
-  + Im Restpolynom Nullstellen *raten*: Bei ganzzahligen Koeffizienten und Leitkoeffizient $1$ sind ganzzahlige Nullstellen Teiler des konstanten Terms. Probiere $plus.minus 1$, $plus.minus 2$, $dots$, auch $plus.minus i$.
-  + Gefundene Nullstelle abspalten, wiederholen, bis ein quadratisches Polynom übrig bleibt; dieses mit der Mitternachtsformel lösen.
-]
-
-#bsp[$x^5 - 4x^4 + 10x^3 - 14x^2 + 9x - 10 = 0$, gegeben $x_1 = 1 + 2i$][
-  *Schritt 1.* Die Koeffizienten sind reell, also ist auch $x_2 = 1 - 2i$ eine Nullstelle. Das Produkt der Faktoren:
-  $ (x - (1 + 2 i))(x - (1 - 2 i)) = (x - 1)^2 - (2 i)^2 = x^2 - 2x + 1 + 4 = x^2 - 2x + 5. $
-  (Dritte binomische Formel mit $a = x - 1$, $b = 2i$.)
-
-  *Schritt 2.* Polynomdivision:
-  $ (x^5 - 4x^4 + 10x^3 - 14x^2 + 9x - 10) : (x^2 - 2x + 5) = x^3 - 2x^2 + x - 2. $
-  Kontrolle durch Ausmultiplizieren: $(x^2 - 2x + 5)(x^3 - 2x^2 + x - 2) = x^5 - 4x^4 + 10x^3 - 14x^2 + 9x - 10$. #sym.checkmark
-
-  *Schritt 3.* Nullstellen von $x^3 - 2x^2 + x - 2$ raten. Teiler von $-2$: $plus.minus 1$, $plus.minus 2$. $x = 2$: $8 - 8 + 2 - 2 = 0$. #sym.checkmark Oder man sieht die Faktorisierung durch Gruppieren:
-  $ x^3 - 2x^2 + x - 2 = x^2 (x - 2) + (x - 2) = (x^2 + 1)(x - 2). $
-  *Schritt 4.* $x^2 + 1 = 0 <=> x = plus.minus i$.
-
-  #grid(columns: (1fr, 5.4cm), column-gutter: 12pt, align: horizon,
-  [
-    *Alle fünf Nullstellen:*
-    $ x_1 = 1 + 2i, quad x_2 = 1 - 2i, quad x_3 = 2, quad x_4 = i, quad x_5 = -i. $
-    Rechts der reelle Graph: Er schneidet die $x$-Achse nur einmal, bei $x = 2$. Die vier komplexen Nullstellen sieht man im reellen Bild nicht.
-  ],
-  image("figs/a03_poly.svg", width: 100%))
-]
-
-// ALLTAG-BEGIN
 == Wo man das im Alltag und im Beruf braucht
 
 #alltag[*Wechselstrom mit komplexen Zahlen.* Die Steckdose liefert $u(t) = hat(u) cos(omega t)$, aber Spulen und Kondensatoren verschieben den Strom gegenüber der Spannung. Ein Elektroingenieur ersetzt die Funktion durch einen komplexen Zeiger $hat(u) e^(j omega t)$ und rechnet mit Widerständen $R$, $j omega L$, $1\/(j omega C)$ wie mit gewöhnlichen Zahlen. Aus Differentialgleichungen wird Algebra. Das Resultat: Phasenverschiebung und Resonanzfrequenz eines Schwingkreises lassen sich in einer Zeile ablesen. Jedes Netzteil, jeder Lautsprecherfilter und jeder Radiotuner ist so entworfen.]
 
 #alltag[*Fourier, MP3 und WLAN.* Jedes Signal ist eine Summe von Schwingungen $e^(j omega t)$. Das Rechnen mit komplexen Exponentialfunktionen macht daraus eine Maschine: Die Fourier-Transformation (in Computern als FFT) zerlegt Musik in ihre Frequenzen, und MP3 speichert nur die, die das Ohr hört. WLAN und LTE senden viele Frequenzen gleichzeitig (OFDM), jede mit einer komplexen Zahl als «Daten»: Betrag und Phase tragen die Bits. Ohne $e^(j phi) = cos phi + j sin phi$ gäbe es kein Handy in der heutigen Form.]
 
-#alltag[*Fraktale aus $z^2 + c$.* Wiederholt man $z_(n+1) = z_n^2 + c$ in der komplexen Ebene und färbt jeden Punkt $c$ danach, ob die Folge beschränkt bleibt, erhält man die Mandelbrot-Menge, eine der berühmtesten Figuren der Mathematik. Dieselbe Regel, die man mit zwei Zeilen Code programmiert, erzeugt unendlich viele Details. Die Technik der Iteration komplexer Funktionen wird auch für Computergrafik (Landschaften, Wolken) und für die Untersuchung chaotischer Systeme genutzt.]
-
 #photo(("a_scope",), [Eine Sinusspannung auf dem Oszilloskop: Der komplexe Zeiger dreht sich, was man sieht, ist seine Projektion. #credit[Pittigrilli, CC BY-SA 4.0, Wikimedia Commons]], ht: 5cm)
-// ALLTAG-END
 
 #aufgaben()
 
@@ -333,16 +207,6 @@ $ p(z) = a_n (z - z_1)(z - z_2) dots (z - z_n). $]
   Probe: Die reelle Lösung $-2$ ist offensichtlich. Die anderen beiden sind konjugiert, wie es bei der reellen Gleichung $z^3 + 8 = 0$ sein muss.
 ]
 
-#aufg[Quadratische Gleichung][
-  Löse $z^2 - (3 + i) z + (2 + 2 i) = 0$.
-][
-  Diskriminante: $(3 + i)^2 - 4(2 + 2 i) = 9 + 6i - 1 - 8 - 8i = -2i$.
-
-  Wurzel aus $-2i = 2 e^(-i pi\/2)$: $plus.minus sqrt(2) e^(-i pi\/4) = plus.minus (1 - i)$.
-  $ z_(1,2) = ((3 + i) plus.minus (1 - i))/2 quad => quad z_1 = 2, quad z_2 = 1 + i. $
-  Probe: $z_1 + z_2 = 3 + i$ und $z_1 z_2 = 2 + 2i$ (Satz von Vieta). #sym.checkmark
-]
-
 #aufg[Gebiete in der Ebene][
   Skizziere die Menge aller $z in CC$ mit (a) $|z - i| <= 1$, (b) $Re(z^2) = 0$.
 ][
@@ -361,10 +225,9 @@ $ p(z) = a_n (z - z_1)(z - z_2) dots (z - z_n). $]
 ]
 
 #kurz[
-  - $z = x + i y = r e^(i phi)$, $r = sqrt(x^2 + y^2)$, $phi$ aus $arctan(y\/x)$ *mit Quadrantenkorrektur*.
+  - $z = r e^(i phi)$, $r = sqrt(x^2 + y^2)$, $phi$ aus $arctan(y\/x)$ *mit Quadrantenkorrektur*.
   - Eulerformel $e^(i phi) = cos phi + i sin phi$: Punkt auf dem Einheitskreis.
-  - Konjugieren spiegelt an der reellen Achse; $z overline(z) = |z|^2$.
-  - Addieren kartesisch (Vektoren), Multiplizieren/Dividieren exponentiell: Beträge multiplizieren/dividieren, Winkel addieren/subtrahieren.
+  - Multiplizieren: Beträge multiplizieren, Winkel addieren (Drehstreckung). Dividieren: dividieren und subtrahieren.
   - Potenz: $z^n = r^n e^(i n phi)$. Wurzeln: $n$ Lösungen $root(n, r) e^(i(phi + 2pi k)\/n)$, ein regelmässiges $n$-Eck.
-  - Polynom vom Grad $n$: genau $n$ komplexe Nullstellen. Reelle Koeffizienten: komplexe Nullstellen in konjugierten Paaren.
+  - $|z - z_0| = r$ ist ein Kreis um $z_0$ mit Radius $r$.
 ]

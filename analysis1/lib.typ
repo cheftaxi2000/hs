@@ -110,7 +110,7 @@
     counter(math.equation).update(0)
     counter(figure.where(kind: image)).update(0)
     v(0.3cm)
-    if it.numbering != none { text(font: sans, size: 15pt, weight: "bold")[Kapitel #counter(heading).display("1")]; v(0.1cm) }
+    if it.numbering != none { text(font: sans, size: 15pt, weight: "bold")[Woche #counter(heading).display("1")]; v(0.1cm) }
     par(justify: false, text(font: sans, size: 23pt, weight: "bold", hyphenate: false, it.body))
     v(0.1cm); line(length: 100%, stroke: 0.8pt); v(0.7cm)
   }
@@ -143,3 +143,10 @@
 #let photo(names, cap, ht: 4.6cm, gap: 6pt) = figure(
   box(names.map(n => _ph(n, ht)).join(h(gap))), caption: cap)
 #let credit(t) = text(size: 7.5pt, fill: luma(110))[Foto: #t]
+
+// ---------- Kopf eines Wochenkapitels ----------
+#let woche(n, ref, body) = block(width: 100%, spacing: 1.2em, {
+  text(font: sans, size: 9pt, weight: "bold", fill: cbl)[Vorlesungswoche #n · Kapitel #ref]
+  v(-3pt)
+  text(size: 9.5pt, style: "italic", body)
+})
