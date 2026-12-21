@@ -11,7 +11,7 @@
     #v(0.2cm)
     #text(font: sans, size: 14pt)[Maximilian Prym]
     #v(-0.15cm)
-    #text(font: sans, size: 12pt, fill: luma(80))[Herbstsemester 2025/26]
+    #text(font: sans, size: 12pt, fill: luma(80))[Herbstsemester 2026]
   ]
 ]
 
@@ -23,9 +23,19 @@
   #outline(title: none, depth: 2, indent: 1.4em)
 ]
 
-#include "ch01.typ"
-#include "ch02.typ"
-#include "ch03.typ"
-#include "ch04.typ"
-#include "ch05.typ"
+#include "w01.typ"
+#include "w02.typ"
+#include "w03.typ"
+#include "w04.typ"
+#include "w05.typ"
+#include "w06.typ"
+#include "w07.typ"
+#include "w08.typ"
+#include "w09.typ"
+#include "w10.typ"
+#include "w11.typ"
+#include "w12.typ"
+#include "w13.typ"
+#include "w14.typ"
+#include "resuemee.typ"
 #include "anhang.typ"

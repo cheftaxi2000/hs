@@ -5,8 +5,9 @@ import { openFeedback } from './feedback.js';
 const SUBJECTS = [
   { group: 'Mechanik 1', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 159, size: '11.7 MB', lang: 'Deutsch',
     desc: 'Kinematik des Punktes und des starren Körpers, Kräfte und Momente, Statik, Fachwerke, Reibung, Seile, Beanspruchung.' },
-  { group: 'Analysis 1', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 120, size: '5.2 MB', lang: 'Deutsch',
-    desc: 'Folgen und Funktionen, Differentialrechnung, komplexe Zahlen, Integralrechnung, Reihen und Taylor.' },
+  { group: 'Analysis 1', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 153, size: '6.1 MB', lang: 'Deutsch',
+    desc: 'In der Reihenfolge der Vorlesung, ein Kapitel pro Woche (Woche 1 bis 14): Folgen und Funktionen, Differentialrechnung, komplexe Zahlen, Kurven, Integralrechnung, Reihen und Taylor, Volumen, Schwerpunkte und Trägheitsmomente, uneigentliche Integrale. Mit der vollständig gelösten Basisprüfung Sommer 2026 und einem Resümee für die Prüfung.',
+    extra: { pdf: 'analysis1/Analysis1_Resuemee.pdf', label: 'Resümee für die Prüfung', pages: 8, size: '0.3 MB' } },
   { group: 'Lineare Algebra', pdf: 'linalg1/Lineare_Algebra_Skript.pdf', pages: 137, size: '4.8 MB', lang: 'Deutsch',
     desc: 'Gleichungssysteme und Gauss, Matrizen, Determinanten, Vektorräume, lineare Abbildungen und Fraktale.' },
   { group: 'Informatik', pdf: 'informatics1/Informatics_Script.pdf', pages: 227, size: '6.6 MB', lang: 'Englisch',
@@ -47,7 +48,8 @@ function index(initial) {
       el('div', { class: 'room-d' },
         el('p', { html: s.desc }),
         el('p', { class: 'room-m', html: `Sprache: ${s.lang} · Jedes Kapitel mit Beispielen, Aufgaben mit Lösungen und einem Abschnitt «Wo man das im Alltag und im Beruf braucht».` }),
-        el('a', { class: 'btn solid', ...dl(s), html: 'PDF herunterladen' })));
+        el('a', { class: 'btn solid', ...dl(s), html: 'PDF herunterladen' }),
+        ...(s.extra ? [' ', el('a', { class: 'btn', ...dl(s.extra), html: `${s.extra.label} (${s.extra.pages} Seiten · ${s.extra.size})` })] : [])));
     room.classList.remove('in'); void room.offsetWidth; room.classList.add('in');
     if (scroll) room.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
