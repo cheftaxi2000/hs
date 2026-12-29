@@ -1,0 +1,113 @@
+/* Figuren der Gruppe mech-d (Fachwerke, Reibung, Seil, Beanspruchung). Präfix md-. Farben nur über Variablen.
+   Kräfte (Lasten, Lager) orange; N blau (x), Q gelb (y), M grün (z); Zug rot, Druck blau; Winkel violett. */
+.md-fig line, .md-fig polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.md-drag { touch-action: pan-y; cursor: ew-resize; }
+
+.md-ground { stroke: var(--fg); stroke-width: 2; }
+.md-hatch { stroke: var(--muted); stroke-width: 1; }
+.md-support { fill: var(--field); stroke: var(--fg); stroke-width: 1.6; stroke-linejoin: round; }
+.md-pin { fill: var(--field); stroke: var(--fg); stroke-width: 1.6; }
+.md-body { fill: color-mix(in srgb, var(--muted) 14%, var(--field)); stroke: var(--fg); stroke-width: 1.6; stroke-linejoin: round; }
+.md-body.faint { fill: color-mix(in srgb, var(--muted) 7%, var(--field)); stroke: var(--muted); stroke-width: 1.2; }
+.md-ghost { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.md-fig polyline.md-ghost, .md-fig line.md-ghost { fill: none; }
+.md-guide { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 4 4; }
+.md-thin { stroke: var(--muted); stroke-width: 1.1; }
+.md-axis { stroke: var(--muted); stroke-width: 1.2; } .md-axis-head { fill: var(--muted); }
+.md-dim { stroke: var(--c-angle); stroke-width: 1.3; } .md-dim-head { fill: var(--c-angle); }
+.md-ang { stroke: var(--c-angle); stroke-width: 1.8; } .md-ang-head { fill: var(--c-angle); }
+.md-cut { stroke: var(--c-angle); stroke-width: 2; stroke-dasharray: 7 5; }
+.md-cone { fill: color-mix(in srgb, var(--c-angle) 13%, transparent); stroke: none; }
+.md-cone-edge { stroke: var(--c-angle); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.md-dot { fill: var(--c-point); }
+.md-dot-fg { fill: var(--fg); }
+
+/* Stäbe */
+.md-bar { stroke: color-mix(in srgb, var(--muted) 70%, var(--fg)); stroke-width: 4; }
+.md-fig line.md-zug { stroke: var(--c-point); stroke-width: 4.5; }
+.md-fig line.md-druck { stroke: var(--c-x); stroke-width: 4.5; }
+.md-fig line.md-null { stroke: var(--muted); stroke-width: 2.4; stroke-dasharray: 5 5; }
+.md-fig line.md-bar.faint { opacity: 0.28; }
+.md-node { fill: var(--field); stroke: var(--fg); stroke-width: 1.8; }
+.md-node.on { fill: color-mix(in srgb, var(--c-angle) 30%, var(--field)); stroke: var(--c-angle); stroke-width: 2.4; }
+.md-halo { fill: color-mix(in srgb, var(--c-angle) 14%, transparent); stroke: var(--c-angle); stroke-width: 1.3; stroke-dasharray: 4 3; }
+
+/* Kräfte */
+.md-f { stroke: var(--c-force); stroke-width: 3; } .md-f-head { fill: var(--c-force); }
+.md-fig line.md-f.thin { stroke-width: 1.8; }
+.md-fig line.md-f.dash { stroke-width: 2.2; stroke-dasharray: 5 4; }
+.md-zugf { stroke: var(--c-point); stroke-width: 3; } .md-zugf-head { fill: var(--c-point); }
+.md-druckf { stroke: var(--c-x); stroke-width: 3; } .md-druckf-head { fill: var(--c-x); }
+.md-unk { stroke: var(--fg); stroke-width: 2; } .md-unk-head { fill: var(--fg); }
+.md-fig line.md-unk.dash { stroke-dasharray: 5 4; }
+.md-n { stroke: var(--c-x); stroke-width: 3; } .md-n-head { fill: var(--c-x); }
+.md-q { stroke: var(--c-y); stroke-width: 3; } .md-q-head { fill: var(--c-y); }
+.md-m { stroke: var(--c-z); stroke-width: 2.6; } .md-m-head { fill: var(--c-z); }
+.md-v { stroke: var(--c-point); stroke-width: 2.8; } .md-v-head { fill: var(--c-point); }
+.md-load { stroke: var(--c-force); stroke-width: 1.6; } .md-load-head { fill: var(--c-force); }
+
+/* Balken, Seil, Verläufe */
+.md-beam { fill: color-mix(in srgb, var(--muted) 22%, var(--field)); stroke: var(--fg); stroke-width: 1.5; }
+.md-beam.faint { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
+.md-rope { stroke: var(--fg); stroke-width: 3; }
+.md-fig polyline.md-rope { stroke-width: 3; }
+.md-fig polyline.md-rope.seg { stroke: var(--c-force); stroke-width: 6; opacity: 0.55; }
+.md-fig polyline.md-parab { stroke: var(--c-rho); stroke-width: 2; stroke-dasharray: 6 5; }
+.md-fig polyline.md-ratio { stroke: var(--c-force); stroke-width: 2.6; }
+.md-area-n { fill: color-mix(in srgb, var(--c-x) 13%, transparent); stroke: none; }
+.md-area-q { fill: color-mix(in srgb, var(--c-y) 17%, transparent); stroke: none; }
+.md-area-m { fill: color-mix(in srgb, var(--c-z) 15%, transparent); stroke: none; }
+.md-fig polyline.md-cn { stroke: var(--c-x); stroke-width: 2.4; }
+.md-fig polyline.md-cq { stroke: var(--c-y); stroke-width: 2.4; }
+.md-fig polyline.md-cm { stroke: var(--c-z); stroke-width: 2.4; }
+.md-fig .faint { opacity: 0.32; }
+.md-dot-n { fill: var(--c-x); } .md-dot-q { fill: var(--c-y); } .md-dot-m { fill: var(--c-z); }
+
+/* interaktive Figuren */
+.md-inter .md-fig { max-width: 720px; margin-inline: auto; background: transparent; }
+.md-inter .anim-label { font-size: clamp(11.5px, 3.6cqw, 19px); }
+.md-ctl { display: grid; gap: 8px; max-width: 640px; margin: 12px auto 0; }
+.md-slider { grid-template-columns: minmax(7.5em, auto) minmax(0, 1fr) minmax(5.6em, auto); font-size: 0.9375rem; }
+.md-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 4px; }
+.md-read { font-size: 0.9375rem; margin-top: 10px; }
+.md-read .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; align-items: baseline; }
+.md-read .katex { white-space: nowrap; }
+.md-state { display: inline-block; padding: 3px 12px; font-weight: 600; box-shadow: inset 0 0 0 1.5px currentColor; }
+.md-state.ok { color: var(--ok); } .md-state.bad { color: var(--bad); }
+.md-step .anim-label.abox { line-height: 1.15; }
+@media (max-width: 480px) {
+  .md-inter.vdemo { padding: 10px 6px 14px; }
+  .md-slider { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; font-size: 0.875rem; }
+}
+.md-fig line.md-bar.md-cutbar { stroke: var(--c-angle); }
+.md-fig line.md-w0 { stroke-width: 2.6; } .md-fig line.md-w1 { stroke-width: 3.6; } .md-fig line.md-w2 { stroke-width: 4.8; } .md-fig line.md-w3 { stroke-width: 6; } .md-fig line.md-w4 { stroke-width: 7.2; }
+.md-nulls { display: grid; gap: 2px; min-height: 4.6em; align-content: start; }
+.md-inter .md-fig { width: 100%; }
+/* breite Fenster: Zeichnung links, Bedienung und Zahlen rechts */
+@media (min-width: 1024px) {
+  figure.vdemo.md-inter { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; padding: 14px 18px 18px; }
+  figure.vdemo.md-inter > .md-fig { grid-column: 1; grid-row: 1 / span 2; max-width: calc((100svh - var(--topbar) - 90px) * 1.45); }
+  figure.vdemo.md-inter > .md-ctl { grid-column: 2; grid-row: 1; margin-top: 8px; width: 100%; }
+  figure.vdemo.md-inter > figcaption.md-read { grid-column: 2; grid-row: 2; text-align: left; justify-items: stretch; align-self: start; margin-top: 16px; }
+  figure.vdemo.md-inter .md-chips, figure.vdemo.md-inter .md-read .row { justify-content: flex-start; }
+}
+:root .md-chips .kf-chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.md-safe { fill: color-mix(in srgb, var(--ok) 13%, transparent); stroke: none; }
+.md-fig line.md-limit-slide { stroke: var(--c-x); stroke-width: 2.2; }
+.md-fig polyline.md-limit-tip { stroke: var(--c-y); stroke-width: 2.2; }
+.md-dot-ok { fill: var(--ok); }
+.md-person { fill: var(--field); stroke: var(--fg); stroke-width: 2.4; }
+.md-fig line.md-person { fill: none; }
+.md-fig line.md-ladder { stroke: color-mix(in srgb, var(--fg) 75%, var(--field)); stroke-width: 2.2; }
+.md-fig polyline.md-rope.seg-el { stroke-width: 6; }
+.md-fig line.md-tens, .md-fig polyline.md-tens { stroke: var(--c-force); stroke-linecap: round; }
+.md-fig line.md-tens.md-w0, .md-fig polyline.md-tens.md-w0 { stroke-width: 2.6; }
+.md-fig line.md-tens.md-w1, .md-fig polyline.md-tens.md-w1 { stroke-width: 3.6; }
+.md-fig line.md-tens.md-w2, .md-fig polyline.md-tens.md-w2 { stroke-width: 4.8; }
+.md-fig line.md-tens.md-w3, .md-fig polyline.md-tens.md-w3 { stroke-width: 6; }
+.md-fig line.md-tens.md-w4, .md-fig polyline.md-tens.md-w4 { stroke-width: 7.4; }
+.md-fig polyline.md-exp { stroke: var(--c-force); stroke-width: 2.4; fill: none; }
+.md-load-line { stroke: var(--c-force); stroke-width: 1.6; }
+.md-arm { stroke: var(--c-angle); stroke-width: 1.8; stroke-dasharray: 4 4; }
+.md-dot-n { fill: var(--c-x); }
+.md-fig line.md-tangent { stroke: var(--fg); stroke-width: 2; }

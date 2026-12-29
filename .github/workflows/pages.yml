@@ -1,0 +1,61 @@
+name: GitHub Pages
+
+# Veröffentlicht die Lernstoff-Seite: /hs/ = index.html + assets/ + die PDFs, /hs/errors/ = Meldungen,
+# /hs/animationen/ = die Galerie, die hier aus animationen/ gebaut wird.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: animationen/package-lock.json
+      - name: Animationen testen und bauen
+        working-directory: animationen
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets errors _site/
+          cp -r animationen/dist _site/animationen
+          for d in mechanik1 analysis1 linalg1 informatics1 chemistry1; do
+            mkdir -p "_site/$d" && cp "$d"/*.pdf "_site/$d/"
+          done
+      - name: Dateien versionieren (Browser lädt nach jedem Deployment neu)
+        run: |
+          V="${GITHUB_SHA::7}"
+          sed -i -E "s#((href|src)=\"(\.\./)?assets/[^\"]+\.(css|js))\"#\1?v=$V\"#g" _site/index.html _site/errors/index.html
+          find _site/assets/js -name '*.js' -exec sed -i -E "s#((from|import\() *'\.{1,2}/[^']+\.js)'#\1?v=$V'#g" {} +
+          grep -c "?v=$V" _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,24 @@
+/* Figuren der Gruppe ana-a. Präfix ana-a-. Farben nur über Variablen. */
+.ana-a-stage { position: relative; container-type: inline-size; width: 100%; }
+.ana-a-stage svg { display: block; width: 100%; height: auto; touch-action: auto; cursor: default; }
+.ana-a-axis { stroke: var(--muted); stroke-width: 1.2; }
+.ana-a-head { fill: var(--muted); }
+.ana-a-seg { stroke-width: 7; stroke-linecap: butt; }
+.ana-a-tick { stroke: var(--fg); stroke-width: 1.6; }
+.ana-a-row.r0 .ana-a-seg { stroke: var(--a-f); }
+.ana-a-row.r1 .ana-a-seg { stroke: var(--a-sec); }
+.ana-a-row.r2 .ana-a-seg { stroke: var(--a-g); }
+.ana-a-fan { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.ana-a-fan.s0 { fill: color-mix(in srgb, var(--a-sec) 9%, transparent); }
+.ana-a-fan.s1 { fill: color-mix(in srgb, var(--a-g) 9%, transparent); }
+.ana-a-lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; pointer-events: none; font-size: clamp(12px, 3cqw, 17px); }
+.ana-a-lbl.a-l { transform: translate(0, -50%); }
+.ana-a-lbl.a-r { transform: translate(-100%, -50%); }
+.ana-a-lbl.ink0 { color: var(--a-f); }
+.ana-a-lbl.ink1 { color: var(--a-sec); }
+.ana-a-lbl.ink2 { color: var(--a-g); }
+.ana-a-lbl.num { color: var(--fg); font-size: clamp(11px, 2.6cqw, 14px); }
+.ana-a-lbl.fac { color: var(--fg); }
+
+/* Auf schmalen Bildschirmen etwas Rand, damit Achsenzahlen und Achsennamen im Feld bleiben. */
+@media (max-width: 600px) { .ana-a-pad { width: 100%; padding: 0 12px; } }
