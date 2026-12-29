@@ -8,8 +8,8 @@ def schnitt():
     f.arrow(p, p + P(0.95, 0), c=F, lw=1.5); f.arrow(p, p + P(0, 0.95), c=F, lw=1.5); f.arc(p + P(0, -0.0), 0.5, -50, 50, col=M, lw=1.3, arrow=True)
     f.text(p + P(1.3, -0.0), "$N$", c=F, size=9); f.text(p + P(-0.35, 1.05), "$Q_y$", c=F, size=9); f.text(p + P(0.95, 0.75), "$M_z$", c=M, size=9)
     q = P(8.8, 2.35)
-    f.arrow(q, q - P(0.95, 0), c=F, lw=1.5); f.arrow(q, q - P(0, 0.95), c=F, lw=1.5); f.arc(q, 0.5, 130, 230, col=M, lw=1.3, arrow=True)
-    f.text(q - P(1.3, 0.0), "$N$", c=F, size=9); f.text(q + P(0.35, -1.05), "$Q_y$", c=F, size=9); f.text(q + P(-0.95, -0.75), "$M_z$", c=M, size=9)
+    f.arrow(q, q - P(0.95, 0), c=F, lw=1.5); f.arrow(q, q - P(0, 0.95), c=F, lw=1.5); f.arc(q, 0.5, 230, 130, col=M, lw=1.3, arrow=True)
+    f.text(q - P(1.3, 0.0), "$N$", c=F, size=9); f.text(q + P(0.35, -1.05), "$Q_y$", c=F, size=9); f.text(q + P(-0.95, 0.75), "$M_z$", c=M, size=9)
     f.cap((3.5, 0.9), "linker Teil: positives Schnittufer", size=8); f.cap((10.5, 3.6), "rechter Teil: negatives Schnittufer", size=8)
     f.save("k14_schnitt")
 
@@ -22,8 +22,8 @@ def diagramme():
     beam_top(x0, y, L, None); f.dload(x0, x0 + L, y + 0.05, 0.8, n=10)
     f.text((x0 + L / 2, y + 1.15), "$q_0$", c=F, size=9)
     yq = 4.6; f.line((x0, yq), (x0 + L, yq), c=GREY, lw=0.6)
-    f.poly([(x0, yq), (x0, yq + 0.9), (x0 + L, yq - 0.9), (x0 + L, yq)], fc="#dfe9f4", ec=V, lw=1.1, z=1)
-    f.text((x0 - 0.45, yq), "$Q_y$", size=9); f.text((x0 + 0.3, yq + 1.25), r"$q_0L/2$", c=V, size=8); f.text((x0 + L - 0.3, yq - 1.2), r"$-q_0L/2$", c=V, size=8)
+    f.poly([(x0, yq), (x0, yq - 0.9), (x0 + L, yq + 0.9), (x0 + L, yq)], fc="#dfe9f4", ec=V, lw=1.1, z=1)
+    f.text((x0 - 0.45, yq), "$Q_y$", size=9); f.text((x0 + 0.3, yq - 1.2), r"$-q_0L/2$", c=V, size=8); f.text((x0 + L - 0.3, yq + 1.25), r"$q_0L/2$", c=V, size=8)
     ym = 1.9; f.line((x0, ym), (x0 + L, ym), c=GREY, lw=0.6)
     xs = np.linspace(0, 1, 60); f.poly([(x0, ym)] + [(x0 + L * x, ym + 1.3 * 4 * x * (1 - x)) for x in xs], fc="#dff0e8", ec=M, lw=1.1, z=1)
     f.text((x0 - 0.45, ym), "$M_z$", size=9); f.text((x0 + L / 2, ym + 1.65), r"$q_0L^2/8$", c=M, size=8)
@@ -52,8 +52,8 @@ def element():
     f.arrow((x1, 1.4), (x1, 2.4), c=F, lw=1.4) if False else None
     f.arrow((x1, 1.4), (x1, 0.4), c=F, lw=0) if False else None
     f.arrow((x1, 0.4), (x1, 1.4), c=F, lw=1.4); f.text((x1 + 1.0, 0.55), r"$Q_y+\mathrm{d}Q_y$", c=F, size=9)
-    f.arc((x0, 1.4), 0.5, 60, 300, col=M, lw=1.2, arrow=True); f.text((x0 - 0.9, 2.1), r"$M_z$", c=M, size=9)
-    f.arc((x1, 1.4), 0.5, 120, -120, col=M, lw=1.2, arrow=True); f.text((x1 + 1.6, 2.2), r"$M_z+\mathrm{d}M_z$", c=M, size=9)
+    f.arc((x0, 1.4), 0.55, 240, 110, col=M, lw=1.2, arrow=True); f.text((x0 - 0.9, 2.1), r"$M_z$", c=M, size=9)
+    f.arc((x1, 1.4), 0.55, -60, 70, col=M, lw=1.2, arrow=True); f.text((x1 + 1.6, 2.2), r"$M_z+\mathrm{d}M_z$", c=M, size=9)
     f.dim((x0, 3.7), (x1, 3.7), r"$\mathrm{d}x$", off=0.0, size=8.5)
     f.save("k14_element")
 

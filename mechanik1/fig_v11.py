@@ -412,13 +412,13 @@ def regeln():
         f.beam((x0, yb), (x0 + W, yb), lw=2.6)
         if i == 1: f.dload(x0, x0 + W, yb + 0.05, 0.55, n=8)
         if i == 2: f.arrow((x0 + W / 2, yb + 0.85), (x0 + W / 2, yb + 0.06), c=F, lw=1.5)
-        if i == 3: f.moment(P(x0 + W / 2, yb), 0.32, 200, -100, col=M)
+        if i == 3: f.moment(P(x0 + W / 2, yb), 0.32, -20, 280, col=M)
         # Q
         yq = 3.6; f.line((x0, yq), (x0 + W, yq), c=GREY, lw=0.6)
-        if i == 0: f.path([(x0, yq + 0.45), (x0 + W, yq + 0.45)], c=F, lw=1.5)
-        if i == 1: f.path([(x0, yq + 0.6), (x0 + W, yq - 0.6)], c=F, lw=1.5)
-        if i == 2: f.path([(x0, yq + 0.45), (x0 + W / 2, yq + 0.45)], c=F, lw=1.5); f.path([(x0 + W / 2, yq - 0.45), (x0 + W, yq - 0.45)], c=F, lw=1.5); f.line((x0 + W / 2, yq + 0.45), (x0 + W / 2, yq - 0.45), c=F, lw=0.7, dash=(2, 2))
-        if i == 3: f.path([(x0, yq + 0.35), (x0 + W, yq + 0.35)], c=F, lw=1.5)
+        if i == 0: f.path([(x0, yq - 0.45), (x0 + W, yq - 0.45)], c=F, lw=1.5)
+        if i == 1: f.path([(x0, yq - 0.6), (x0 + W, yq + 0.6)], c=F, lw=1.5)
+        if i == 2: f.path([(x0, yq - 0.45), (x0 + W / 2, yq - 0.45)], c=F, lw=1.5); f.path([(x0 + W / 2, yq + 0.45), (x0 + W, yq + 0.45)], c=F, lw=1.5); f.line((x0 + W / 2, yq + 0.45), (x0 + W / 2, yq - 0.45), c=F, lw=0.7, dash=(2, 2))
+        if i == 3: f.path([(x0, yq - 0.35), (x0 + W, yq - 0.35)], c=F, lw=1.5)
         # M
         ym = 1.4; f.line((x0, ym), (x0 + W, ym), c=GREY, lw=0.6)
         xs = np.linspace(0, 1, 60)

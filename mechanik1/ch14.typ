@@ -69,7 +69,7 @@ Gleichwertig und oft schneller: Die Beanspruchung am positiven Schnittufer bei $
 #fg("k14_diagramme", [Die beiden wichtigsten Grundfälle mit Querkraft- und Momentenverlauf (Lasten nach unten). Das Biegemoment ist dort extremal, wo die Querkraft null ist oder springt.])
 
 #bsp[Kragarm mit außermittiger Last][
-  Greift die Kraft $F$ am Kragarm nicht in der Achse an, sondern im Abstand $e$ seitlich daneben ($e < a\/2$ bei quadratischem Querschnitt der Seite $a$), kommt zur Querkraft $Q_y = F$ und zum Biegemoment $M_z = (L - x) F$ noch ein *Torsionsmoment* $T(x) = -e F$ hinzu: Die Last dreht den Träger um seine Achse. An der Einspannung entstehen dann die Kraft $A_y = F$ und ein Moment mit den Komponenten $M_(A x) = e F$ und $M_(A z) = -L F$.
+  Greift die Kraft $F$ (in $+y$-Richtung) am Kragarm nicht in der Achse an, sondern im Abstand $e$ seitlich daneben ($e < a\/2$ bei quadratischem Querschnitt der Seite $a$), kommt zur Querkraft $Q_y = F$ und zum Biegemoment $M_z = (L - x) F$ noch ein *Torsionsmoment* $T(x) = -e F$ hinzu: Die Last dreht den Träger um seine Achse. An der Einspannung entstehen dann die Kraft $A_y = -F$ und ein Moment mit den Komponenten $M_(A x) = e F$ und $M_(A z) = -L F$.
 ]
 
 #bsp[Vertikale Säule unter Eigengewicht][
@@ -115,8 +115,8 @@ Zwischen Belastung, Querkraft und Biegemoment bestehen feste Zusammenhänge. Man
 Kräftegleichgewicht in $y$-Richtung: $Q_y (x + dif x) - Q_y (x) + q_y dif x = 0$, also $dif Q_y = -q_y dif x$. Momentengleichgewicht um die rechte Schnittstelle (bis auf Größen höherer Ordnung in $dif x$): $M_z (x + dif x) - M_z (x) + Q_y dif x = 0$, also $dif M_z = -Q_y dif x$.
 
 #satz[Differentialbeziehungen][
-  #gl($ Q_y' = -q_y, wide M_z' = -Q_y, wide "also" quad M_z'' = q_y. $)
-  Für die andere Biegeebene gilt entsprechend $Q_z' = -q_z$ und $M_y' = Q_z$.
+  #gl($ Q'_y = -q_y, wide M'_z = -Q_y, wide "also" quad M''_z = q_y. $)
+  Für die andere Biegeebene gilt entsprechend $Q'_z = -q_z$ und $M'_y = Q_z$.
 ]
 
 #intu[
@@ -158,20 +158,20 @@ Daraus ergeben sich Regeln, mit denen man jedes Diagramm skizzieren und jede Rec
 ]
 
 #bsp[Dreipunktbiegung durch Integration][
-  Im Bereich $x in [0, a)$ und $x in (a, L]$ verschwindet die Last, also $Q_y'' = 0$ und $M_z'' = 0$: Beide Funktionen sind jeweils linear, mit vier Integrationskonstanten. Die Randbedingungen $M_z(0) = M_z(L) = 0$ (gelenkige Lager) fixieren zwei davon. Die übrigen zwei folgen aus den Übergangsbedingungen bei $x = a$: dem Sprung $Q_y(a^+) - Q_y(a^-) = -F$ und der Stetigkeit des Moments ($M = 0$ im Punkt). Man bekommt wieder dieselben Ergebnisse wie mit der Schnittmethode, aber systematischer.
+  Im Bereich $x in [0, a)$ und $x in (a, L]$ verschwindet die Last, also $Q''_y = 0$ und $M''_z = 0$: Beide Funktionen sind jeweils linear, mit vier Integrationskonstanten. Die Randbedingungen $M_z (0) = M_z (L) = 0$ (gelenkige Lager) fixieren zwei davon. Die übrigen zwei folgen aus den Übergangsbedingungen bei $x = a$: dem Sprung $Q_y (a^+) - Q_y (a^-) = F$ und der Stetigkeit des Moments ($M = 0$ im Punkt). Man bekommt wieder dieselben Ergebnisse wie mit der Schnittmethode, aber systematischer.
 ]
 
 #merke[
-  *Extremum des Biegemoments:* Aus $M_z' = -Q_y$ folgt, dass $M_z$ dort extremal ist, wo die Querkraft verschwindet (außer bei Randextrema und an Unstetigkeiten). In den Diagrammen oben sieht man das direkt: Bei der Gleichlast ist $Q_y = 0$ in der Mitte, dort liegt das Maximum.
+  *Extremum des Biegemoments:* Aus $M'_z = -Q_y$ folgt, dass $M_z$ dort extremal ist, wo die Querkraft verschwindet (außer bei Randextrema und an Unstetigkeiten). In den Diagrammen oben sieht man das direkt: Bei der Gleichlast ist $Q_y = 0$ in der Mitte, dort liegt das Maximum.
 ]
 
 == Gekrümmte Stabträger
 
 Für einen ebenen, kreisförmig gekrümmten Träger (Radius $R$, Lagewinkel $phi$) verwendet man die zylindrische Basis: $N$ tangential, $Q_r$ radial, $Q_z$ und die Momente $T$ (um die Tangente), $M_r$, $M_z$. Am Element der Länge $R dif phi$ ergeben die Gleichgewichtsbedingungen (Strich = Ableitung nach $phi$; $q_phi, q_r, q_z$ Streckenlasten):
 
-#gl($ N' + Q_r + R q_phi = 0, wide Q_r' - N + R q_r = 0, wide M_z' - R Q_r = 0 $)
+#gl($ N' + Q_r + R q_phi = 0, wide Q'_r - N + R q_r = 0, wide M'_z - R Q_r = 0 $)
 für Belastung in der Trägerebene, und
-#gl($ Q_z' + R q_z = 0, wide T' + M_r = 0, wide M_r' - T + R Q_z = 0 $)
+#gl($ Q'_z + R q_z = 0, wide T' + M_r = 0, wide M'_r - T + R Q_z = 0 $)
 für Belastung senkrecht dazu.
 
 #merke[
@@ -181,7 +181,7 @@ für Belastung senkrecht dazu.
 #fg("k14_bogen", [Halbkreisträger, bei $phi = pi$ eingespannt, am freien Ende $phi = 0$ durch $vF$ belastet. Schnitt beim Winkel $phi$.])
 
 #bsp[Halbkreisträger][
-  Schneidet man beim Winkel $phi$ und betrachtet das freie Stück, so muss die Schnittstelle die Kraft $F$ aufnehmen. In tangentiale und radiale Richtung zerlegt ergibt sich $N = F cos phi$ und $Q_r = F sin phi$. Der Hebelarm von $F$ bezüglich der Schnittstelle ist $R (1 - cos phi)$, also $M_z = R F (1 - cos phi)$. Kontrolle mit den Differentialbeziehungen ($q = 0$): $N' + Q_r = -F sin phi + F sin phi = 0$ ✓, $M_z' - R Q_r = R F sin phi - R F sin phi = 0$ ✓. An der Einspannung ($phi = pi$) ist das Moment am größten, $2 R F$.
+  Schneidet man beim Winkel $phi$ und betrachtet das freie Stück, so muss die Schnittstelle die Kraft $F$ aufnehmen. In tangentiale und radiale Richtung zerlegt ergibt sich $N = F cos phi$ und $Q_r = F sin phi$. Der Hebelarm von $F$ bezüglich der Schnittstelle ist $R (1 - cos phi)$, also $M_z = R F (1 - cos phi)$. Kontrolle mit den Differentialbeziehungen ($q = 0$): $N' + Q_r = -F sin phi + F sin phi = 0$ ✓, $M'_z - R Q_r = R F sin phi - R F sin phi = 0$ ✓. An der Einspannung ($phi = pi$) ist das Moment am größten, $2 R F$.
 ]
 
 #fehler[
@@ -268,7 +268,7 @@ für Belastung senkrecht dazu.
 #kurz[
   - Beanspruchung = Dyname der Schnittkräfte im Flächenmittelpunkt: $N$, $Q_y$, $Q_z$, $T$, $M_y$, $M_z$.
   - Schnittmethode: Bereiche bilden, schneiden, Gleichgewicht am Teil.
-  - $Q_y' = -q_y$, $M_z' = -Q_y$; Sprünge bei Einzelkräften und -momenten.
+  - $Q'_y = -q_y$, $M'_z = -Q_y$; Sprünge bei Einzelkräften und -momenten.
   - $M$ extremal bei $Q = 0$; $M = 0$ an Gelenken und freien Enden.
   - Gleichlast auf zwei Stützen: $M_"max" = q_0 L^2 \/ 8$. Einzellast: $M_"max" = F a b \/ L$. Kragarm mit Endlast: $M_"max" = F L$.
 ]
