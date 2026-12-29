@@ -1,4 +1,4 @@
-"""Zeichenbibliothek für das Mechanik-Skript. Einheit der Koordinaten: cm (= Mass auf dem Papier)."""
+"""Zeichenbibliothek für das Mechanik-Skript. Einheit der Koordinaten: cm (= Maß auf dem Papier)."""
 import os
 import numpy as np
 import matplotlib
@@ -14,19 +14,15 @@ for f in ("cmunrm", "cmunti", "cmunbx", "cmunbi"):
 plt.rcParams.update({
     "svg.fonttype": "path", "font.family": "CMU Serif", "font.size": 8,
     "mathtext.fontset": "cm", "axes.unicode_minus": False,
-    "svg.hashsalt": "mechanik1",   # deterministische SVG-IDs: Diffs zeigen nur echte Änderungen
 })
 
 INK = "#1b1b1b"; GREY = "#8d8d8d"; LIGHT = "#efefef"; MID = "#d9d9d9"
 V = "#1f5fa8"      # Geschwindigkeiten
 F = "#b3382c"      # Kräfte
 M = "#2a7f5a"      # Drehung, Momente
-FL = "#d99a90"     # Kraftkomponenten, Ersatzgrössen (aufgehellte Kraftfarbe)
-VL = "#8fb0d6"     # Geschwindigkeitskomponenten (aufgehellte Geschwindigkeitsfarbe)
-NEU = "#555555"    # neutrale Hervorhebung (Längen, Projektionen, Schnitte)
 PT = 28.3465       # Punkte pro cm
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figs")
-PNG = os.environ.get("FIGPNG", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".figpng"))  # Vorschau-PNGs (nicht im Repo)
+PNG = "/tmp/claude-0/-home-user-hs/86681ad6-701a-5310-b84c-b1468856c4a6/scratchpad/figpng"
 os.makedirs(OUT, exist_ok=True); os.makedirs(PNG, exist_ok=True)
 
 def P(*a): return np.array(a, dtype=float)
@@ -54,14 +50,16 @@ class Fig:
         ln, = s.ax.plot(pts[:, 0], pts[:, 1], color=c, lw=lw, zorder=z, solid_joinstyle="round")
         if dash: ln.set_dashes(dash)
     def guide(s, p, q, c=GREY, lw=0.6): s.line(p, q, c=c, lw=lw, dash=(4, 3), z=1)
-    def poly(s, pts, fc=LIGHT, ec=INK, lw=0.9, z=1, alpha=1):
-        s.ax.add_patch(Polygon(np.array(pts, float), closed=True, fc=fc, ec=ec, lw=lw, zorder=z, joinstyle="round", alpha=alpha))
+    def poly(s, pts, fc=LIGHT, ec=INK, lw=0.9, z=1, alpha=1, dash=None):
+        p = Polygon(np.array(pts, float), closed=True, fc=fc, ec=ec, lw=lw, zorder=z, joinstyle="round", alpha=alpha)
+        if dash: p.set_linestyle((0, dash))
+        s.ax.add_patch(p)
     def circle(s, c, r, fc=LIGHT, ec=INK, lw=0.9, z=1, dash=None):
         p = Circle(c, r, fc=fc, ec=ec, lw=lw, zorder=z)
         if dash: p.set_linestyle((0, dash))
         s.ax.add_patch(p)
     def potato(s, c, w, h, ang=0, seed=1, k=1.0, **kw):
-        """Beliebiger starrer Körper: glatte, unregelmässig gerundete «Kartoffel»."""
+        """Beliebiger starrer Körper: glatte, unregelmäßig gerundete «Kartoffel»."""
         rs = np.random.RandomState(seed); t = np.linspace(0, 2 * np.pi, 260, endpoint=False)
         r = 1 + k * (0.075 * rs.uniform(.7, 1.3) * np.cos(2 * t + rs.uniform(0, 6.3)) + 0.055 * rs.uniform(.7, 1.3) * np.cos(3 * t + rs.uniform(0, 6.3))
                      + 0.03 * np.cos(4 * t + rs.uniform(0, 6.3)) + 0.02 * np.cos(5 * t + rs.uniform(0, 6.3)))
@@ -137,6 +135,24 @@ class Fig:
     def moment(s, c, r, a0=210, a1=-30, col=M, label=None, lr=None):
         s.arc(c, r, a0, a1, col=col, lw=1.3, arrow=True, label=label, lr=lr)
 
+
+    def mvec(s, p, q, c=M, lw=1.5, dash=None, z=5):
+        """Momentvektor: Pfeil mit Doppelspitze."""
+        p, q = np.array(p, float), np.array(q, float); u = unit(q - p); hl = 0.17 + 0.055 * lw
+        s.arrow(p, q, c=c, lw=lw, dash=dash, z=z)
+        s.head(q - u * hl * 0.75, u, c=c, hl=hl, z=z)
+    def ell(s, o, c3, r, a0, a1, plane="xy", col=INK, lw=0.9, dash=None, arrow=False, z=4, n=80):
+        """Kreisbogen im Raum (schiefe Projektion), Mittelpunkt c3, Radius r, Winkel in Grad."""
+        t = np.linspace(rad(a0), rad(a1), n); c3 = np.array(c3, float)
+        if plane == "xy": pts3 = [c3 + r * np.array([np.cos(a), np.sin(a), 0]) for a in t]
+        elif plane == "yz": pts3 = [c3 + r * np.array([0, np.cos(a), np.sin(a)]) for a in t]
+        else: pts3 = [c3 + r * np.array([np.cos(a), 0, np.sin(a)]) for a in t]
+        pts = np.array([s.proj(o, *q) for q in pts3])
+        if arrow:
+            s.path(pts[:-4], c=col, lw=lw, dash=dash, z=z); s.head(pts[-1], pts[-1] - pts[-5], c=col, hl=0.17 + 0.055 * lw, z=z)
+        else: s.path(pts, c=col, lw=lw, dash=dash, z=z)
+        return pts
+
     # ---------- Konstruktionselemente ----------
     def hatch(s, p, q, side=-1, step=0.2, ln=0.22, c=GREY, lw=0.6, edge=True):
         """Schraffur entlang p→q; side=-1: rechts von der Laufrichtung."""
@@ -201,23 +217,8 @@ class Fig:
             q = s.proj(o, *v); s.arrow(o, q, c=c, lw=0.7, head=0.6)
             d = unit(q - np.array(o)); s.text(q + d * 0.28, f"${nm}$", size=9)
 
-    def rightangle(s, p, u, v, a=0.22, c=INK, lw=0.6):
-        """Rechter-Winkel-Marke im Punkt p zwischen den Richtungen u und v."""
-        p = np.array(p, float); u = unit(u) * a; v = unit(v) * a
-        s.path([p + u, p + u + v, p + v], c=c, lw=lw, z=4)
-    def circle3(s, o, c3, r, plane="xy", n=160, t0=0, t1=360):
-        """Bildpunkte eines Kreises (Mittelpunkt c3, Radius r) in einer Koordinatenebene, schief projiziert."""
-        t = np.deg2rad(np.linspace(t0, t1, n)); c3 = np.array(c3, float); pts = []
-        for a in t:
-            d = {"xy": (np.cos(a), np.sin(a), 0), "yz": (0, np.cos(a), np.sin(a)), "xz": (np.cos(a), 0, np.sin(a))}[plane]
-            q = c3 + r * np.array(d); pts.append(s.proj(o, *q))
-        return np.array(pts)
-    def cut(s, p, q, lw=0.9):
-        """Schnittlinie (neutral, strichpunktiert)."""
-        ln = s.line(p, q, c=NEU, lw=lw, z=6); ln.set_dashes((6, 2.5, 1.2, 2.5))
-
     def fit(s, pad=0.12):
-        """Zeichenfläche so erweitern, dass nichts abgeschnitten wird (Massstab bleibt 1 Einheit = 1 cm)."""
+        """Zeichenfläche so erweitern, dass nichts abgeschnitten wird (Maßstab bleibt 1 Einheit = 1 cm)."""
         for a in s.ax.get_children():
             try: a.set_clip_on(False)
             except Exception: pass
@@ -235,6 +236,10 @@ class Fig:
     def save(s, name):
         W, H = s.fit()
         if W > s.w + 0.01 or H > s.h + 0.01: print(f"  fit {name}: {s.w:.1f}x{s.h:.1f} -> {W:.2f}x{H:.2f}")
-        s.fig.savefig(os.path.join(OUT, name + ".svg"), format="svg", transparent=True, metadata={"Date": None})
+        fn = os.path.join(OUT, name + ".svg")
+        s.fig.savefig(fn, format="svg", transparent=True)
+        import re
+        t = re.sub(r"(-?\d+\.\d{3,})", lambda m: f"{float(m.group(1)):.2f}".rstrip("0").rstrip("."), open(fn).read())
+        open(fn, "w").write(re.sub(r"\n\s*(L|C|M|Q|z)", r" \1", t))
         s.fig.savefig(os.path.join(PNG, name + ".png"), dpi=220, facecolor="white")
         plt.close(s.fig)

@@ -2,7 +2,7 @@
 
 = Parallele Kräfte und Schwerpunkt
 
-Parallele Kräfte sind der häufigste Fall überhaupt: Alle Gewichtskräfte zeigen nach unten. Nach Kapitel 6 lässt sich eine parallele Kräftegruppe immer auf eine Einzelkraft reduzieren. Die Frage ist nur noch: _Wo_ greift sie an? Die Antwort liefert der Kräftemittelpunkt, und im Spezialfall des Gewichts heisst er Schwerpunkt.
+Parallele Kräfte sind der häufigste Fall überhaupt: Alle Gewichtskräfte zeigen nach unten. Nach Kapitel 6 lässt sich eine parallele Kräftegruppe immer auf eine Einzelkraft reduzieren. Die Frage ist nur noch: _Wo_ greift sie an? Die Antwort liefert der Kräftemittelpunkt, und im Spezialfall des Gewichts heißt er Schwerpunkt.
 
 == Kräftemittelpunkt
 
@@ -22,10 +22,14 @@ Soll das nicht nur für eine Richtung $ve$ gelten, sondern für _jede_ (wir dreh
 #bsp[Wippe][
   Kinder mit 30 kg und 20 kg sitzen auf einer Wippe, 3 m voneinander entfernt. Nimmt man das schwerere Kind als Ursprung, $x_1 = 0$, $x_2 = 3$ m: $x_S = (0 dot.c 30 + 3 dot.c 20)\/(30 + 20) = 1.2$ m. Der Drehpunkt liegt 1.2 m vom schwereren Kind entfernt. Kontrolle mit dem Hebelgesetz: $1.2 dot.c 30 = 36 = 1.8 dot.c 20$ ✓.
 ]
+#fg("k07_wippe", [Die Wippe aus dem Beispiel. Der Drehpunkt muss im Kräftemittelpunkt der beiden Gewichte liegen, 1.2 m vom schwereren Kind entfernt. Dann sind die Momente beider Gewichte um den Drehpunkt gleich groß und entgegengesetzt.])
+
 
 Für parallele Kräfte $vF_i = Z_i ve_z$ (Basis so gewählt, dass die Wirkungslinien parallel zur $z$-Achse liegen) hat die Reduktion auf den Ursprung eine besonders einfache Gestalt: Die Resultierende ist $vR = (sum Z_i) ve_z$, und das Moment $vM_O$ hat nur Komponenten in der $x y$-Ebene, denn $vM_O = sum arrow(O A_i) times Z_i ve_z$ steht senkrecht auf $ve_z$. Daraus folgt $vR dot.c vM_O = 0$. Nach Kapitel 6 kann man eine parallele Kräftegruppe deshalb *immer* auf eine Einzelkraft oder, für $vR = bold(0)$, auf ein Kräftepaar in einer zur $z$-Achse parallelen Ebene reduzieren. Für $vR != bold(0)$ ist die Wirkungslinie der Einzelkraft die Zentralachse.
 
-Warum heisst $S$ «Mittelpunkt»? Dreht man alle Kräfte einer _gleich gerichteten_ Gruppe um ihre Angriffspunkte um denselben Winkel, ändert sich die Resultierende nur in der Richtung, und ihre Wirkungslinie dreht sich um den festen Punkt $S$. Genau diesen Punkt meinen wir. Er hängt auch nicht davon ab, wo man den Ursprung des Koordinatensystems hinlegt: Verschiebt man ihn nach $O'$, haben alle Ortsvektoren den Zusatz $arrow(O' O)$, und die Formel liefert $vr'_S = vr_S + arrow(O' O)$. Der Punkt $S$ bleibt also am selben materiellen Ort des Körpers. Er ist eine Eigenschaft der Kräftegruppe, nicht des Koordinatensystems.
+Warum heißt $S$ «Mittelpunkt»? Dreht man alle Kräfte einer _gleich gerichteten_ Gruppe um ihre Angriffspunkte um denselben Winkel, ändert sich die Resultierende nur in der Richtung, und ihre Wirkungslinie dreht sich um den festen Punkt $S$. Genau diesen Punkt meinen wir. Er hängt auch nicht davon ab, wo man den Ursprung des Koordinatensystems hinlegt: Verschiebt man ihn nach $O'$, haben alle Ortsvektoren den Zusatz $arrow(O' O)$, und die Formel liefert $vr'_S = vr_S + arrow(O' O)$. Der Punkt $S$ bleibt also am selben materiellen Ort des Körpers. Er ist eine Eigenschaft der Kräftegruppe, nicht des Koordinatensystems.
+
+#fg("k07_mittelpunkt", [Warum $S$ «Mittelpunkt» heißt. Links drei parallele Kräfte, ihre Resultierende $vR$ geht durch $S$. Rechts sind alle Kräfte um ihre Angriffspunkte gemeinsam gedreht: $vR$ dreht sich mit, aber ihre Wirkungslinie geht wieder durch denselben Punkt $S$.])
 
 == Linien- und flächenverteilte Kräfte
 
@@ -36,15 +40,17 @@ Bei kontinuierlichen Verteilungen werden die Summen zu Integralen, der Beitrag j
   Die äquivalente Einzelkraft einer Linienlast hat als Betrag die *Fläche* unter dem Lastdiagramm und greift im *Flächenschwerpunkt* dieses Diagramms an. Man rechnet nicht jedes Mal das Integral aus, sondern kennt die beiden Standardfälle.
 ]
 
-#fg("k07_last", [Gleichlast: $R = q_0 L$, Mitte. Dreieckslast: $R = q_0 L\/2$, im Abstand $2L\/3$ von der Spitze (also $L\/3$ von der grossen Seite).])
+#fg("k07_last", [Gleichlast: $R = q_0 L$, Mitte. Dreieckslast: $R = q_0 L\/2$, im Abstand $2L\/3$ von der Spitze (also $L\/3$ von der großen Seite).])
 
 #warum[Die Dreieckslast][
   $q(x) = q_0 x \/ L$ steigt linear von null auf $q_0$. Dann ist $R = integral_0^L (q_0 x\/L) dif x = q_0 L\/2$ (Dreiecksfläche), und $x_S = (integral_0^L x (q_0 x\/L) dif x)\/R = (q_0 L^2\/3)\/(q_0 L\/2) = 2L\/3$.
 ]
 
-Eine Dreieckslast tritt zum Beispiel als Wasserdruck auf einer senkrechten Wand auf (der Druck wächst linear mit der Tiefe) oder als Schneeverwehung vor einer Dachstufe.
+Eine Dreieckslast tritt zum Beispiel als Schneelast auf einem Dach oder als Wasserdruck auf einer senkrechten Wand auf.
 
 Ein Trapez zerlegt man in ein Rechteck und ein Dreieck (zwei Ersatzkräfte), ein beliebiger Verlauf in einfache Teile oder man integriert.
+
+#fg("k07_trapez", [Eine Trapezlast ist die Summe einer Rechtecklast ($q_1$ über die ganze Länge) und einer Dreieckslast (von $0$ auf $q_2 - q_1$). Jeder Teil hat seine bekannte Ersatzkraft: $R_1 = q_1 L$ in der Mitte, $R_2 = (q_2 - q_1) L\/2$ bei $2L\/3$ von der Spitze des Dreiecks.])
 
 Für eine parallele Flächenlast $s(vr)$ auf einer Fläche gilt entsprechend $R = integral s dif A$ und $vr_S = (integral vr s dif A) \/ (integral s dif A)$. Ist die Last *uniform* ($s = "konst."$), kürzt sich $s$ heraus, und $S$ fällt mit dem rein geometrischen *Flächenmittelpunkt* zusammen:
 #gl($ vr_C = 1 / A integral vr dif A. $)
@@ -69,12 +75,14 @@ Jedes Volumenelement $dif V$ eines Körpers hat das Gewicht $dif G = gamma dif V
 ]
 
 #defn[Massenmittelpunkt][
-  Mit $dif m = rho dif V$ und $m = integral rho dif V$ heisst $vr_C := 1/m integral vr dif m$ der *Massenmittelpunkt*. Im homogenen Schwerefeld ($g$ überall gleich) fällt er mit dem Schwerpunkt zusammen. Ist der Körper zusätzlich homogen ($rho = "konst."$), ist er der geometrische *Volumenmittelpunkt* $vr_C = 1/V integral vr dif V$.
+  Mit $dif m = rho dif V$ und $m = integral rho dif V$ heißt $vr_C := 1/m integral vr dif m$ der *Massenmittelpunkt*. Im homogenen Schwerefeld ($g$ überall gleich) fällt er mit dem Schwerpunkt zusammen. Ist der Körper zusätzlich homogen ($rho = "konst."$), ist er der geometrische *Volumenmittelpunkt* $vr_C = 1/V integral vr dif V$.
 ]
 
 #intu[
   Der Schwerpunkt ist der Punkt, an dem du einen Körper auf einer Fingerspitze balancieren könntest, in jeder Orientierung. Für alle Gleichgewichtsfragen darfst du das gesamte, über den Körper verschmierte Gewicht durch _eine_ Kraft $vG$ im Schwerpunkt ersetzen. Der Schwerpunkt muss dabei nicht im Material liegen: Bei einem Ring liegt er in der Mitte des Lochs. Bei Körpern in der Nähe der Erdoberfläche ist $g$ praktisch konstant, deshalb ist dort der Massenmittelpunkt der Schwerpunkt.
 ]
+#fg("k07_aufhaengen", [Den Schwerpunkt findet man durch Aufhängen. Hängt man eine Platte an einem Punkt auf, dreht sie sich, bis $S$ senkrecht unter dem Aufhängepunkt liegt (Lot gestrichelt). Zweimal an verschiedenen Punkten aufhängen und die Lote auf die Platte übertragen: Sie schneiden sich in $S$. Beim L-Profil liegt $S$ knapp neben dem Material.])
+
 
 Drei Dinge zum Schwerpunkt:
 
@@ -82,7 +90,7 @@ Drei Dinge zum Schwerpunkt:
 - Wie jeder Kräftemittelpunkt muss er nicht im Material liegen. Eine homogene Hohlkugel hat ihren Schwerpunkt im Zentrum, in der Luft.
 - Der Betrag des spezifischen Gewichts folgt aus der spezifischen Masse (Dichte) $rho$ und der Erdbeschleunigung: $gamma = rho g$. Streng genommen müsste man zwischen träger und schwerer Masse unterscheiden; Einstein hat ihre Gleichheit postuliert, sie ist eine Grundlage der allgemeinen Relativitätstheorie.
 
-Der *Massenmittelpunkt* $vr_C$ ist wie der Schwerpunkt definiert, aber mit der Masse statt mit dem Gewicht. Bei Körpern, deren Abmessungen viel kleiner als der Erdradius sind, fallen beide zusammen. Bei grossen Körpern und in der Astronomie ist das Gravitationsfeld nicht mehr aus parallelen Kräften aufgebaut, der Begriff des Kräftemittelpunkts (und damit der Schwerpunkt) entfällt, aber der Massenmittelpunkt existiert trotzdem, weil er nicht aus einer Momentenbedingung, sondern aus der Massenverteilung allein definiert ist. Ein Körper heisst *homogen*, wenn $rho = rho_0$ im ganzen Körper konstant ist; dann ist $m = rho_0 V$, und $rho_0$ kürzt sich aus allen Formeln.
+Der *Massenmittelpunkt* $vr_C$ ist wie der Schwerpunkt definiert, aber mit der Masse statt mit dem Gewicht. Bei Körpern, deren Abmessungen viel kleiner als der Erdradius sind, fallen beide zusammen. Bei großen Körpern und in der Astronomie ist das Gravitationsfeld nicht mehr aus parallelen Kräften aufgebaut, der Begriff des Kräftemittelpunkts (und damit der Schwerpunkt) entfällt, aber der Massenmittelpunkt existiert trotzdem, weil er nicht aus einer Momentenbedingung, sondern aus der Massenverteilung allein definiert ist. Ein Körper heißt *homogen*, wenn $rho = rho_0$ im ganzen Körper konstant ist; dann ist $m = rho_0 V$, und $rho_0$ kürzt sich aus allen Formeln.
 
 #rezept[Schwerpunkt bestimmen][
   + *Symmetrie nutzen.* Hat der (homogene) Körper eine Symmetrieebene oder -achse, liegt der Schwerpunkt darauf. Mit zwei Symmetrieachsen: Schnittpunkt, fertig.
@@ -138,8 +146,8 @@ Weitere nützliche Werte: Halbkugelschale $R\/2$ über der Grundfläche, Halbkug
   $ y_S = (4 dot (-3) + 3 dot 1 + 2 dot (-3) + 1 dot 3 + 0) / (-4) "m" = (-12)/(-4) "m" = 3 "m". $
 
   _Kräftemittelpunkt._ Er muss auch dann auf der Wirkungslinie liegen, wenn man alle Kräfte um denselben Winkel dreht. Dreht man sie um 90° in die $y$-Richtung, zählt der Hebelarm $x_i$:
-  $ x_S = (4 dot (-3) + 0 dot 1 + 3 dot (-3) + 1 dot 3 + 2 dot (-2)) / (-4) "m" = (-22)/(-4) "m" = 5.5 "m". $
-  Also $S = (5.5 "m", thick 3 "m")$. Der Punkt liegt ausserhalb des Rahmens. Das ist möglich, weil die Kräfte verschiedene Vorzeichen haben; bei gleichgerichteten Kräften (Gewichten) liegt $S$ immer «zwischen» den Angriffspunkten.
+  $ x_S = (4 dot (-3) + 0 dot 1 + 3 dot (-3) + 1 dot 3 + 2 dot (-2)) / (-4) "m" = (-22)/(-4) "m" = 5,5 "m". $
+  Also $S = (5,5 "m"; thick 3 "m")$. Der Punkt liegt außerhalb des Rahmens. Das ist möglich, weil die Kräfte verschiedene Vorzeichen haben; bei gleichgerichteten Kräften (Gewichten) liegt $S$ immer «zwischen» den Angriffspunkten.
 ]
 
 #kurz[
