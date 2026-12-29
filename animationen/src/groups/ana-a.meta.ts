@@ -30,7 +30,7 @@ export const META: Meta[] = [
 
   /* Woche 2 */
   {
-    id: 'a-sinx-durch-x', chapter: 2, kind: 'schritt', title: 'Warum sin x / x gegen 1 geht',
+    id: 'a-sinx-durch-x', chapter: 2, kind: 'schritt', title: 'Warum $\\frac{\\sin x}{x}$ gegen $1$ geht',
     lead: 'Am Einheitskreis liegen zwei Dreiecke und ein Kreissektor ineinander. Ihr Flächenvergleich klemmt den Quotienten ein.',
     look: ['$x$ ist der Winkel im Bogenmass, also die Länge des Bogens.', 'Die drei Flächen sind $\\tfrac12\\sin x$, $\\tfrac12 x$ und $\\tfrac12\\tan x$.', 'Gezeigt ist $x>0$. Weil $\\frac{\\sin x}{x}$ gerade ist, gilt dasselbe für $x<0$.'],
     formula: '\\lim_{x\\to0}\\frac{\\sin x}{x}=1',

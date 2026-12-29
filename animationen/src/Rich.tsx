@@ -1,6 +1,9 @@
 import { Fragment } from 'react';
 import { M } from './components/Tex';
 
+/** Titel ohne Formelzeichen, für Fenstertitel und Vorlesehilfen. */
+export const plain = (text: string) => text.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/[$\\]/g, '');
+
 /** Text mit Formeln zwischen $…$. Satzzeichen direkt nach einer Formel bleiben an ihr hängen. */
 export function Rich({ text }: { text: string }) {
   const parts = text.split('$');

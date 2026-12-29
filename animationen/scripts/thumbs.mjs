@@ -1,15 +1,17 @@
 /** Vorschaubilder neu erzeugen: npm run build && node scripts/thumbs.mjs [id …] → public/thumbs/<id>.webp */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { serve } from './serve.mjs';
 
 const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const root = resolve(import.meta.dirname, '..');
-const out = join(root, 'public', 'thumbs'), tmp = join(out, '.tmp');
-mkdirSync(tmp, { recursive: true });
+const out = join(root, 'public', 'thumbs');
+mkdirSync(out, { recursive: true });
+const tmp = mkdtempSync(join(tmpdir(), 'thumbs-')); // eigener Ordner: mehrere Läufe dürfen parallel laufen
 
 const server = await serve(join(root, 'dist'));
 const browser = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -25,6 +27,8 @@ for (const id of ids) {
   await page.goto(`${server.url}#/${id.startsWith('a-') ? 'analysis' : 'mechanik'}/${id}`); await page.reload();
   try {
     await page.waitForSelector('.g-figure .lesson > *', { timeout: 8000 });
+    // Bedienelemente der 3D-Ansicht gehören nicht ins Vorschaubild
+    await page.addStyleTag({ content: '.scene-hint, .view-reset, .fs-btn { visibility: hidden !important; }' });
     await page.waitForTimeout(900);
     // Schritt-Animation: ein spätes Bild zeigt am meisten.
     const nums = page.locator('.g-figure .stepper').first().locator('.step-num');
@@ -44,7 +48,7 @@ for (const id of ids) {
     if (!best) { console.log(`ohne Zeichnung: ${id}`); continue; }
     const png = join(tmp, `${id}.png`);
     // seitlich etwas Luft: Beschriftungen dürfen über den Rand der Zeichnung ragen
-    const box = await page.locator('[data-thumb]').first().evaluate((e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x - 12, y: r.y, width: r.width + 24, height: r.height }; });
+    const box = await page.locator('[data-thumb]').first().evaluate((e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const pad = e.matches('canvas') || e.querySelector('canvas') ? 0 : 12; return { x: r.x - pad, y: r.y, width: r.width + 2 * pad, height: r.height }; });
     await page.screenshot({ path: png, clip: box });
     execFileSync('python3', ['-I', join(import.meta.dirname, 'thumb.py'), png, join(out, `${id}.webp`)]);
   } catch (e) { console.log(`FEHLER ${id}: ${e.message.split('\n')[0]}`); }

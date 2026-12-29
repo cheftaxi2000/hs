@@ -47,8 +47,8 @@ html body { overflow-x: clip; }
 .g-subject-t { font-size: 28px; }
 .g a:hover .g-plate-t, .g a:hover .g-subject-t { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
-.g-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; padding: 18px 0 8px; }
-.g-jump button { all: unset; cursor: pointer; display: flex; gap: 12px; padding: 6px 0; font: 400 14px/1.4 var(--sans); color: var(--ink-2); }
+.g-jump { columns: 3; column-gap: 28px; padding: 18px 0 8px; }
+.g-jump button { all: unset; box-sizing: border-box; width: 100%; break-inside: avoid; cursor: pointer; display: flex; gap: 12px; padding: 6px 0; font: 400 14px/1.4 var(--sans); color: var(--ink-2); }
 .g-jump button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .g-jump button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 .g-jump .n { min-width: 1.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -73,14 +73,17 @@ html body { overflow-x: clip; }
 .g-next .g-plate-t { margin-top: 4px; }
 
 @media (max-width: 900px) {
-  .g-plates, .g-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-jump { columns: 2; }
 }
 @media (max-width: 640px) {
   :root { --gut: max(16px, env(safe-area-inset-left, 0px)); }
   .bar-in { gap: 12px; }
   .bar .mark { display: none; }
   .pager .g-pos { display: none; }
-  .g-plates, .g-jump { grid-template-columns: minmax(0, 1fr); }
+  .crumbs .sl-t, .crumbs .here-t { display: none; } /* der Titel steht gross darunter */
+  .g-plates { grid-template-columns: minmax(0, 1fr); }
+  .g-jump { columns: 1; }
   .g .g-subjects { gap: 24px 14px; }
   .g-subject-t { font-size: 21px; }
   .g-notes { grid-template-columns: minmax(0, 1fr); }
@@ -91,3 +94,6 @@ html body { overflow-x: clip; }
 .g-next a { min-width: 0; }
 .g-next a.r:only-child { margin-left: auto; }
 .g-next .g-plate-t { overflow-wrap: anywhere; }
+
+/* helle Vorschaubilder blenden im Dunkelmodus weniger */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .g-thumb img { filter: brightness(.86); } }

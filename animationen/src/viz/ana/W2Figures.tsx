@@ -447,11 +447,12 @@ export function SinCircle({ fr }: { fr: SinFrame }) {
       </Plot>
       <div className="vdemo-readout w2-sin-read">
         {!fr.small && <M>{t`x = ${fmtNum(fr.x, 2, lang, true)}`}</M>}
-        {fr.small && !fr.squeeze && <M>{[
-          t`\text{${tr('blau', 'blue')}} = \tfrac12\sin x = ${half(Math.sin(fr.x))}`,
-          fr.sector ? t`\;\le\; \text{${tr('türkis', 'teal')}} = \tfrac12 x = ${half(fr.x)}` : '',
-          fr.big ? t`\;\le\; \text{magenta} = \tfrac12\tan x = ${half(Math.tan(fr.x))}` : '',
-        ].join('')}</M>}
+        {/* jedes Glied bleibt beim Umbruch zusammen */}
+        {fr.small && !fr.squeeze && <span style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', gap: '4px 0.35em' }}>
+          <M>{t`\text{${tr('blau', 'blue')}} = \tfrac12\sin x = ${half(Math.sin(fr.x))}`}</M>
+          {fr.sector && <M>{t`\le\; \text{${tr('türkis', 'teal')}} = \tfrac12 x = ${half(fr.x)}`}</M>}
+          {fr.big && <M>{t`\le\; \text{magenta} = \tfrac12\tan x = ${half(Math.tan(fr.x))}`}</M>}
+        </span>}
         {fr.squeeze && <M>{t`1 \;\le\; \frac{x}{\sin x} = ${n4(fr.x / Math.sin(fr.x))} \;\le\; \frac{1}{\cos x} = ${n4(1 / Math.cos(fr.x))}`}</M>}
       </div>
     </div>

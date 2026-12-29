@@ -2,7 +2,7 @@ import { Component, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom';
 import { MD } from './components/Tex';
 import { ITEMS, SUBJECTS, itemsOf, type Item, type Subject } from './registry';
-import { Rich } from './Rich';
+import { Rich, plain } from './Rich';
 
 const useRoute = () => {
   const read = () => window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -90,7 +90,7 @@ function SubjectIndex({ s }: { s: Subject }) {
               <li key={i.id}>
                 <a href={href(i)}>
                   <Thumb item={i} />
-                  <span className="g-plate-t">{i.title}</span>
+                  <span className="g-plate-t"><Rich text={i.title} /></span>
                   <span className="g-meta">{KIND[i.kind]}</span>
                 </a>
               </li>
@@ -117,12 +117,12 @@ function ItemPage({ item }: { item: Item }) {
   return (
     <main className="g g-item">
       <Bar
-        crumbs={<><span className="sl">/</span><a href={`#/${item.subject}`}>{info.name}</a><span className="sl">/</span><span className="here">{item.title}</span></>}
-        pager={<>{prev && <a href={href(prev)} aria-label={`Zurück: ${prev.title}`}>‹ zurück</a>}<span className="g-pos">{k + 1} / {list.length}</span>{next && <a href={href(next)} aria-label={`Weiter: ${next.title}`}>weiter ›</a>}</>}
+        crumbs={<><span className="sl">/</span><a href={`#/${item.subject}`}>{info.name}</a><span className="sl sl-t">/</span><span className="here here-t"><Rich text={item.title} /></span></>}
+        pager={<>{prev && <a href={href(prev)} aria-label={`Zurück: ${plain(prev.title)}`}>‹ zurück</a>}<span className="g-pos">{k + 1} / {list.length}</span>{next && <a href={href(next)} aria-label={`Weiter: ${plain(next.title)}`}>weiter ›</a>}</>}
       />
       <header className="g-head">
         <p className="g-meta">{info.unit} {item.chapter} · {info.chapters[item.chapter - 1]}</p>
-        <h1>{item.title}</h1>
+        <h1><Rich text={item.title} /></h1>
         <p className="g-lead"><Rich text={item.lead} /></p>
       </header>
       <div className="g-figure lesson-wrap">
@@ -139,8 +139,8 @@ function ItemPage({ item }: { item: Item }) {
         </div>
       )}
       <nav className="g-next" aria-label="Weitere Animationen">
-        {prev ? <a href={href(prev)}><span className="g-meta">Zurück</span><span className="g-plate-t">{prev.title}</span></a> : <span />}
-        {next ? <a className="r" href={href(next)}><span className="g-meta">Weiter</span><span className="g-plate-t">{next.title}</span></a> : <span />}
+        {prev ? <a href={href(prev)}><span className="g-meta">Zurück</span><span className="g-plate-t"><Rich text={prev.title} /></span></a> : <span />}
+        {next ? <a className="r" href={href(next)}><span className="g-meta">Weiter</span><span className="g-plate-t"><Rich text={next.title} /></span></a> : <span />}
       </nav>
     </main>
   );
@@ -152,7 +152,7 @@ export function App() {
   const item = subject && id ? ITEMS.find((i) => i.id === id && i.subject === subject) : undefined;
   useEffect(() => {
     if (subject === 'analysis') document.documentElement.dataset.subject = 'ana'; else delete document.documentElement.dataset.subject;
-    document.title = `${item?.title ?? (subject ? SUBJECTS[subject].name : 'Animationen')} · Lernstoff DMAVT`;
+    document.title = `${item ? plain(item.title) : subject ? SUBJECTS[subject].name : 'Animationen'} · Lernstoff DMAVT`;
   }, [subject, item]);
   if (item) return <ItemPage key={item.id} item={item} />;
   return subject ? <SubjectIndex key={subject} s={subject} /> : <Home />;
