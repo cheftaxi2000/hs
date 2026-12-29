@@ -1,0 +1,60 @@
+/* Figuren zu Analysis, Wochen 8 bis 14. Farben nur über die vorhandenen Variablen. */
+.anab-slider.slider { grid-template-columns: 2.2em minmax(0, 1fr) 4.2em; width: 100%; }
+.anab-play.motion-btn { justify-self: center; min-height: 40px; min-width: 8em; padding: 4px 14px; cursor: pointer; }
+.anab .plot-fig + .plot-fig, .anab-stack > .plot-fig + .plot-fig { margin-top: 6px; }
+.anab-stack { width: 100%; max-width: 540px; margin-inline: auto; }
+.anab .vdemo-readout .v-result { max-width: 100%; }
+.anab-key { display: block; text-align: center; line-height: 1.9; font-family: var(--sans); font-size: 0.875rem; color: var(--ink-2); }
+.anab-key > span { display: inline-block; margin: 0 8px; white-space: nowrap; }
+.anab-key i { display: inline-block; width: 16px; height: 3px; margin-right: 6px; vertical-align: middle; }
+.anab-key i.box { height: 11px; width: 11px; }
+@media (min-width: 1024px) {
+  figure.vdemo.anab:has(> figcaption) > figcaption .anab-play { justify-self: start; }
+  figure.vdemo:has(> figcaption) .anab-key { text-align: left; }
+  figure.vdemo:has(> figcaption) .anab-key > span { margin: 0 16px 0 0; }
+  figure.vdemo.anab:has(> figcaption) > .anab-stack { grid-column: 1; max-width: min(540px, 100%); align-self: center; }
+}
+
+/* Farbrollen */
+.anab-ink-blue { color: var(--c-x); } .anab-ink-violet { color: var(--c-angle); } .anab-ink-red { color: var(--c-point); } .anab-ink-teal { color: var(--c-rho-text); }
+.pl-anab-blue { stroke: var(--c-x); fill: var(--c-x); } .pl-ink-anab-blue { color: var(--c-x); }
+.pl-anab-violet { stroke: var(--c-angle); fill: var(--c-angle); } .pl-ink-anab-violet { color: var(--c-angle); }
+.pl-curve.pl-anab-blue, .pl-curve.pl-anab-violet, .pl-curve.pl-pt, .pl-curve.pl-fg, .pl-curve.pl-g, .pl-curve.pl-sec, .pl-curve.pl-asym { fill: none; }
+.anab .pl-curve.filled { fill-opacity: 0.16; }
+.anab .pl-curve.filled.pl-f { fill: var(--a-f); } .anab .pl-curve.filled.pl-g { fill: var(--a-g); } .anab .pl-curve.filled.pl-sec { fill: var(--a-sec); }
+.anab .pl-curve.filled.pl-asym { fill: var(--a-asym); } .anab .pl-curve.filled.pl-pt { fill: var(--c-point); } .anab .pl-curve.filled.pl-aux { fill: var(--muted); }
+.anab .pl-curve.filled.anab-strong { fill-opacity: 0.45; stroke-width: 1.6; }
+.anab .pl-curve.filled.anab-soft { fill-opacity: 0.08; }
+.anab .pl-curve.filled.anab-bare { stroke: none; }
+.anab .pl-curve.filled.anab-mid { fill-opacity: 0.3; }
+.anab-thin .pl-curve { stroke-width: 1.5; }
+.anab-faint { opacity: 0.4; }
+.anab .pl-arrow.anab-vec line { stroke-width: 2.4; }
+.anab .pl-arrow.anab-vec-sum line { stroke-width: 6; }
+.anab-axisname { color: var(--muted); }
+.pl-wheel { fill: color-mix(in srgb, var(--muted) 9%, transparent); stroke: var(--muted); stroke-width: 1.5; }
+.pl-spoke { stroke: var(--muted); stroke-width: 1; opacity: 0.55; }
+.pl-ground { stroke: var(--fg); stroke-width: 1.4; }
+.pl-rolled { fill: none; stroke: var(--c-rho); stroke-width: 5; stroke-linecap: round; }
+
+/* Schritt-Animationen */
+.anab-step { padding: 10px 8px 0; }
+.anab-step .plot-fig { max-width: 640px; }
+.anab-step .anab-eq { min-height: 2.6em; display: flex; align-items: center; justify-content: center; text-align: center; overflow-x: auto; overflow-y: hidden; font-size: 0.95rem; padding: 4px 0 0; }
+@media (min-width: 1024px) {
+  .anab-step { max-width: calc((100svh - var(--topbar) - 160px) * 1.7); margin-inline: auto; }
+}
+@media (max-width: 480px) { .anab-step .anab-eq { font-size: 0.85rem; } }
+
+/* 3D-Schritte */
+.anab-3d { position: relative; }
+.anab-3d-eq { min-height: 3.2em; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; text-align: center; padding: 8px 8px 0; font-size: 0.95rem; }
+@media (min-width: 1024px) { .anab-3d-wrap { max-width: calc((100svh - var(--topbar) - 170px) * 4 / 3); margin-inline: auto; } }
+@media (max-width: 480px) { .anab-3d-eq { font-size: 0.85rem; } }
+
+/* kleine Tabelle unter dem Bild */
+.anab-bracket { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px; }
+
+/* Konvergenzkreis */
+.anab-disk { fill: color-mix(in srgb, var(--c-rho) 11%, transparent); stroke: var(--c-rho); stroke-width: 2; }
+.anab-cross { stroke: var(--c-point); stroke-width: 3; stroke-linecap: round; fill: none; }

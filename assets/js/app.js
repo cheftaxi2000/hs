@@ -1,11 +1,12 @@
 import { el } from './core.js';
 import { openFeedback } from './feedback.js';
+import './menu.js';
 
 /* the five scripts, with the PDFs that live next to their sources in this repository */
 const SUBJECTS = [
-  { group: 'Mechanik 1', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 159, size: '11.7 MB', lang: 'Deutsch',
+  { group: 'Mechanik 1', anim: 'mechanik', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 159, size: '11.7 MB', lang: 'Deutsch',
     desc: 'Kinematik des Punktes und des starren Körpers, Kräfte und Momente, Statik, Fachwerke, Reibung, Seile, Beanspruchung.' },
-  { group: 'Analysis 1', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 153, size: '6.1 MB', lang: 'Deutsch',
+  { group: 'Analysis 1', anim: 'analysis', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 153, size: '6.1 MB', lang: 'Deutsch',
     desc: 'In der Reihenfolge der Vorlesung, ein Kapitel pro Woche (Woche 1 bis 14): Folgen und Funktionen, Differentialrechnung, komplexe Zahlen, Kurven, Integralrechnung, Reihen und Taylor, Volumen, Schwerpunkte und Trägheitsmomente, uneigentliche Integrale. Mit der vollständig gelösten Basisprüfung Sommer 2026 und einem Resümee für die Prüfung. Dazu ein Übungsheft mit 5 Aufgaben pro Woche und ausführlichen Lösungen.',
     extra: [
       { pdf: 'analysis1/Analysis1_Uebungen.pdf', label: 'Übungen Analysis', pages: 82, size: '1.6 MB' },
@@ -52,7 +53,8 @@ function index(initial) {
         el('p', { html: s.desc }),
         el('p', { class: 'room-m', html: `Sprache: ${s.lang} · Jedes Kapitel mit Beispielen, Aufgaben mit Lösungen und einem Abschnitt «Wo man das im Alltag und im Beruf braucht».` }),
         el('a', { class: 'btn solid', ...dl(s), html: 'PDF herunterladen' }),
-        ...(s.extra || []).flatMap((x) => [' ', el('a', { class: 'btn', ...dl(x), html: `${x.label} (${x.pages} Seiten · ${x.size})` })])));
+        ...(s.extra || []).flatMap((x) => [' ', el('a', { class: 'btn', ...dl(x), html: `${x.label} (${x.pages} Seiten · ${x.size})` })]),
+        ...(s.anim ? [el('p', { class: 'room-anim' }, el('a', { href: `animationen/#/${s.anim}`, html: 'Animationen zu diesem Fach ansehen' }))] : [])));
     room.classList.remove('in'); void room.offsetWidth; room.classList.add('in');
     if (scroll) room.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
