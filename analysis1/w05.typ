@@ -8,20 +8,198 @@
 
 === Fehlerrechnung
 
-#idee[Misst man eine Grösse $x$ mit einem kleinen Fehler $dif x$, wie gross ist dann der Fehler einer daraus berechneten Grösse $f(x)$? Antwort mit der Linearisierung: Der Fehler wird mit der Steigung $f'(x)$ multipliziert.]
+#idee[Jede Messung ist ungenau. Berechnest du aus einer gemessenen Grösse $x$ eine andere Grösse $f(x)$, erbt das Ergebnis diese Ungenauigkeit. Die Fehlerrechnung beantwortet die Frage: *Wie weit kann das Ergebnis danebenliegen?*]
 
-#formel[Fehlerfortpflanzung][
-  $ "absoluter Fehler:" quad dif f = f'(x) dif x, wide "relativer Fehler:" quad (dif f)/f = (f'(x))/(f(x)) dif x. $
+Zuerst mit blossen Zahlen. Die Seite eines Quadrats wird mit $x = (10.0 plus.minus 0.1)$ cm gemessen. Der wahre Wert liegt also irgendwo zwischen $9.9$ cm und $10.1$ cm. Die Fläche $f(x) = x^2$ liegt dann zwischen
+$ f(9.9) = 98.01, wide f(10.0) = 100, wide f(10.1) = 102.01 quad ("in cm"^2). $
+Ein Fehler von $0.1$ cm in der Seite wird zu einem Fehler von etwa $2 "cm"^2$ in der Fläche. Alles Weitere ist Systematik für genau diese Überlegung.
+
+==== Die Begriffe
+
+#table(columns: (auto, 1fr, auto), stroke: none, inset: (x: 5pt, y: 6pt), align: (left, left, right),
+  table.hline(stroke: 0.7pt),
+  [*Zeichen*], [*Bedeutung*], [*beim Quadrat*],
+  table.hline(stroke: 0.4pt),
+  [$x_0$], [*Messwert:* die Zahl, die das Gerät anzeigt.], [$10.0$],
+  [$Delta x$], [*Messfehler:* Der wahre Wert ist $x_0 + Delta x$. Man kennt nur eine Schranke $|Delta x| <= delta$ und schreibt $x = x_0 plus.minus delta$.], [$delta = 0.1$],
+  [$Delta f$], [*Absoluter Fehler, exakt:* $Delta f = f(x_0 + Delta x) - f(x_0)$. Um so viel ändert sich das Ergebnis wirklich. Gleiche Einheit wie $f$.], [$2.01$],
+  [$display((Delta f)/(f(x_0)))$], [*Relativer Fehler:* der Fehler im Verhältnis zum Ergebnis. Ohne Einheit, meist in Prozent.], [$2.01 %$],
+  [$dif f$], [*Differential* (linearisierter Fehler): $dif f = f'(x_0) dif x$ mit $dif x = Delta x$. Eine Näherung für $Delta f$.], [$2$],
+  [$display((dif f)/(f(x_0)))$], [*Relativer Fehler, linearisiert.*], [$2 %$],
+  table.hline(stroke: 0.7pt),
+)
+
+#merke[$Delta$ heisst: *exakte* Änderung, abgelesen auf der Kurve. $dif$ heisst: Änderung *auf der Tangente*. Für die gemessene Grösse ist beides dasselbe ($dif x = Delta x$), für das Ergebnis nicht ($dif f approx Delta f$).]
+
+#fg("w05_differential", [Der exakte Fehler $Delta f$ folgt der Kurve (blau), das Differential $dif f$ folgt der Tangente (rot). Je kleiner $Delta x$, desto kleiner ist die Lücke dazwischen. Hier ist $Delta x$ stark übertrieben.], w: 74%)
+
+Es gibt zwei Wege, den Fehler zu berechnen. In Prüfungen und Serien muss man beide können.
+
+==== Weg 1: exakt, ohne Linearisierung
+
+#rezept[Exakte Fehlerrechnung][
+  + *Funktion aufstellen:* $y = f(x)$, wobei $x$ das Gemessene ist und $y$ das Gesuchte. Oft muss man dafür zuerst eine Gleichung nach $y$ auflösen (Beispiel weiter unten).
+  + *Ergebnis* $f(x_0)$ ausrechnen.
+  + *Grösster und kleinster Wert:* $f(x_0 - delta)$ und $f(x_0 + delta)$ berechnen. Ist $f$ auf dem Intervall monoton, sind das die Extremwerte. Ist $f$ *fallend* ($f' < 0$), gehört der grösste Wert zum *kleinsten* $x$.
+  + *Absoluter Fehler:* $f(x_0 + Delta x) - f(x_0)$ hinschreiben und umformen, bis $Delta x$ als Faktor dasteht.
+  + *Relativer Fehler:* durch $f(x_0)$ teilen und kürzen.
 ]
 
-#merke[Für Potenzen $f = c x^n$ ist $(dif f)\/f = n dot (dif x)\/x$: *Der relative Fehler wird mit dem Exponenten multipliziert.* Ein Fehler von 1 % im Radius gibt 2 % Fehler in der Kreisfläche und 3 % im Kugelvolumen.]
+Für Schritt 4 gibt es je nach Funktion einen Kniff:
+
+#table(columns: (auto, auto, 1fr), stroke: none, inset: (x: 6pt, y: 6.5pt), align: (left, left, left),
+  table.hline(stroke: 0.7pt),
+  [*$f(x)$*], [*Kniff*], [*$Delta f = f(x_0 + Delta x) - f(x_0)$*],
+  table.hline(stroke: 0.4pt),
+  [$c\/x$], [Hauptnenner], [$display(-(c thin Delta x)/(x_0 (x_0 + Delta x)))$],
+  [$x^2$], [ausmultiplizieren], [$2 x_0 thin Delta x + (Delta x)^2$],
+  [$sqrt(x)$], [mit $sqrt(x_0 + Delta x) + sqrt(x_0)$ erweitern], [$display((Delta x)/(sqrt(x_0 + Delta x) + sqrt(x_0)))$],
+  [$e^(k x)$], [$e^(a + b) = e^a e^b$, ausklammern], [$e^(k x_0) (e^(k Delta x) - 1)$],
+  [$ln x$], [$ln a - ln b = ln(a\/b)$], [$ln(1 + (Delta x)\/x_0)$],
+  table.hline(stroke: 0.7pt),
+)
+
+==== Nähern mit $x_0 + Delta x approx x_0$: aber wo?
+
+In Aufgaben steht oft: «Folgern Sie aus $x_0 + Delta x approx x_0$, dass $Delta f$ ungefähr proportional zu … ist.» Weil $Delta x$ klein gegen $x_0$ ist, ändert es wenig, wenn man es zu $x_0$ *addiert*. Das gilt aber nur in einem Faktor oder Nenner, *nicht* in einer Differenz, in der sich $x_0$ weghebt:
+$ Delta f &= -(c thin Delta x)/(x_0 (x_0 + Delta x)) approx -(c thin Delta x)/x_0^2 && quad "richtig" \
+  Delta f &= c/(x_0 + Delta x) - c/x_0 approx c/x_0 - c/x_0 = 0 && quad "nutzlos" $
+
+#merke[Immer *erst umformen, dann nähern.* Das $Delta x$ im Zähler bleibt stehen, denn es ist der Fehler selbst.]
+
+#defn[Proportional][$y$ ist proportional zu $u$, wenn $y = C dot u$ gilt und $C$ nicht von $u$ abhängt: Doppeltes $u$ gibt doppeltes $y$. Aus $Delta f approx -c thin Delta x\/x_0^2$ liest man ab: $Delta f$ ist proportional zu $Delta x$ (bei festem $x_0$) und proportional zu $1\/x_0^2$ (bei festem $Delta x$). Ein doppelt so grosses $x_0$ gibt also nur ein Viertel des Fehlers.]
+
+==== Weg 2: linearisiert, mit dem Differential
+
+In der Nähe von $x_0$ sieht eine differenzierbare Funktion fast wie ihre Tangente aus (Kapitel 4):
+$ f(x_0 + Delta x) approx f(x_0) + f'(x_0) thin Delta x quad ==> quad Delta f approx dif f = f'(x_0) dif x. $
+
+#rezept[Linearisierte Fehlerrechnung][
+  + $f'(x)$ bestimmen.
+  + An der Stelle $x_0$ auswerten.
+  + Absoluter Fehler $dif f = f'(x_0) dif x$, relativer Fehler $dif f\/f(x_0)$.
+  + Grösstmöglicher Fehler: $|dif f| <= |f'(x_0)| dot delta$. Das Vorzeichen von $f'$ sagt nur, in welche Richtung das Ergebnis ausweicht.
+]
+
+#formel[Die häufigsten Fälle ($c$, $k$, $n$ konstant)][
+  #table(columns: (1fr, 1fr, 1fr), stroke: none, inset: (x: 5pt, y: 6pt), align: center + horizon,
+    [*$f(x)$*], [*$f'(x)$*], [*relativer Fehler $dif f\/f$*],
+    table.hline(stroke: 0.4pt),
+    [$c x^n$], [$n c x^(n-1)$], [$n thin display((dif x)/x)$],
+    [$display(c/x)$], [$display(-c/x^2)$], [$-display((dif x)/x)$],
+    [$c sqrt(x)$], [$display(c/(2 sqrt(x)))$], [$display(1/2 (dif x)/x)$],
+    [$c e^(k x)$], [$k c e^(k x)$], [$k thin dif x$],
+    [$c ln x$], [$display(c/x)$], [$display((dif x)/(x ln x))$],
+    [$c sin x$], [$c cos x$], [$display((cos x)/(sin x) dif x)$],
+  )
+]
+
+#merke[Für Potenzen $f = c x^n$ ist $dif f\/f = n dot dif x\/x$: *Der relative Fehler wird mit dem Exponenten multipliziert.* Die Konstante $c$ kürzt sich weg. Bei Winkelfunktionen müssen $x$ und $dif x$ im Bogenmass stehen.]
 
 #bsp[Zylindervolumen][
-  $V = pi r^2 h$ mit $h = 1$, Radius mit 1 % Fehler gemessen. $V'(r) = 2 pi r$, also
-  $ (dif V)/V = (2 pi r dif r)/(pi r^2) = 2 (dif r)/r = 2 dot 1 % = 2 %. $
+  $V = pi r^2 h$ mit bekannter Höhe $h$, der Radius ist auf $1 %$ genau gemessen. $V'(r) = 2 pi r h$, also
+  $ (dif V)/V = (2 pi r h thin dif r)/(pi r^2 h) = 2 (dif r)/r = 2 dot 1 % = 2 %. $
 ]
 
 #alltag[*Pizza.* Eine Pizza mit 33 cm statt 30 cm Durchmesser hat 10 % mehr Durchmesser, aber etwa 20 % mehr Pizza (exakt 21 %), denn die Fläche geht mit $d^2$. Ebenso in der Technik: Misst man den Durchmesser einer Welle mit 1 % Fehler, ist ihre berechnete Querschnittsfläche um 2 % unsicher, und ihr Widerstand gegen Verdrehen (geht mit $d^4$) sogar um 4 %.]
+
+==== Ein vollständiges Beispiel
+
+#bsp[Geschwindigkeit aus einer Zeitmessung][
+  Ein Läufer legt genau $100$ m zurück. Gestoppt werden $t_0 = 12.5$ s, der Messfehler ist höchstens $0.1$ s. Untersuche den Fehler der mittleren Geschwindigkeit, linearisiert und exakt.
+
+  *(a) Funktion und Messwert.* $display(v(t) = 100/t)$ (in m/s), also $v(12.5) = 8.000$.
+
+  *(b) Grösster und kleinster Wert.* $v'(t) = -100\/t^2 < 0$, die Funktion fällt. Das grösste $v$ gehört also zur kleinsten Zeit:
+  $ v_max &= v(12.4) = 100/12.4 = 8.065 \
+    v_min &= v(12.6) = 100/12.6 = 7.937 $
+
+  *(c) Linearisiert.*
+  $ v'(t) &= -100/t^2 \
+    v'(12.5) &= -100/156.25 = -0.64 \
+    dif v &= v'(12.5) dif t = -0.64 dot (plus.minus 0.1) = minus.plus 0.064 \
+    (dif v)/v &= (minus.plus 0.064)/8 = minus.plus 0.8 % $
+  Allgemein, ohne Zahlen: $display((dif v)/v = (-100\/t^2 dot dif t)/(100\/t) = -(dif t)/t).$
+
+  #block(breakable: false, width: 100%)[
+  *(d) Absoluter Fehler exakt.*
+  $ Delta v &= 100/(t_0 + Delta t) - 100/t_0 \
+    &= (100 t_0 - 100 (t_0 + Delta t))/(t_0 (t_0 + Delta t)) \
+    &= -(100 thin Delta t)/(t_0 (t_0 + Delta t)) $
+  Für $Delta t = +0.1$ ist $Delta v = -0.0635$, für $Delta t = -0.1$ ist $Delta v = +0.0645$.
+
+  Mit $t_0 + Delta t approx t_0$ folgt $Delta v approx -100 thin Delta t\/t_0^2$: ungefähr proportional zu $Delta t$ und zu $1\/t_0^2$.
+  ]
+
+  *(e) Relativer Fehler exakt.* Durch $v(t_0) = 100\/t_0$ teilen, also mit $t_0\/100$ multiplizieren:
+  $ (Delta v)/v &= -(100 thin Delta t)/(t_0 (t_0 + Delta t)) dot t_0/100 \
+    &= -(Delta t)/(t_0 + Delta t) \
+    &approx -(Delta t)/t_0 $
+  Exakt sind das $-0.794 %$ bzw. $+0.806 %$, genähert $minus.plus 0.8 %$. Der relative Fehler von $v$ ist also ungefähr so gross wie der relative Messfehler der Zeit.
+
+  *(f) Vergleich.*
+  #table(columns: (1fr, 1fr, 1fr, 1fr), stroke: none, inset: (x: 4pt, y: 4pt), align: center,
+    [$Delta t$], [exakt $Delta v$], [linear $dif v$], [Unterschied],
+    table.hline(stroke: 0.4pt),
+    [$+0.1$], [$-0.0635$], [$-0.064$], [$0.0005$],
+    [$-0.1$], [$+0.0645$], [$+0.064$], [$0.0005$],
+  )
+  Genau die linearisierten Formeln aus (c) entstehen, wenn man in (d) und (e) $t_0 + Delta t approx t_0$ setzt. Beide Wege stimmen also überein, *solange $Delta t$ klein gegen $t_0$ ist*. Linearisiert rechnet man viel schneller: eine Ableitung statt Bruchrechnung.
+]
+
+#warum[Weshalb der Unterschied so klein ist][
+  Nach Taylor (Kapitel 12) ist $Delta f = f'(x_0) Delta x + 1/2 f''(x_0) (Delta x)^2 + dots$. Das Differential behält nur den ersten Summanden. Der weggelassene Rest geht mit $(Delta x)^2$: Ein zehnmal kleinerer Messfehler macht ihn hundertmal kleiner. Beim Quadrat mit $x_0 = 10$:
+  #table(columns: (1fr, 1fr, 1fr, 1fr), stroke: none, inset: (x: 4pt, y: 4pt), align: center,
+    [$Delta x$], [$Delta f$ (exakt)], [$dif f$ (linear)], [Unterschied],
+    table.hline(stroke: 0.4pt),
+    [$1$], [$21$], [$20$], [$1$],
+    [$0.1$], [$2.01$], [$2$], [$0.01$],
+    [$0.01$], [$0.2001$], [$0.2$], [$0.0001$],
+  )
+]
+
+==== Zuerst nach der gesuchten Grösse auflösen
+
+Oft steht die Funktion nicht fertig da. Man hat ein Gesetz, misst eine Grösse darin und sucht einen Parameter. Dann löst man zuerst nach dem Parameter auf und fasst ihn als Funktion des Messwerts auf.
+
+#bsp[Entladekonstante eines Kondensators][
+  Die Spannung ist $U(t) = 12 thin e^(-k t)$ (in Volt). Gemessen wird der Zeitpunkt $t_1$, zu dem die Spannung auf $3$ V gefallen ist. Gesucht ist $k$ als Funktion von $t_1$.
+  $ 12 thin e^(-k t_1) &= 3 && quad | : 12 \
+    e^(-k t_1) &= 1/4 && quad | ln \
+    -k t_1 &= ln(1/4) = -ln 4 && quad | : (-t_1) \
+    k(t_1) &= (ln 4)/t_1 $
+  $ln 4$ ist einfach eine Zahl, $k$ hat also die Form $c\/t_1$. Ab hier läuft alles wie beim Läufer, zum Beispiel $k'(t_1) = -ln 4\/t_1^2$.
+]
+
+#formel[Logarithmusregeln, die man dafür braucht][
+  $ ln(a b) = ln a + ln b, wide ln(1/a) = -ln a, wide ln(a^n) = n ln a, wide e^(ln a) = a $
+]
+
+==== Mehrere Messgrössen
+
+Hängt das Ergebnis von mehreren Messungen ab, addieren sich die Beiträge. Für ein Potenzprodukt $f = C x^a y^b$ folgt durch Ableiten von $ln f = ln C + a ln x + b ln y$:
+$ (dif f)/f = a (dif x)/x + b (dif y)/y. $
+Im schlimmsten Fall zeigen alle Fehler in dieselbe Richtung, also addiert man die *Beträge*. Bei einer Summe oder Differenz $f = x plus.minus y$ addieren sich dagegen die absoluten Fehler: $|Delta f| <= delta_x + delta_y$.
+
+#bsp[Dichte eines Zylinders][
+  $display(rho = m/(pi r^2 h))$ mit $m = (250 plus.minus 1)$ g, $r = (2.00 plus.minus 0.02)$ cm, $h = (7.00 plus.minus 0.10)$ cm.
+  $ rho = 250/(pi dot 4 dot 7) = 2.842 space "g/cm"^3 $
+  Exponenten: $m$ hat $1$, $r$ hat $-2$, $h$ hat $-1$. Also
+  $ lr(| (dif rho)/rho |) &<= 1/250 + 2 dot 0.02/2.00 + 0.10/7.00 \
+    &= 0.4 % + 2.0 % + 1.4 % = 3.8 % $
+  $ |dif rho| <= 0.038 dot 2.842 = 0.11 quad => quad rho = (2.84 plus.minus 0.11) space "g/cm"^3. $
+  Den grössten Anteil liefert der Radius: Dort lohnt sich genaueres Messen.
+]
+
+#fehler[
+  - Die Ableitung von $c\/t$ ist $-c\/t^2$. Funktion und Ableitung nicht verwechseln: Das Quadrat im Nenner steht nur in der Ableitung.
+  - Bei fallenden Funktionen Maximum und Minimum vertauscht.
+  - Zu früh genähert: $x_0 + Delta x approx x_0$ in einer Differenz ergibt $0$.
+  - Beim relativen Fehler durch $x_0$ statt durch $f(x_0)$ geteilt.
+  - Randwerte falsch eingesetzt: erst $x_0 - delta$ und $x_0 + delta$ hinschreiben (oben $12.4$ und $12.6$), dann rechnen. Kontrolle: Beide Ergebnisse müssen nahe bei $f(x_0)$ liegen.
+]
+
+#merke[*Runden:* den Fehler auf ein bis zwei gültige Ziffern angeben, das Ergebnis auf dieselbe Stelle, zum Beispiel $(2.84 plus.minus 0.11) space "g/cm"^3$. Zwischenergebnisse genauer lassen.]
 
 === Mittelwertsatz
 
@@ -245,6 +423,38 @@ Die Menge aller komplexen Zahlen heisst $CC$. Zwei komplexe Zahlen sind gleich, 
   (c) Form $1^oo$. Exponent: $display((ln(1 + x))/x =^"B.H." 1/(1 + x) -> 1)$. Also Grenzwert $e^1 = e$.
 ]
 
+#aufg[Tiefe eines Brunnens][
+  Ein Stein fällt $t = (2.00 plus.minus 0.05)$ s lang, die Tiefe ist $h(t) = 4.905 thin t^2$ (in m). (a) Berechne $h$ sowie den grössten und kleinsten möglichen Wert. (b) Berechne $dif h$ und $dif h\/h$. (c) Berechne $Delta h$ und $Delta h\/h$ exakt und vergleiche.
+][
+  (a) $h(2.00) = 19.62$. $h$ wächst mit $t$, also $h_min = h(1.95) = 18.65$ und $h_max = h(2.05) = 20.61$.
+
+  (b) $h'(t) = 9.81 thin t$, also
+  $ dif h = 9.81 dot 2.00 dot (plus.minus 0.05) = plus.minus 0.98 space "m" $
+  $ (dif h)/h = 2 (dif t)/t = 2 dot (plus.minus 2.5 %) = plus.minus 5 %. $
+
+  (c) Ausmultiplizieren:
+  $ Delta h &= 4.905 ((t + Delta t)^2 - t^2) \
+    &= 4.905 (2 t thin Delta t + (Delta t)^2) $
+  $ (Delta h)/h = 2 (Delta t)/t + ((Delta t)/t)^2 $
+  Für $Delta t = plus.minus 0.05$: $Delta h = +0.99$ bzw. $-0.97$, relativ $+5.06 %$ bzw. $-4.94 %$. Der Unterschied zur Näherung ist gerade der quadratische Term.
+]
+
+#aufg[Zerfallskonstante aus der Halbwertszeit][
+  Ein Stoff zerfällt nach $N(t) = N_0 e^(-lambda t)$. Die Halbwertszeit wird mit $T = (8.0 plus.minus 0.2)$ Tagen gemessen. (a) Bestimme $lambda(T)$ und den Messwert. (b) Grösster und kleinster Wert? (c) Linearisierter absoluter und relativer Fehler. (d) Dasselbe exakt.
+][
+  (a) Aus $N(T) = N_0\/2$ folgt $e^(-lambda T) = 1\/2$, also $-lambda T = -ln 2$ und
+  $ lambda(T) = (ln 2)/T, wide lambda(8.0) = 0.0866 space "pro Tag". $
+  (b) $lambda$ fällt mit $T$: $lambda_max = lambda(7.8) = 0.0889$, $lambda_min = lambda(8.2) = 0.0845$.
+
+  (c) $lambda'(T) = -ln 2\/T^2$, also
+  $ dif lambda = -(ln 2)/64 dot (plus.minus 0.2) = minus.plus 0.0022, wide (dif lambda)/lambda = -(dif T)/T = minus.plus 2.5 %. $
+  (d) Hauptnenner:
+  $ Delta lambda &= (ln 2)/(T + Delta T) - (ln 2)/T \
+    &= -(ln 2 thin Delta T)/(T (T + Delta T)) $
+  $ (Delta lambda)/lambda = -(Delta T)/(T + Delta T) $
+  Für $Delta T = +0.2$: $Delta lambda = -0.0021$ (also $-2.4 %$). Für $Delta T = -0.2$: $Delta lambda = +0.0022$ (also $+2.6 %$).
+]
+
 #aufg[Extremwertaufgabe][
   Aus einem rechteckigen Blech $16 times 10$ cm werden an den Ecken Quadrate der Seitenlänge $x$ ausgeschnitten und die Ränder hochgebogen. Für welches $x$ wird das Volumen der offenen Schachtel maximal?
 ][
@@ -271,7 +481,8 @@ Die Menge aller komplexen Zahlen heisst $CC$. Zwei komplexe Zahlen sind gleich, 
 ]
 
 #kurz[
-  - Differential $dif f = f' dif x$. Relativer Fehler einer Potenz $x^n$: $n$-mal der relative Fehler von $x$.
+  - Fehler exakt: $Delta f = f(x_0 + Delta x) - f(x_0)$, erst umformen, dann allenfalls $x_0 + Delta x approx x_0$. Extremwerte monotoner Funktionen an den Rändern $x_0 plus.minus delta$.
+  - Fehler linearisiert: $dif f = f'(x_0) dif x$. Relativer Fehler $dif f\/f$; bei $x^n$ ist er $n$-mal der relative Fehler von $x$.
   - Mittelwertsatz: Irgendwo ist die Tangente parallel zur Sekante. $f' = 0$ auf einem Intervall $=>$ $f$ konstant.
   - l'Hôpital nur bei $0\/0$ und $oo\/oo$; andere Formen erst umformen ($0 dot oo$ als Bruch, $1^oo$ mit $e^(g ln f)$).
   - Globale Extrema: Ränder, $f' = 0$, Stellen ohne Ableitung, vergleichen.
