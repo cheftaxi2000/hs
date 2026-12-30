@@ -11,7 +11,7 @@ Der Gedanke ist uns schon aus Kapitel 5 vertraut. Dort haben wir gesehen, dass d
 == Statische Äquivalenz
 
 #defn[Statisch äquivalent][
-  Zwei am selben Körper $K$ angreifende Kräftegruppen ${G}$ und ${G^*}$ heißen *statisch äquivalent*, wenn für *jede* Starrkörperbewegung von $K$ die Gesamtleistung beider Gruppen gleich ist.
+  Zwei am selben Körper $K$ angreifende Kräftegruppen ${G}$ und ${G^*}$ heissen *statisch äquivalent*, wenn für *jede* Starrkörperbewegung von $K$ die Gesamtleistung beider Gruppen gleich ist.
 ]
 
 Das ist eine Definition über das, was die Kräfte _leisten_, nicht über ihr Aussehen. Zwei Kräftegruppen dürfen ganz verschieden aussehen (andere Anzahl, andere Angriffspunkte) und sind trotzdem äquivalent, wenn der starre Körper sie nicht unterscheiden kann. Der Test ist einfach, weil wir die Leistung am starren Körper schon kennen: $PP = vv_O dot.c vR + vom dot.c vM_O$.
@@ -19,7 +19,7 @@ Das ist eine Definition über das, was die Kräfte _leisten_, nicht über ihr Au
 #bsp[Zwei Kräfte auf einem Balkenstück][
   Zwei Kräfte mit demselben Vektor $vF$ greifen an den Punkten $A_1$ und $A_2$ eines Balkenstücks an. Die Einzelkraft $2 vF$ in der Mitte zwischen $A_1$ und $A_2$ ist ihnen statisch äquivalent: Ihre Leistung stimmt bei jeder Starrkörperbewegung überein (nach der Formel $PP = vv_O dot.c vR + vom dot.c vM_O$). Ersetzt man dagegen beide Kräfte durch $2 vF$ in $A_2$, so haben die beiden Gruppen zwar bei jeder Translation dieselbe Leistung (gleiche Resultierende), aber nicht bei einer Drehung um das Ende $P$ des Stücks. Sie sind nicht äquivalent.
 ]
-#fg("k06_aequiv", [Der Test «gleiche Leistung bei jeder Starrkörperbewegung» am Balkenstück, hier mit einer Drehung um das Ende $P$. Die (blauen) Geschwindigkeiten wachsen linear mit dem Abstand von $P$. Links und Mitte ist die Leistung gleich, weil $2 vF$ in der Mitte genau den mittleren Abstand hat. Rechts sitzt $2 vF$ zu weit außen: Bei der Drehung leistet es mehr. Diese Gruppe ist nicht äquivalent, obwohl die Resultierende stimmt.])
+#fg("k06_aequiv", [Der Test «gleiche Leistung bei jeder Starrkörperbewegung» am Balkenstück, hier mit einer Drehung um das Ende $P$. Die (blauen) Geschwindigkeiten wachsen linear mit dem Abstand von $P$. Links und Mitte ist die Leistung gleich, weil $2 vF$ in der Mitte genau den mittleren Abstand hat. Rechts sitzt $2 vF$ zu weit aussen: Bei der Drehung leistet es mehr. Diese Gruppe ist nicht äquivalent, obwohl die Resultierende stimmt.])
 
 
 #intu[
@@ -32,11 +32,11 @@ Das ist eine Definition über das, was die Kräfte _leisten_, nicht über ihr Au
 ]
 
 #warum[Beweis][
-  Äquivalenz heißt $vv_O dot.c vR + vom dot.c vM_O = vv_O dot.c vR^* + vom dot.c vM_O^*$ für _alle_ Kinematen ${vv_O, vom}$, also $vv_O dot.c (vR - vR^*) + vom dot.c (vM_O - vM_O^*) = 0$ für alle Werte von $vv_O$ und $vom$. Wählt man zuerst $vom = bold(0)$ (reine Translation) und $vv_O$ beliebig, folgt $vR = vR^*$. Wählt man dann $vv_O = bold(0)$ (reine Rotation), folgt $vM_O = vM_O^*$. Umgekehrt ist klar, dass dann die Leistungen gleich sind. $square$
+  Äquivalenz heisst $vv_O dot.c vR + vom dot.c vM_O = vv_O dot.c vR^* + vom dot.c vM_O^*$ für _alle_ Kinematen ${vv_O, vom}$, also $vv_O dot.c (vR - vR^*) + vom dot.c (vM_O - vM_O^*) = 0$ für alle Werte von $vv_O$ und $vom$. Wählt man zuerst $vom = bold(0)$ (reine Translation) und $vv_O$ beliebig, folgt $vR = vR^*$. Wählt man dann $vv_O = bold(0)$ (reine Rotation), folgt $vM_O = vM_O^*$. Umgekehrt ist klar, dass dann die Leistungen gleich sind. $square$
 ]
 
 #merke[
-  «Statisch äquivalent» heißt: gleich _für den starren Körper als Ganzes_, das heißt für Gleichgewicht und Bewegung. Es heißt *nicht*, dass die Wirkung im Inneren dieselbe ist. Ob du einen Balken in der Mitte oder verteilt belastest, ändert vielleicht an den Lagerkräften nichts. Für Durchbiegung, Verformung und die Kräfte im Inneren des Balkens ist es aber ein großer Unterschied. Sobald es um Verformung geht, darfst du Kräfte nicht mehr einfach ersetzen.
+  «Statisch äquivalent» heisst: gleich _für den starren Körper als Ganzes_, das heisst für Gleichgewicht und Bewegung. Es heisst *nicht*, dass die Wirkung im Inneren dieselbe ist. Ob du einen Balken in der Mitte oder verteilt belastest, ändert vielleicht an den Lagerkräften nichts. Für Durchbiegung, Verformung und die Kräfte im Inneren des Balkens ist es aber ein grosser Unterschied. Sobald es um Verformung geht, darfst du Kräfte nicht mehr einfach ersetzen.
 ]
 
 == Resultierende und Moment einer Kräftegruppe
@@ -49,7 +49,7 @@ Das ist eine Definition über das, was die Kräfte _leisten_, nicht über ihr Au
 
 Graphisch bildet man die Resultierende, indem man die Kraftpfeile aneinanderhängt (_Kräftepolygon_, Parallelogrammregel für zwei Kräfte); die Resultierende ist der Pfeil vom Anfang des ersten zum Ende des letzten.
 
-#fg("k06_polygon", [Die Resultierende als Kräftepolygon. Man hängt die Kraftpfeile (nur ihre Vektoren, ohne Angriffspunkte) Spitze an Fuß aneinander. $vR$ zeigt vom Anfang des ersten zur Spitze des letzten Pfeils. Wo $vR$ am Körper angreift, sagt das Polygon nicht; dafür braucht man das Moment.])
+#fg("k06_polygon", [Die Resultierende als Kräftepolygon. Man hängt die Kraftpfeile (nur ihre Vektoren, ohne Angriffspunkte) Spitze an Fuss aneinander. $vR$ zeigt vom Anfang des ersten zur Spitze des letzten Pfeils. Wo $vR$ am Körper angreift, sagt das Polygon nicht; dafür braucht man das Moment.])
 
 Ein Beispiel für kontinuierliche Verteilungen: Ein Massenpunkt $M$ liege im Mittelpunkt eines halbkreisförmigen Drahtes vom Radius $r$ und ziehe ihn mit einer radial gerichteten Linienkraftdichte konstanten Betrags $f$ an. Auf das Bogenelement $r dif phi$ entfällt die Kraft $f r dif phi$, radial gerichtet. Die Komponenten der Resultierenden sind Integrale: $R_x = -f r integral cos phi dif phi = 0$, $R_y = -f r integral sin phi dif phi = -2 f r$. Die Resultierende liegt (wie man aus der Symmetrie schon sieht) in $y$-Richtung, ihr Betrag ist die Kraftdichte mal die Länge $2 r$ der Projektion des Drahtes auf die $x$-Achse, also auf die Richtung senkrecht zu $vR$.
 
@@ -111,7 +111,7 @@ also
 ]
 
 #defn[Dyname][
-  Das Paar ${vR, vM_O}$ aus Resultierender und Moment bezüglich $O$ heißt *Dyname* der Kräftegruppe in $O$. Nach dem Kriterium oben haben statisch äquivalente Kräftegruppen dieselbe Dyname.
+  Das Paar ${vR, vM_O}$ aus Resultierender und Moment bezüglich $O$ heisst *Dyname* der Kräftegruppe in $O$. Nach dem Kriterium oben haben statisch äquivalente Kräftegruppen dieselbe Dyname.
 ]
 
 == Wichtige Spezialfälle
@@ -124,7 +124,7 @@ also
 
 *Das Grundverfahren der graphischen Statik.* Zwei Kräfte in einer Ebene, deren Wirkungslinien sich in $S$ schneiden, kann man längs ihrer Wirkungslinien nach $S$ verschieben, dort nach der Parallelogrammregel addieren und die Summe wieder längs ihrer eigenen Wirkungslinie an einen beliebigen Punkt schieben. So reduziert man ebene Kräftegruppen geometrisch zu einer Einzelkraft. Das war früher ein Standardwerkzeug der Ingenieure; heute rechnet man meist. Für zwei nicht parallele Kräfte in _verschiedenen_ Ebenen gibt es dagegen keine äquivalente Einzelkraft (denn $vR dot.c vM != 0$: es entsteht eine echte Schraube, siehe Abschnitt 6.5).
 
-#fg("k06_graphisch", [Graphische Reduktion zweier Kräfte in der Ebene. Beide Kräfte gleiten längs ihrer Wirkungslinien (grau gestrichelt) in den Schnittpunkt $S$ und werden dort nach der Parallelogrammregel addiert. Die Summe $vR$ darf anschließend längs ihrer eigenen Wirkungslinie (strichpunktiert) an jeden anderen Punkt wandern.])
+#fg("k06_graphisch", [Graphische Reduktion zweier Kräfte in der Ebene. Beide Kräfte gleiten längs ihrer Wirkungslinien (grau gestrichelt) in den Schnittpunkt $S$ und werden dort nach der Parallelogrammregel addiert. Die Summe $vR$ darf anschliessend längs ihrer eigenen Wirkungslinie (strichpunktiert) an jeden anderen Punkt wandern.])
 
 === Parallelverschiebung einer Kraft
 
@@ -138,12 +138,12 @@ Das ist dasselbe wie $vM_B = arrow(B A) times vF$. Die Kraft darf an jeden Punkt
 
 Zwei parallele Kräfte $vF_1, vF_2$ mit $vF_1 + vF_2 != bold(0)$ sind einer Einzelkraft $vR = vF_1 + vF_2$ äquivalent, deren Wirkungslinie parallel ist. Wo liegt sie? Das Moment bezüglich eines Punktes auf der gesuchten Wirkungslinie muss verschwinden, denn dort hat $vR$ keinen Hebelarm. Daraus folgt das *Hebelgesetz*
 #gl($ a_1 |vF_1| = a_2 |vF_2|, $)
-wobei $a_1, a_2$ die Abstände der Wirkungslinie von $vR$ zu den Wirkungslinien von $vF_1, vF_2$ sind. Bei gleich gerichteten Kräften liegt $vR$ dazwischen (näher bei der größeren Kraft), bei entgegengesetzt gerichteten außerhalb, auf der Seite der größeren.
+wobei $a_1, a_2$ die Abstände der Wirkungslinie von $vR$ zu den Wirkungslinien von $vF_1, vF_2$ sind. Bei gleich gerichteten Kräften liegt $vR$ dazwischen (näher bei der grösseren Kraft), bei entgegengesetzt gerichteten ausserhalb, auf der Seite der grösseren.
 
 === Das Kräftepaar
 
 #defn[Kräftepaar][
-  Zwei parallele Kräfte mit $vF_1 + vF_2 = bold(0)$ (gleich groß, entgegengesetzt, verschiedene Wirkungslinien) bilden ein *Kräftepaar*. Sein Moment
+  Zwei parallele Kräfte mit $vF_1 + vF_2 = bold(0)$ (gleich gross, entgegengesetzt, verschiedene Wirkungslinien) bilden ein *Kräftepaar*. Sein Moment
   #gl($ vM = arrow(A' A) times vF, quad |vM| = b |vF|, $)
   hängt nicht vom Bezugspunkt ab ($b$: Abstand der Wirkungslinien, die «Breite»).
 ]
@@ -169,19 +169,19 @@ Weil $vR = bold(0)$ ist, fällt in $vM_P = vM_O + arrow(P O) times vR$ der Zusat
   #gl($ vR = bold(0), wide vM_O = bold(0). $)
 ]
 
-Ist $vR = bold(0)$, so verschwindet $vM_O$ entweder für alle Bezugspunkte oder für keinen (denn $vM_P = vM_O + arrow(P O) times bold(0) = vM_O$). Die erste Gleichung heißt *Komponentenbedingung*, die zweite *Momentenbedingung*. Eine Nullgruppe hat bei jeder Starrkörperbewegung die Leistung null. Man darf sie zu jeder Kräftegruppe hinzufügen oder weglassen, ohne die Äquivalenz zu ändern. Im Raum sind das 6 skalare Gleichungen, in der Ebene 3: $R_x = 0$, $R_y = 0$, $M_z = 0$.
+Ist $vR = bold(0)$, so verschwindet $vM_O$ entweder für alle Bezugspunkte oder für keinen (denn $vM_P = vM_O + arrow(P O) times bold(0) = vM_O$). Die erste Gleichung heisst *Komponentenbedingung*, die zweite *Momentenbedingung*. Eine Nullgruppe hat bei jeder Starrkörperbewegung die Leistung null. Man darf sie zu jeder Kräftegruppe hinzufügen oder weglassen, ohne die Äquivalenz zu ändern. Im Raum sind das 6 skalare Gleichungen, in der Ebene 3: $R_x = 0$, $R_y = 0$, $M_z = 0$.
 
 #satz[Zwei und drei Kräfte im Gleichgewicht][
-  - *Zwei* Kräfte sind nur dann im Gleichgewicht, wenn sie gleich groß, entgegengesetzt sind und auf *derselben Wirkungslinie* liegen.
+  - *Zwei* Kräfte sind nur dann im Gleichgewicht, wenn sie gleich gross, entgegengesetzt sind und auf *derselben Wirkungslinie* liegen.
   - *Drei* nichtparallele Kräfte in einer Ebene sind nur dann im Gleichgewicht, wenn sich ihre Wirkungslinien in *einem Punkt* schneiden und ihre Vektoren ein geschlossenes Dreieck bilden.
 ]
-#fg("k06_gleichgewicht", [Links: Zwei gleich große, entgegengesetzte Kräfte auf derselben Wirkungslinie heben sich auf. Mitte: Liegen sie versetzt, bleibt ein Kräftepaar, und der Körper würde sich drehen. Rechts: Drei Kräfte sind im Gleichgewicht, wenn ihre Wirkungslinien durch einen Punkt $S$ gehen und ihre Pfeile, aneinandergehängt, ein geschlossenes Dreieck bilden.])
+#fg("k06_gleichgewicht", [Links: Zwei gleich grosse, entgegengesetzte Kräfte auf derselben Wirkungslinie heben sich auf. Mitte: Liegen sie versetzt, bleibt ein Kräftepaar, und der Körper würde sich drehen. Rechts: Drei Kräfte sind im Gleichgewicht, wenn ihre Wirkungslinien durch einen Punkt $S$ gehen und ihre Pfeile, aneinandergehängt, ein geschlossenes Dreieck bilden.])
 
 
 #warum[Zwei bzw. drei Kräfte][
   _Zwei Kräfte:_ $vR = bold(0)$ erzwingt $vF_2 = -vF_1$. Dann bilden sie ein Kräftepaar mit Moment $b F$; es verschwindet nur für $b = 0$, also gleiche Wirkungslinie.
 
-  _Drei Kräfte:_ Schneiden sich zwei Wirkungslinien im Punkt $S$, wähle $S$ als Bezugspunkt. Deren Momente sind null; die Momentenbedingung verlangt dann auch für die dritte $a F = 0$: Ihre Wirkungslinie muss ebenfalls durch $S$ gehen. Mit $vR = bold(0)$ schließt sich das Kräftedreieck.
+  _Drei Kräfte:_ Schneiden sich zwei Wirkungslinien im Punkt $S$, wähle $S$ als Bezugspunkt. Deren Momente sind null; die Momentenbedingung verlangt dann auch für die dritte $a F = 0$: Ihre Wirkungslinie muss ebenfalls durch $S$ gehen. Mit $vR = bold(0)$ schliesst sich das Kräftedreieck.
 ]
 
 Beides sind in Aufgaben mächtige Werkzeuge: Kennt man zwei Wirkungslinien, kennt man die Richtung der dritten Kraft.
@@ -189,7 +189,7 @@ Beides sind in Aufgaben mächtige Werkzeuge: Kennt man zwei Wirkungslinien, kenn
 #woche(8, [Reduktion, Schwerpunkt, Ruhe], [98–118])
 == Reduktion einer Kräftegruppe
 
-*Reduktion* heißt: die einfachste statisch äquivalente Kräftegruppe finden. Erster Schritt ist stets die Dyname ${vR, vM_B}$ in einem bequemen Punkt $B$: eine Einzelkraft $vR$ in $B$ plus ein Kräftepaar mit dem Moment $vM_B$.
+*Reduktion* heisst: die einfachste statisch äquivalente Kräftegruppe finden. Erster Schritt ist stets die Dyname ${vR, vM_B}$ in einem bequemen Punkt $B$: eine Einzelkraft $vR$ in $B$ plus ein Kräftepaar mit dem Moment $vM_B$.
 
 #fg("k06_dyname", [Reduktion: Jede Kräftegruppe ist äquivalent zu ihrer Dyname (Kraft $vR$ in $B$ plus Kräftepaar $vM_B$). Wählt man den Bezugspunkt auf der Zentralachse, wird daraus die einfachste Form, die Schraube.])
 
@@ -197,7 +197,7 @@ Wie bei der Kinemate gibt es *Invarianten*, die nicht vom Bezugspunkt abhängen:
 #gl($ "1. Invariante:" quad vR, wide "2. Invariante:" quad vR dot.c vM_P = vR dot.c vM_O. $)
 Die zweite folgt aus $vM_P = vM_O + arrow(P O) times vR$, denn $vR dot.c (arrow(P O) times vR) = 0$. Sie sagt: Der Anteil von $vM$ _in Richtung von $vR$_ ist überall gleich. Nur der Anteil senkrecht zu $vR$ hängt vom Bezugspunkt ab, und man kann ihn durch geschickte Wahl zum Verschwinden bringen. Die Punkte, wo das gelingt, bilden die *Zentralachse* (parallel zu $vR$):
 #gl($ arrow(B Z) = (vR times vM_B) / R^2, wide vM_Z = vM^((R)) = lambda vR. $)
-Die Dyname ${vR, vM_Z}$ auf der Zentralachse heißt (Kraft-)*Schraube*: eine Kraft und ein Kräftepaar, das um die Richtung dieser Kraft dreht (wie beim Anziehen einer Schraube mit dem Schraubenzieher).
+Die Dyname ${vR, vM_Z}$ auf der Zentralachse heisst (Kraft-)*Schraube*: eine Kraft und ein Kräftepaar, das um die Richtung dieser Kraft dreht (wie beim Anziehen einer Schraube mit dem Schraubenzieher).
 
 #table(columns: (auto, auto, 1fr), stroke: none, inset: (x: 6pt, y: 6pt),
   table.hline(stroke: 0.7pt),
@@ -231,9 +231,31 @@ Die Dyname ${vR, vM_Z}$ auf der Zentralachse heißt (Kraft-)*Schraube*: eine Kra
   _Ergebnis:_ Die Gruppe ist einer Einzelkraft $vR = (-F, -F)$ äquivalent. Ihre Wirkungslinie erfüllt $x(-F) - y(-F) = 2 a F$, also $y = x + 2a$. Ihr Abstand von $O$ ist $2 a F \/ (sqrt(2) F) = sqrt(2) a$.
 ]
 
+#bsp[Räumliche Gruppe: Zentralachse und Schraube][
+  An einem Körper greifen an: $vF_1 = (30, 0, 0)$ N im Punkt $(0, 0, 2)$ m und $vF_2 = (0, 40, 0)$ N im Punkt $(3, 0, 0)$ m. Gesucht ist die einfachste äquivalente Kräftegruppe.
+
+  *Schritt 1: Dyname in $O$.*
+  $ vR = vF_1 + vF_2 = (30, 40, 0) "N", wide |vR| = 50 "N". $
+  Mit $vr times vF = (y Z - z Y, z X - x Z, x Y - y X)$:
+  $ vM_1 = (0, 2 dot 30, 0) = (0, 60, 0), wide vM_2 = (0, 0, 3 dot 40) = (0, 0, 120), $
+  $ vM_O = (0, 60, 120) "Nm". $
+
+  *Schritt 2: Invariante prüfen.*
+  $ vR dot.c vM_O = 30 dot 0 + 40 dot 60 + 0 dot 120 = 2400 != 0. $
+  Es bleibt also eine Schraube; eine einzelne Kraft genügt nicht.
+
+  *Schritt 3: Anteil des Moments längs $vR$.*
+  $ lambda = (vR dot.c vM_O) / R^2 = 2400/2500 = 0.96 "m", wide vM^((R)) = lambda vR = (28.8, 38.4, 0) "Nm". $
+
+  *Schritt 4: ein Punkt der Zentralachse.*
+  $ arrow(O Z) = (vR times vM_O)/R^2 = 1/2500 (4800, -3600, 1800) = (1.92, -1.44, 0.72) "m". $
+
+  *Kontrolle.* $vM_Z = vM_O - arrow(O Z) times vR = (0, 60, 120) - (-28.8, 21.6, 120) = (28.8, 38.4, 0)$ ✓. Ergebnis: Kraft $vR$ auf der Geraden durch $Z$ in Richtung $(3, 4, 0)$, dazu ein Kräftepaar mit $|vM^((R))| = 48$ Nm um dieselbe Richtung.
+]
+
 #fehler[
   - Das Moment einer Kräftegruppe als «Moment der Resultierenden» berechnen, ohne zu wissen, wo die Resultierende angreift. $vR$ allein hat keinen Angriffspunkt.
-  - Bei $vR = bold(0)$ auf Gleichgewicht schließen. Es kann ein Kräftepaar übrig bleiben.
+  - Bei $vR = bold(0)$ auf Gleichgewicht schliessen. Es kann ein Kräftepaar übrig bleiben.
   - Den Hebelarm bis zum Angriffspunkt statt senkrecht bis zur Wirkungslinie messen.
   - In der Ebene die Vorzeichen der Momente nicht konsequent nach einem festen Drehsinn vergeben.
 ]

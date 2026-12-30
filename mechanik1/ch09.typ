@@ -2,24 +2,24 @@
 
 = Lagerbindungen und Lagerkräfte
 
-Lager sind die äußeren Bindungen von Trägern, Wellen und Tragwerken. Dieses Kapitel ist das handwerkliche Herz der Statik: Lager erkennen, Lagerkräfte einzeichnen, Gleichgewicht ansetzen, auflösen. Nach dem letzten Kapitel wissen wir _warum_ das funktioniert; jetzt üben wir _wie_.
+Lager sind die äusseren Bindungen von Trägern, Wellen und Tragwerken. Dieses Kapitel ist das handwerkliche Herz der Statik: Lager erkennen, Lagerkräfte einzeichnen, Gleichgewicht ansetzen, auflösen. Nach dem letzten Kapitel wissen wir _warum_ das funktioniert; jetzt üben wir _wie_.
 
 == Körper auf ebener Unterlage, Standfestigkeit
 
-Eine reibungsfreie Unterlage drückt mit verteilten Normalkräften auf die Berührungsfläche. Sie sind alle parallel und gleich gerichtet: Die Unterlage kann nur drücken, nicht ziehen. Ihre äquivalente Einzelkraft $vN$ (Kapitel 7: Kräftemittelpunkt) muss deshalb *innerhalb der Standfläche* angreifen, genauer: innerhalb der kleinsten konvexen Fläche, die alle Berührungspunkte umschließt.
+Eine reibungsfreie Unterlage drückt mit verteilten Normalkräften auf die Berührungsfläche. Sie sind alle parallel und gleich gerichtet: Die Unterlage kann nur drücken, nicht ziehen. Ihre äquivalente Einzelkraft $vN$ (Kapitel 7: Kräftemittelpunkt) muss deshalb *innerhalb der Standfläche* angreifen, genauer: innerhalb der kleinsten konvexen Fläche, die alle Berührungspunkte umschliesst.
 
 #defn[Standfestigkeit][
-  Ein Körper auf einer Unterlage heißt *standfest*, wenn er nicht kippt. Das ist genau dann der Fall, wenn die Wirkungslinie der Resultierenden aller übrigen Kräfte (Gewicht, Lasten) die Standfläche durchstößt. Geht sie durch den Rand, steht der Körper an der Kippgrenze.
+  Ein Körper auf einer Unterlage heisst *standfest*, wenn er nicht kippt. Das ist genau dann der Fall, wenn die Wirkungslinie der Resultierenden aller übrigen Kräfte (Gewicht, Lasten) die Standfläche durchstösst. Geht sie durch den Rand, steht der Körper an der Kippgrenze.
 ]
 
 #warum[Warum $vN$ innerhalb der Standfläche angreift][
-  Betrachte eine beliebige Tangente an die Randkurve der Standfläche. Die Momente aller infinitesimalen Normalkräfte $dif vN$ bezüglich dieser Tangente haben dasselbe Vorzeichen, denn alle Berührungspunkte liegen auf derselben Seite der Tangente und alle Kräfte zeigen gleich (nach oben). Wegen der statischen Äquivalenz muss auch das Moment der Resultierenden $vN$ dieses Vorzeichen haben. Also liegt ihr Angriffspunkt $P$ auf derselben Seite jeder solchen Tangente wie die Berührungspunkte, das heißt innerhalb der Standfläche. Liefert die Rechnung einen Angriffspunkt außerhalb, ist das ein Widerspruch: Der Kontakt kommt in dieser Form nicht zustande, der Körper kippt.
+  Betrachte eine beliebige Tangente an die Randkurve der Standfläche. Die Momente aller infinitesimalen Normalkräfte $dif vN$ bezüglich dieser Tangente haben dasselbe Vorzeichen, denn alle Berührungspunkte liegen auf derselben Seite der Tangente und alle Kräfte zeigen gleich (nach oben). Wegen der statischen Äquivalenz muss auch das Moment der Resultierenden $vN$ dieses Vorzeichen haben. Also liegt ihr Angriffspunkt $P$ auf derselben Seite jeder solchen Tangente wie die Berührungspunkte, das heisst innerhalb der Standfläche. Liefert die Rechnung einen Angriffspunkt ausserhalb, ist das ein Widerspruch: Der Kontakt kommt in dieser Form nicht zustande, der Körper kippt.
 ]
-#fg("k09_standflaeche", [Links: Die Standfläche ist die kleinste konvexe Fläche um alle Berührungspunkte, so als legte man ein Gummiband um sie (grün). Durchstößt die Wirkungslinie von Gewicht und Lasten sie innen, steht der Körper; außerhalb kippt er. Rechts der dreibeinige Tisch von oben: Mit wachsender Seitenkraft $K$ wandert der Angriffspunkt von $vN$ von $S$ zum Rand; dort ist die Kippgrenze.])
+#fg("k09_standflaeche", [Links: Die Standfläche ist die kleinste konvexe Fläche um alle Berührungspunkte, so als legte man ein Gummiband um sie (grün). Durchstösst die Wirkungslinie von Gewicht und Lasten sie innen, steht der Körper; ausserhalb kippt er. Rechts der dreibeinige Tisch von oben: Mit wachsender Seitenkraft $K$ wandert der Angriffspunkt von $vN$ von $S$ zum Rand; dort ist die Kippgrenze.])
 
 
 #bsp[Tisch mit seitlicher Kraft][
-  Ein dreibeiniger Tisch steht auf einer rauen Ebene. Ohne Last ist seine Standfläche das Dreieck durch die drei Beinenden, und er ist standfest, solange der Schwerpunkt $S$ vertikal darüber liegt (Gewicht und Normalkraft müssen dieselbe Wirkungslinie haben). Nun greife in der Höhe $h$ über dem Boden zusätzlich eine horizontale Kraft $K$ an. Die Unterlage liefert die Normalkraft $N$ und die Reibungskraft $F_R$ (Angriffspunkt $P$). Komponentenbedingungen: $F_R = K$ und $N = G$. Die Momentenbedingung um $S$ verschiebt den Angriffspunkt von $N$ um $x = K h\/G$ gegenüber der Lotrechten durch $S$. Der Tisch kippt nicht, solange $P$ in der Standfläche bleibt, also für $x <= a$ (mit $a$ dem Abstand von $S$ zur Kippkante): $K <= G a\/h$. Außerdem muss die Reibung halten, $F_R <= mu_0 N$, also $K <= mu_0 G$. Die kleinere der beiden Grenzen entscheidet, ob der Tisch zuerst kippt oder gleitet.
+  Ein dreibeiniger Tisch steht auf einer rauen Ebene. Ohne Last ist seine Standfläche das Dreieck durch die drei Beinenden, und er ist standfest, solange der Schwerpunkt $S$ vertikal darüber liegt (Gewicht und Normalkraft müssen dieselbe Wirkungslinie haben). Nun greife in der Höhe $h$ über dem Boden zusätzlich eine horizontale Kraft $K$ an. Die Unterlage liefert die Normalkraft $N$ und die Reibungskraft $F_R$ (Angriffspunkt $P$). Komponentenbedingungen: $F_R = K$ und $N = G$. Die Momentenbedingung um $S$ verschiebt den Angriffspunkt von $N$ um $x = K h\/G$ gegenüber der Lotrechten durch $S$. Der Tisch kippt nicht, solange $P$ in der Standfläche bleibt, also für $x <= a$ (mit $a$ dem Abstand von $S$ zur Kippkante): $K <= G a\/h$. Ausserdem muss die Reibung halten, $F_R <= mu_0 N$, also $K <= mu_0 G$. Die kleinere der beiden Grenzen entscheidet, ob der Tisch zuerst kippt oder gleitet.
 ]
 
 #fg("k09_standfest", [Die Normalkraft liegt immer genau gegenüber der Resultierenden aus Gewicht und Last. Je stärker man seitlich drückt, desto weiter wandert $vN$ zum Rand. Erreicht sie die Kante, kippt der Körper.])
@@ -53,7 +53,7 @@ Im Raum zählt man genauso:
   [Längslager], [Verschiebung in Achsrichtung (oft einseitig)], [1 Kraft],
   [langes Querlager], [Querverschiebungen und Schiefstellung der Achse], [2 Kräfte, 2 Momente],
   [Kugelgelenk], [alle drei Verschiebungen, alle Drehungen frei], [3 Kräfte],
-  [Zylindergelenk (Scharnier)], [alles außer der Drehung um die Zapfenachse], [3 Kräfte, 2 Momente],
+  [Zylindergelenk (Scharnier)], [alles ausser der Drehung um die Zapfenachse], [3 Kräfte, 2 Momente],
   [Einspannung], [alles], [3 Kräfte, 3 Momente],
   table.hline(stroke: 0.7pt),
 )
@@ -77,7 +77,7 @@ Etwas mehr zu den einzelnen Lagern:
 #warum[Die Zapfenkraft geht durch die Gelenkmitte][
   Zeichnet man das Spiel zwischen Zapfen und Bohrung übertrieben, sieht man, dass die Berührungsstelle $B$ zunächst unbekannt ist. Bei reibungsfreiem Gelenk muss die Zapfenkraft aber längs der gemeinsamen Normalen im Berührungspunkt wirken. Diese Normale geht durch den Mittelpunkt des Zapfens. Also geht die Wirkungslinie der Zapfenkraft durch die Gelenkmitte, ihr Betrag und ihre Richtung ergeben sich erst aus dem Gleichgewicht.
 ]
-#fg("k09_zapfen", [Zapfen in der Bohrung, mit übertrieben großem Spiel. Die beiden berühren sich in $B$. Reibungsfrei wirkt die Kraft $vZ$ längs der gemeinsamen Normalen in $B$, und diese Normale geht durch die Mittelpunkte beider Kreise. Deshalb geht die Zapfenkraft durch die Gelenkmitte, egal wo $B$ liegt.])
+#fg("k09_zapfen", [Zapfen in der Bohrung, mit übertrieben grossem Spiel. Die beiden berühren sich in $B$. Reibungsfrei wirkt die Kraft $vZ$ längs der gemeinsamen Normalen in $B$, und diese Normale geht durch die Mittelpunkte beider Kreise. Deshalb geht die Zapfenkraft durch die Gelenkmitte, egal wo $B$ liegt.])
 
 
 #intu[
@@ -88,7 +88,7 @@ Etwas mehr zu den einzelnen Lagern:
 
 #rezept[Lagerkräfte in acht Schritten][
   + *System abgrenzen.* Was genau ist «mein» System?
-  + *Äußere Kräfte einführen:* Lasten (Gewicht im Schwerpunkt, verteilte Lasten durch ihre Ersatzkraft) und Lagerkräfte. Das Bild dazu heißt *Freischnitt*: das System allein, ohne Lager, nur mit Kräften.
+  + *Äussere Kräfte einführen:* Lasten (Gewicht im Schwerpunkt, verteilte Lasten durch ihre Ersatzkraft) und Lagerkräfte. Das Bild dazu heisst *Freischnitt*: das System allein, ohne Lager, nur mit Kräften.
   + *Basis* $ve_x, ve_y, ve_z$ und Koordinaten wählen.
   + *Abzählen:* Unbekannte $n$ gegen Gleichungen $m$ (eben: 3 pro Körper). Statisch bestimmt?
   + *Gleichgewichtsbedingungen* komponentenweise aufschreiben.
@@ -107,7 +107,7 @@ Etwas mehr zu den einzelnen Lagern:
   Ein Balken der Länge $L = a + b$, in $A$ gelenkig und in $B$ auf einem Loslager, trägt im Abstand $a$ von $A$ die Last $F$. Unbekannte: $A_x, A_y, B_y$ (3), Gleichungen: 3. Statisch bestimmt.
   $ sum X: quad A_x = 0, wide sum M_A: quad -a F + (a + b) B_y = 0, wide sum M_B: quad b F - (a + b) A_y = 0. $
   $ => quad B_y = a / (a + b) F, wide A_y = b / (a + b) F. $
-  _Kontrolle:_ $A_y + B_y = F$ ✓. _Deutung:_ Das Lager, das näher an der Last liegt, trägt den größeren Teil. Steht die Last direkt über $A$ ($a = 0$), trägt $A$ alles. Außerdem muss $B_y >= 0$ sein, weil das Loslager nur drücken kann; das ist hier für $F > 0$ erfüllt.
+  _Kontrolle:_ $A_y + B_y = F$ ✓. _Deutung:_ Das Lager, das näher an der Last liegt, trägt den grösseren Teil. Steht die Last direkt über $A$ ($a = 0$), trägt $A$ alles. Ausserdem muss $B_y >= 0$ sein, weil das Loslager nur drücken kann; das ist hier für $F > 0$ erfüllt.
 ]
 
 #bsp[Kragarm mit Gleichlast][
@@ -115,21 +115,21 @@ Etwas mehr zu den einzelnen Lagern:
   $ A_x = 0, wide A_y = q_0 L, wide M_A - (L\/2) dot.c q_0 L = 0 quad => quad M_A = (q_0 L^2) / 2. $
   Die Einspannung muss ein Moment aufbringen, weil sonst nichts die Drehung um $A$ verhindert.
 ]
-#fg("k09_balken", [Die beiden Beispiele. Links der Balken auf zwei Stützen: Das Lager näher an der Last trägt mehr (die Pfeillängen sind maßstäblich). Rechts der Kragarm: Die Einspannung liefert eine Kraft und ein Moment $M_A$; ohne dieses Moment würde der Arm um $A$ herunterklappen.])
+#fg("k09_balken", [Die beiden Beispiele. Links der Balken auf zwei Stützen: Das Lager näher an der Last trägt mehr (die Pfeillängen sind massstäblich). Rechts der Kragarm: Die Einspannung liefert eine Kraft und ein Moment $M_A$; ohne dieses Moment würde der Arm um $A$ herunterklappen.])
 
 
 === Mehrere Momentenbedingungen
 
-Bei ebenen Problemen ist es oft nützlich, eine Komponentenbedingung durch eine zweite Momentenbedingung zu ersetzen. Man stellt zuerst die Momentenbedingung um einen günstigen Punkt $O_1$ auf, danach eine zweite um einen Punkt $O_2$, und schließlich eine Komponentenbedingung längs einer Achse, die _nicht_ senkrecht zur Verbindung $O_1 O_2$ steht. Diese drei Gleichungen sind notwendig und auch hinreichend: Verschwinden die Momente um $O_1$ und $O_2$, lässt sich die Kräftegruppe höchstens noch auf eine Einzelkraft mit Wirkungslinie längs $O_1 O_2$ reduzieren (Formel $vM_P = vM_O + arrow(P O) times vR$); die Komponentenbedingung sorgt dafür, dass auch diese verschwindet. Ebenso genügen drei Momentenbedingungen um drei _nicht auf einer Geraden liegende_ Punkte. Im Raum kann man die sechs Gleichungen durch sechs Momentenbedingungen um sechs geeignet liegende Achsen ersetzen.
+Bei ebenen Problemen ist es oft nützlich, eine Komponentenbedingung durch eine zweite Momentenbedingung zu ersetzen. Man stellt zuerst die Momentenbedingung um einen günstigen Punkt $O_1$ auf, danach eine zweite um einen Punkt $O_2$, und schliesslich eine Komponentenbedingung längs einer Achse, die _nicht_ senkrecht zur Verbindung $O_1 O_2$ steht. Diese drei Gleichungen sind notwendig und auch hinreichend: Verschwinden die Momente um $O_1$ und $O_2$, lässt sich die Kräftegruppe höchstens noch auf eine Einzelkraft mit Wirkungslinie längs $O_1 O_2$ reduzieren (Formel $vM_P = vM_O + arrow(P O) times vR$); die Komponentenbedingung sorgt dafür, dass auch diese verschwindet. Ebenso genügen drei Momentenbedingungen um drei _nicht auf einer Geraden liegende_ Punkte. Im Raum kann man die sechs Gleichungen durch sechs Momentenbedingungen um sechs geeignet liegende Achsen ersetzen.
 
 #merke[
-  Es gibt aber nie mehr als *drei* unabhängige Gleichgewichtsbedingungen pro ebenem Körper (sechs im Raum). Denn sie garantieren schon, dass die Dyname der äußeren Kräfte verschwindet, und damit ist jede weitere Bedingung automatisch erfüllt. Zusätzliche Gleichungen bringen nichts Neues und helfen nicht gegen eine statische Unbestimmtheit.
+  Es gibt aber nie mehr als *drei* unabhängige Gleichgewichtsbedingungen pro ebenem Körper (sechs im Raum). Denn sie garantieren schon, dass die Dyname der äusseren Kräfte verschwindet, und damit ist jede weitere Bedingung automatisch erfüllt. Zusätzliche Gleichungen bringen nichts Neues und helfen nicht gegen eine statische Unbestimmtheit.
 ]
 
 == Statische Bestimmtheit
 
 #defn[Statisch bestimmt, unbestimmt][
-  Sei $n$ die Anzahl der unbekannten Lagerkraftkomponenten und $m$ die Anzahl unabhängiger Gleichgewichtsbedingungen. Für $m = n$ (und eindeutig lösbares Gleichungssystem) heißt das Problem *statisch bestimmt*. Für $m < n$ ist es *statisch unbestimmt*: Die Statik allein reicht nicht, man braucht zusätzlich die Verformungen. Für $m > n$ ist das System beweglich und nur für spezielle Lasten in Ruhe.
+  Sei $n$ die Anzahl der unbekannten Lagerkraftkomponenten und $m$ die Anzahl unabhängiger Gleichgewichtsbedingungen. Für $m = n$ (und eindeutig lösbares Gleichungssystem) heisst das Problem *statisch bestimmt*. Für $m < n$ ist es *statisch unbestimmt*: Die Statik allein reicht nicht, man braucht zusätzlich die Verformungen. Für $m > n$ ist das System beweglich und nur für spezielle Lasten in Ruhe.
 ]
 
 Physikalisch: Ein System ist statisch bestimmt gelagert, wenn es gerade so viele Bindungen hat, dass es sich nicht mehr bewegen kann. Jede weitere Bindung ist «überzählig». Löst man in Gedanken $u$ Bindungskomponenten, bis das System gerade noch unbeweglich ist, so ist es *$u$-fach statisch unbestimmt*.
@@ -142,7 +142,7 @@ Die physikalische Überlegung dahinter: Bei einem statisch unbestimmten System k
 
 === Lagerkraft oder Lagerreaktion?
 
-Die *Lagerkraft* ist die Kraft, die das Lager _auf den Träger_ ausübt; sie tragen wir im Freischnitt des Trägers ein. Die *Lagerreaktion* ist ihre Gegenkraft, die der Träger auf das Lager (das Fundament) ausübt. Für die Dimensionierung des Fundaments braucht man die zweite; sie ist gleich groß und entgegengesetzt.
+Die *Lagerkraft* ist die Kraft, die das Lager _auf den Träger_ ausübt; sie tragen wir im Freischnitt des Trägers ein. Die *Lagerreaktion* ist ihre Gegenkraft, die der Träger auf das Lager (das Fundament) ausübt. Für die Dimensionierung des Fundaments braucht man die zweite; sie ist gleich gross und entgegengesetzt.
 
 === Federn und nachgiebige Lager
 
@@ -150,9 +150,9 @@ Eine lineare Feder mit *Federkonstante* $k$ (N/m) übt bei der Längenänderung 
 #gl($ F = k Delta x $)
 aus, so gerichtet, dass sie in die ungespannte Länge zurückwill. Eine Drehfeder liefert entsprechend ein Moment $M = k_phi Delta phi$. Ein elastisch nachgiebiges Lager ist ein Lager mit Feder: Die Lagerkraft ist dann keine freie Unbekannte mehr, sondern durch die Einsenkung bestimmt. Damit bekommt man zusätzliche Gleichungen, die auch statisch unbestimmte Probleme lösbar machen (Beispiel: Feder zwischen zwei Stäben, Kapitel 10).
 
-Für ein elastisch nachgiebiges Lager gilt: Das Auflager $A$ mit Federkonstante $k$ übt die Auflagerkraft $A_y = k Delta y_A$ aus, wobei $Delta y_A$ die sich in der Ruhelage einstellende Verschiebung ist. Ein Zylindergelenk, das in zwei Richtungen elastisch verschiebbar ist, hat Komponenten $B_x = k_x Delta x_B$ und $B_y = k_y Delta y_B$. Zusätzlich können in jeder Richtung Reibungskräfte auftreten (Kapitel 12). Auch Einspannungen sind nicht unendlich steif: Man ersetzt sie durch eine lineare Drehfeder (Torsionsfeder), die bei einer Verdrehung $Delta phi$ ein Kräftepaar mit dem Moment $M = C Delta phi$ entwickelt ($C$ hat die Dimension Kraft mal Länge). Ist die Einspannung auch translatorisch nachgiebig, kommen entsprechende Zug- und Druckfedern dazu (elastische Einspannung). Bei großen Verformungen muss man nichtlineare Effekte berücksichtigen. Die Lager, die wir bisher betrachtet haben, heißen im Gegensatz dazu *feste Lager*: Sie sind eine Idealisierung, in der die Nachgiebigkeit des Lagers vernachlässigt wird.
+Für ein elastisch nachgiebiges Lager gilt: Das Auflager $A$ mit Federkonstante $k$ übt die Auflagerkraft $A_y = k Delta y_A$ aus, wobei $Delta y_A$ die sich in der Ruhelage einstellende Verschiebung ist. Ein Zylindergelenk, das in zwei Richtungen elastisch verschiebbar ist, hat Komponenten $B_x = k_x Delta x_B$ und $B_y = k_y Delta y_B$. Zusätzlich können in jeder Richtung Reibungskräfte auftreten (Kapitel 12). Auch Einspannungen sind nicht unendlich steif: Man ersetzt sie durch eine lineare Drehfeder (Torsionsfeder), die bei einer Verdrehung $Delta phi$ ein Kräftepaar mit dem Moment $M = C Delta phi$ entwickelt ($C$ hat die Dimension Kraft mal Länge). Ist die Einspannung auch translatorisch nachgiebig, kommen entsprechende Zug- und Druckfedern dazu (elastische Einspannung). Bei grossen Verformungen muss man nichtlineare Effekte berücksichtigen. Die Lager, die wir bisher betrachtet haben, heissen im Gegensatz dazu *feste Lager*: Sie sind eine Idealisierung, in der die Nachgiebigkeit des Lagers vernachlässigt wird.
 
-#fg("k09_feder", [Links: Eine Feder, um $Delta x$ gedehnt, zieht mit $F = k Delta x$ zurück in ihre ungespannte Länge. Rechts, auseinandergezogen gezeichnet: Die Lagerkraft wirkt vom Lager auf den Träger (nach oben), die Lagerreaktion vom Träger auf das Lager (nach unten). Sie sind gleich groß und entgegengesetzt.])
+#fg("k09_feder", [Links: Eine Feder, um $Delta x$ gedehnt, zieht mit $F = k Delta x$ zurück in ihre ungespannte Länge. Rechts, auseinandergezogen gezeichnet: Die Lagerkraft wirkt vom Lager auf den Träger (nach oben), die Lagerreaktion vom Träger auf das Lager (nach unten). Sie sind gleich gross und entgegengesetzt.])
 
 === Gesucht ist die Ruhelage
 
@@ -206,14 +206,14 @@ Manchmal sind nicht die Kräfte unbekannt, sondern die Lage selbst (ein Winkel, 
 
   Gesucht sind die Lagerkräfte und die Bedingung, unter der die Scheibe liegen bleibt.
 ][
-  $vF$ schließt mit der Vertikalen 30° ein: $vF = F (-1\/2, sqrt(3)\/2)$.
+  $vF$ schliesst mit der Vertikalen 30° ein: $vF = F (-1\/2, sqrt(3)\/2)$.
   $ sum X: quad & A_x - F/2 = 0 quad && => quad A_x = F/2, \
     sum M_A: quad & B_y L - G dot 3/2 L + sqrt(3)/2 F dot 2 L = 0 quad && => quad B_y = 3/2 G - sqrt(3) F, \
     sum Y: quad & A_y + B_y - G + sqrt(3)/2 F = 0 quad && => quad A_y = -1/2 G + sqrt(3)/2 F. $
 
   _Diskussion._ Das Auflager in $B$ ist einseitig, es kann nur drücken: $B_y >= 0$, also
   $ F <= sqrt(3)/2 G. $
-  Für größeres $F$ hebt die Scheibe in $B$ ab und dreht um $A$. Das Gelenk $A$ darf dagegen in beide Richtungen belastet werden; $A_y$ wechselt bei $F = G\/sqrt(3)$ das Vorzeichen.
+  Für grösseres $F$ hebt die Scheibe in $B$ ab und dreht um $A$. Das Gelenk $A$ darf dagegen in beide Richtungen belastet werden; $A_y$ wechselt bei $F = G\/sqrt(3)$ das Vorzeichen.
 ]
 
 #aufg(fig: "a09_schraeg", fw: 6.8cm)[Schräger Balken][
