@@ -43,7 +43,7 @@
   width: 100%, breakable: brk, fill: fill, spacing: 1.15em, radius: if bar != none { 0pt } else { 4pt },
   stroke: if bar != none { (left: 1.5pt + bar) } else { stroke },
   inset: if bar != none { (left: 11pt, right: 9pt, y: 7pt) } else { (x: 10pt, y: 8pt) },
-  { _lab(label, col); v(-4pt); body })
+  { if brk { block(sticky: true, below: 0.65em, _lab(label, col)) } else { _lab(label, col); v(-4pt) }; body })
 
 #let defn(title, body) = _blk([Definition: #title], body, fill: cblf, stroke: 0.7pt + cbl)
 #let satz(title, body) = _blk([Satz: #title], body, fill: cblf, stroke: 0.7pt + cbl)

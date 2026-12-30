@@ -256,7 +256,7 @@ def feder():
     f.poly([c + P(0, 0.0), c + P(-0.45, -0.75), c + P(0.45, -0.75)], fc="white", lw=1.0, z=3); f.ground(c[0] - 0.8, c[0] + 0.8, c[1] - 0.75)
     f.arrow(c + P(0, 1.1), c + P(0, 1.88), c=F, lw=1.7, z=5); f.text(c + P(0.2, 1.45), "Lagerkraft (auf den Träger)", c=F, dx=1.75, size=8.2)
     f.arrow(c + P(0, 0.85), c + P(0, 0.07), c=F, lw=1.7, z=5); f.text(c + P(-0.2, 0.45), "Lagerreaktion (aufs Lager)", c=F, dx=-1.75, size=8.2)
-    f.cap((11.5, 0.2), "gleich groß, entgegengesetzt (auseinandergezogen gezeichnet)", size=8.2)
+    f.cap((11.5, 0.2), "gleich gross, entgegengesetzt (auseinandergezogen gezeichnet)", size=8.2)
     f.save("k09_feder")
 
 # ==================== Kapitel 10 ====================
@@ -311,7 +311,7 @@ def leiterpdvl():
     f.cap((x0, 3.85), "$C$ sinkt: $G$ leistet $+G L\\sin\\beta\\,\\dot{\\tilde\\beta}$", size=8.6, c=V)
     f.cap((x0, 3.3), "Seilenden gehen auseinander:", size=8.6, c=V)
     f.cap((x0, 2.85), "$S$ leistet $-S L\\cos\\beta\\,\\dot{\\tilde\\beta}$", size=8.6, c=V)
-    f.cap((x0, 2.0), "Füße gleiten waagrecht, $N_A, N_B$", size=8.6); f.cap((x0, 1.55), "stehen senkrecht dazu: leisten nichts", size=8.6)
+    f.cap((x0, 2.0), "Füsse gleiten waagrecht, $N_A, N_B$", size=8.6); f.cap((x0, 1.55), "stehen senkrecht dazu: leisten nichts", size=8.6)
     f.save("k10_leiterpdvl")
 
 def flaschenzug():

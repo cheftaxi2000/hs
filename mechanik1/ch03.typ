@@ -4,7 +4,7 @@
 
 #woche(3, [Starrer Körper], [35–45])
 
-Ein starrer Körper besteht aus unendlich vielen Punkten. Müssten wir für jeden einzelnen die Geschwindigkeit angeben, kämen wir nie zu einem Ende. Die gute Nachricht dieses Kapitels: Weil alle Abstände fest sind, genügen *zwei Vektoren*, um die Geschwindigkeit _jedes_ Punktes zu kennen. Dahin arbeiten wir uns in vier Schritten vor: ein Grundsatz (der Satz der projizierten Geschwindigkeiten), drei Spezialbewegungen (Translation, Rotation, Kreiselung), die allgemeine Bewegung und schließlich der für Aufgaben wichtigste Fall, die ebene Bewegung.
+Ein starrer Körper besteht aus unendlich vielen Punkten. Müssten wir für jeden einzelnen die Geschwindigkeit angeben, kämen wir nie zu einem Ende. Die gute Nachricht dieses Kapitels: Weil alle Abstände fest sind, genügen *zwei Vektoren*, um die Geschwindigkeit _jedes_ Punktes zu kennen. Dahin arbeiten wir uns in vier Schritten vor: ein Grundsatz (der Satz der projizierten Geschwindigkeiten), drei Spezialbewegungen (Translation, Rotation, Kreiselung), die allgemeine Bewegung und schliesslich der für Aufgaben wichtigste Fall, die ebene Bewegung.
 
 Was wir aus Kapitel 1 brauchen: Ein starrer Körper behält alle Abstände. Verbindet man zwei beliebige Punkte $M, M'$ des Körpers durch den Vektor $va := arrow(M M')$, so ändert $va$ im Lauf der Zeit seine Richtung, aber nie seine Länge. Auch alle Winkel zwischen solchen Verbindungsvektoren bleiben konstant, also sind alle Skalarprodukte $va dot.c vb$ von Verbindungsvektoren zeitlich konstant, insbesondere $va dot.c va = "konst."$ -- aber nur, wenn man beide Vektoren zum _gleichen_ Zeitpunkt nimmt.
 
@@ -23,17 +23,17 @@ Was wir aus Kapitel 1 brauchen: Ein starrer Körper behält alle Abstände. Verb
 #fg("k03_sdpg", [Links: Die Anteile $v'_M$ und $v'_N$ längs $M N$ sind gleich, quer dazu sind die Geschwindigkeiten frei. Rechts: Ein Stab, dessen Enden an Boden und Wand geführt werden.])
 
 #warum[Beweis][
-  Mit $vr_M, vr_N$ den Ortsvektoren ist $va := arrow(M N) = vr_N - vr_M$. Weil der Körper starr ist, gilt $va dot.c va = "konst."$ Ableiten mit der Produktregel ergibt $2 va dot.c dot(va) = 0$, also $va dot.c dot(va) = 0$. Nun ist $dot(va) = dot(vr)_N - dot(vr)_M = vv_N - vv_M$. Damit $va dot.c (vv_N - vv_M) = 0$, das heißt $va dot.c vv_N = va dot.c vv_M$. Teilt man durch $|va|$, steht da gerade «gleiche Projektion auf die Richtung von $va$». $square$
+  Mit $vr_M, vr_N$ den Ortsvektoren ist $va := arrow(M N) = vr_N - vr_M$. Weil der Körper starr ist, gilt $va dot.c va = "konst."$ Ableiten mit der Produktregel ergibt $2 va dot.c dot(va) = 0$, also $va dot.c dot(va) = 0$. Nun ist $dot(va) = dot(vr)_N - dot(vr)_M = vv_N - vv_M$. Damit $va dot.c (vv_N - vv_M) = 0$, das heisst $va dot.c vv_N = va dot.c vv_M$. Teilt man durch $|va|$, steht da gerade «gleiche Projektion auf die Richtung von $va$». $square$
 ]
 
 Der Satz ist ein Handwerkszeug: Kennt man die Geschwindigkeit von $M$ ganz und von $N$ nur die Richtung, so liefert er den Betrag von $vv_N$.
 
 #bsp[Stab an Wand und Boden][
-  Die Enden eines starren Stabes $A B$ werden längs zweier senkrechter Geraden geführt ($A$ am Boden, $B$ an der Wand). $A$ habe die Schnelligkeit $v$, der Stab schließe mit dem Boden den Winkel $alpha$ ein. Gesucht: Geschwindigkeit von $B$.
+  Die Enden eines starren Stabes $A B$ werden längs zweier senkrechter Geraden geführt ($A$ am Boden, $B$ an der Wand). $A$ habe die Schnelligkeit $v$, der Stab schliesse mit dem Boden den Winkel $alpha$ ein. Gesucht: Geschwindigkeit von $B$.
 
   Die Richtung der Stabgeraden von $A$ nach $B$ ist $(-cos alpha, sin alpha)$. $vv_A = (v, 0)$ hat auf ihr die Projektion $-v cos alpha$. $vv_B$ ist vertikal, $vv_B = (0, -v_B)$ (positiv nach unten angenommen), mit Projektion $-v_B sin alpha$. Gleichsetzen:
   $ v cos alpha = v_B sin alpha quad => quad v_B = v cot alpha. $
-  Für $alpha -> 0$ (Stab fast flach) rutscht $B$ beliebig schnell; steht der Stab fast senkrecht, bewegt sich $B$ kaum. Wenn der Stab ganz flach auf dem Boden liegt, würde $v_B$ unendlich groß: Dort verschwindet die Projektion von $vv_B$ auf den Stab ganz, also muss $v$ selbst null sein.
+  Für $alpha -> 0$ (Stab fast flach) rutscht $B$ beliebig schnell; steht der Stab fast senkrecht, bewegt sich $B$ kaum. Wenn der Stab ganz flach auf dem Boden liegt, würde $v_B$ unendlich gross: Dort verschwindet die Projektion von $vv_B$ auf den Stab ganz, also muss $v$ selbst null sein.
 ]
 
 == Drei Grundbewegungen
@@ -45,13 +45,13 @@ Wir untersuchen drei einfache Bewegungsarten. Sie unterscheiden sich darin, wie 
 === Translation
 
 #defn[Translation][
-  Bleibt bei der Bewegung eines starren Körpers nicht nur der Betrag, sondern auch die _Richtung_ jedes Verbindungsvektors $arrow(M N)$ konstant, so heißt die Bewegung *Translation*.
+  Bleibt bei der Bewegung eines starren Körpers nicht nur der Betrag, sondern auch die _Richtung_ jedes Verbindungsvektors $arrow(M N)$ konstant, so heisst die Bewegung *Translation*.
 ]
 
 Der Körper verschiebt sich parallel zu sich selbst, ohne sich zu drehen. Alle Bahnkurven sind dann *kongruent* (deckungsgleich). Sind die Bahnen Geraden, spricht man von geradliniger Translation, sonst von krummliniger.
 
 #intu[
-  Translation heißt _nicht_ geradlinig. Die Gondel eines Riesenrads bleibt immer aufrecht: Sie dreht sich nicht. Trotzdem läuft jeder ihrer Punkte auf einem Kreis. Alle diese Kreise sind gleich groß und nur gegeneinander verschoben. Das ist eine _kreisförmige Translation_. Dasselbe passiert bei der Koppel $A A'$ des Viergelenks in der Abbildung: Die beiden gleich langen Kurbeln drehen, aber die Koppel bleibt parallel zu ihrer Anfangslage.
+  Translation heisst _nicht_ geradlinig. Die Gondel eines Riesenrads bleibt immer aufrecht: Sie dreht sich nicht. Trotzdem läuft jeder ihrer Punkte auf einem Kreis. Alle diese Kreise sind gleich gross und nur gegeneinander verschoben. Das ist eine _kreisförmige Translation_. Dasselbe passiert bei der Koppel $A A'$ des Viergelenks in der Abbildung: Die beiden gleich langen Kurbeln drehen, aber die Koppel bleibt parallel zu ihrer Anfangslage.
 ]
 
 Mit $vr_M (t) = vr_M (t_1) + bold(R)_M (t)$ und dem gleichen für $N$ folgt aus der Konstanz von $arrow(M N) = vr_N - vr_M$, dass die Verschiebungen $bold(R)_M (t) = bold(R)_N (t)$ für alle Punkte *gleich* sind (Translationsvektor). Ableiten ergibt:
@@ -61,10 +61,10 @@ Die Geschwindigkeiten sind örtlich konstant verteilt (zeitlich dürfen sie sich
 === Rotation
 
 #defn[Rotation][
-  Bleiben bei der Bewegung eines starren Körpers zwei Punkte $A, B in K$ für alle Zeiten in Ruhe, so heißt die Bewegung *Rotation*. Die feste Gerade $A B$ heißt *Rotationsachse* (Drehachse).
+  Bleiben bei der Bewegung eines starren Körpers zwei Punkte $A, B in K$ für alle Zeiten in Ruhe, so heisst die Bewegung *Rotation*. Die feste Gerade $A B$ heisst *Rotationsachse* (Drehachse).
 ]
 
-Aus der Definition und der Starrheit folgt (man kann es mit dem SdpG nachrechnen): Jeder Punkt außerhalb der Achse läuft auf einem Kreis senkrecht zur Achse, dessen Mittelpunkt auf der Achse liegt, und alle diese Punkte drehen sich um denselben Winkel $Phi(t)$. Wir legen die $z$-Achse in die Drehachse. Jeder Punkt führt dann eine Kreisbewegung aus, mit der gemeinsamen Winkelgeschwindigkeit, die wir jetzt *Rotationsgeschwindigkeit* des Körpers nennen:
+Aus der Definition und der Starrheit folgt (man kann es mit dem SdpG nachrechnen): Jeder Punkt ausserhalb der Achse läuft auf einem Kreis senkrecht zur Achse, dessen Mittelpunkt auf der Achse liegt, und alle diese Punkte drehen sich um denselben Winkel $Phi(t)$. Wir legen die $z$-Achse in die Drehachse. Jeder Punkt führt dann eine Kreisbewegung aus, mit der gemeinsamen Winkelgeschwindigkeit, die wir jetzt *Rotationsgeschwindigkeit* des Körpers nennen:
 #gl($ vom = dot(Phi) ve_z = omega ve_z, wide vv(vr, t) = vom(t) times vr. $)
 Hier ist $omega$ die *Rotationsschnelligkeit* und $vr$ der Ortsvektor von einem beliebigen Achsenpunkt aus. Die Richtung von $vom$ ist durch die feste Achse bestimmt und ändert sich nicht, nur der Betrag $dot(Phi)(t)$ darf zeitabhängig sein. Ist er konstant, liegt eine *gleichförmige Rotation* vor.
 
@@ -84,7 +84,7 @@ Gilt $vv = vom times vr$ nur in einem Augenblick, nennt man das *momentane Rotat
   Ein Körper *rollt* auf einem ruhenden Körper, wenn seine materiellen Berührungspunkte momentan in Ruhe sind. Haben diese Punkte eine (tangentiale) Geschwindigkeit, so *gleitet* er.
 ]
 
-Betrachte einen Kreiszylinder (Rad), der auf einer ruhenden Ebene rollt. Der materielle Punkt $Z$ am Rad, der die Unterlage gerade berührt, ruht definitionsgemäß momentan. Das gilt für alle Punkte der Berührungsgeraden. Diese Gerade ist daher die momentane Rotationsachse. Die Rollbewegung ist eine *momentane Rotation um die Berührungsgerade*, die ihre Lage mit der Zeit parallel verschiebt. Die Geschwindigkeit jedes Radpunkts steht senkrecht auf seiner Verbindung mit $Z$ und ist proportional zu diesem Abstand.
+Betrachte einen Kreiszylinder (Rad), der auf einer ruhenden Ebene rollt. Der materielle Punkt $Z$ am Rad, der die Unterlage gerade berührt, ruht definitionsgemäss momentan. Das gilt für alle Punkte der Berührungsgeraden. Diese Gerade ist daher die momentane Rotationsachse. Die Rollbewegung ist eine *momentane Rotation um die Berührungsgerade*, die ihre Lage mit der Zeit parallel verschiebt. Die Geschwindigkeit jedes Radpunkts steht senkrecht auf seiner Verbindung mit $Z$ und ist proportional zu diesem Abstand.
 
 #fg("k03_rollen", [Links: Beim rollenden Rad stehen alle Geschwindigkeiten senkrecht auf der Verbindung zum Berührungspunkt $Z$. Rechts: Dieselbe Verteilung als Überlagerung von Translation der Nabe und Drehung um die Nabe. Unten heben sich beide Anteile auf.])
 
@@ -96,7 +96,7 @@ Betrachte einen Kreiszylinder (Rad), der auf einer ruhenden Ebene rollt. Der mat
 === Kreiselung
 
 #defn[Kreiselung][
-  Bleibt bei der Bewegung eines starren Körpers *ein* Punkt $O in K$ in Ruhe, so heißt die Bewegung *Kreiselung* mit dem Kreiselzentrum $O$.
+  Bleibt bei der Bewegung eines starren Körpers *ein* Punkt $O in K$ in Ruhe, so heisst die Bewegung *Kreiselung* mit dem Kreiselzentrum $O$.
 ]
 
 Jeder Punkt $M$ bewegt sich dann auf einer Kugel mit Radius $overline(O M)$, seine Geschwindigkeit steht zu jeder Zeit senkrecht auf $arrow(O M)$. Das Beispiel ist der Spielzeugkreisel oder jede Drehbewegung eines Körpers um einen festen Punkt (Kugelgelenk).
@@ -124,7 +124,7 @@ Die Geschwindigkeit jedes Punktes besteht also aus einem *Translationsanteil* $v
 #fg("k03_kinemate", [Die Geschwindigkeit von $M$ ist die Summe aus der Geschwindigkeit des Bezugspunkts $B$ und dem Drehanteil $vom times arrow(B M)$.])
 
 #defn[Kinemate][
-  Das Vektorpaar ${vv_B, vom}$ heißt *Kinemate in $B$*. Sie legt die Geschwindigkeit jedes Punktes des starren Körpers fest.
+  Das Vektorpaar ${vv_B, vom}$ heisst *Kinemate in $B$*. Sie legt die Geschwindigkeit jedes Punktes des starren Körpers fest.
 ]
 
 Das ist die Antwort auf die Eingangsfrage: Zwei Vektoren genügen. Es gibt drei Spezialfälle: Ist $vom = bold(0)$, haben wir eine Translation. Ist $vv_B = bold(0)$, eine Kreiselung um $B$. Sind beide ungleich null, liegt die allgemeine Bewegung vor (zum Beispiel Erde: Translation des Mittelpunkts auf der Bahn um die Sonne mit etwa 2.6 Mio km/Tag, überlagert von der Eigendrehung, die an der Oberfläche höchstens 40 000 km/Tag beiträgt).
@@ -159,7 +159,7 @@ $ (vv_B)_perp + vom times arrow(B Z) = bold(0). $
 Alle Punkte auf der Parallelen zu $vom$ durch $Z$ haben dieselbe Eigenschaft (der Zusatzterm $vom times arrow(Z Z')$ verschwindet für $arrow(Z Z') parallel vom$).
 
 #defn[Zentralachse und Schraube][
-  Die *Zentralachse* $zeta$ ist die Gerade aller Punkte $Z$, deren Geschwindigkeit parallel zu $vom$ ist. Die Kinemate in ihren Punkten, ${vv_omega, vom}$, besteht nur aus den beiden Invarianten und heißt *Schraube*.
+  Die *Zentralachse* $zeta$ ist die Gerade aller Punkte $Z$, deren Geschwindigkeit parallel zu $vom$ ist. Die Kinemate in ihren Punkten, ${vv_omega, vom}$, besteht nur aus den beiden Invarianten und heisst *Schraube*.
 ]
 
 #fg("k03_schraube", [Vom Bezugspunkt $B$ aus findet man die Zentralachse im Abstand $d_Z$, senkrecht zu $vom$ und $(vv_B)_perp$. Auf ihr hat jeder Punkt nur die Geschwindigkeit $vv_omega$ in Richtung der Achse.])
@@ -198,7 +198,7 @@ Die Schraube *degeneriert*, wenn $vom dot.c vv_B = 0$ ist, also $vv_omega = bold
 == Die ebene Bewegung
 
 #defn[Ebene Bewegung][
-  Die Bewegung eines starren Körpers heißt *eben*, wenn die Bahnkurven aller Punkte eben sind und in parallelen Ebenen liegen.
+  Die Bewegung eines starren Körpers heisst *eben*, wenn die Bahnkurven aller Punkte eben sind und in parallelen Ebenen liegen.
 ]
 
 Das ist der Normalfall in den Aufgaben: ein Rad, ein Stab, ein Kolben, eine Kurbel. Alle Punkte auf einer Senkrechten zur Bewegungsebene bewegen sich gleich, es genügt also, einen _ebenen Schnitt_ des Körpers in der $x y$-Ebene zu betrachten. Seine Lage ist durch drei Zahlen bestimmt: $x_B, y_B$ eines Punktes $B$ und den Winkel $phi$ einer festen Verbindungsstrecke $B M$ gegen die $x$-Achse.
@@ -207,7 +207,7 @@ Das ist der Normalfall in den Aufgaben: ein Rad, ein Stab, ein Kolben, eine Kurb
 
 Mit $vrho = rho(cos phi ve_x + sin phi ve_y)$ ($rho$ konstant) ist $dot(vrho) = dot(phi) ve_z times vrho$. Vergleich mit der Grundgleichung liefert für die Kinemate
 #gl($ vom = dot(phi) ve_z, wide vv_B = dot(x)_B ve_x + dot(y)_B ve_y perp vom. $)
-Die Rotationsgeschwindigkeit steht senkrecht auf der Bewegungsebene, die Translationsgeschwindigkeit liegt in ihr. Also ist immer $vom dot.c vv_B = 0$: Wir sind im dritten Spezialfall oben. Die Zentralachse wird zur *momentanen Drehachse*, und sie durchstößt die Bewegungsebene in einem Punkt.
+Die Rotationsgeschwindigkeit steht senkrecht auf der Bewegungsebene, die Translationsgeschwindigkeit liegt in ihr. Also ist immer $vom dot.c vv_B = 0$: Wir sind im dritten Spezialfall oben. Die Zentralachse wird zur *momentanen Drehachse*, und sie durchstösst die Bewegungsebene in einem Punkt.
 
 #satz[Satz vom Momentanzentrum][
   Bei jeder ebenen Bewegung eines starren Körpers mit $vom != bold(0)$ gibt es genau einen momentan ruhenden Punkt $Z$ des (in Gedanken auf die ganze Ebene ausgedehnten) Körpers, das *Momentanzentrum*. Der Körper dreht sich momentan um $Z$: Für jeden Punkt $M$ ist
@@ -234,9 +234,9 @@ Lage: Aus $arrow(B Z) = (vom times vv_B)\/omega^2$ folgt $overline(B Z) = |vv_B|
 
 === Polbahnen
 
-Das Momentanzentrum $Z$ ist nur _momentan_ in Ruhe. Im nächsten Augenblick ist ein anderer Punkt Momentanzentrum. Die Menge der Lagen von $Z$ im ruhenden Bezugssystem heißt *feste Polbahn*. Die Menge der Lagen von $Z$, wie sie ein mit dem Körper mitbewegter Beobachter sieht, heißt *bewegliche Polbahn*. Beide Kurven berühren sich in $Z$, und die bewegliche Polbahn *rollt* ohne zu gleiten auf der festen ab. Jede ebene Bewegung lässt sich so durch das Abrollen zweier Kurven erzeugen.
+Das Momentanzentrum $Z$ ist nur _momentan_ in Ruhe. Im nächsten Augenblick ist ein anderer Punkt Momentanzentrum. Die Menge der Lagen von $Z$ im ruhenden Bezugssystem heisst *feste Polbahn*. Die Menge der Lagen von $Z$, wie sie ein mit dem Körper mitbewegter Beobachter sieht, heisst *bewegliche Polbahn*. Beide Kurven berühren sich in $Z$, und die bewegliche Polbahn *rollt* ohne zu gleiten auf der festen ab. Jede ebene Bewegung lässt sich so durch das Abrollen zweier Kurven erzeugen.
 
-Beim rollenden Rad ist die feste Polbahn die Straße, die bewegliche der Radumfang. Beim geführten Stab hat $Z$ die Koordinaten $(L cos alpha, L sin alpha)$, liegt also immer im Abstand $L$ von der Ecke $O$: Die feste Polbahn ist ein Viertelkreis mit Radius $L$. Aus Sicht des Stabes sieht man $Z$ stets unter einem rechten Winkel auf die Strecke $A B$: Die bewegliche Polbahn ist der Kreis mit Durchmesser $A B$ (Satz des Thales), Radius $L\/2$. Man kann die Stabbewegung also erzeugen, indem man einen kleinen Kreis im doppelt so großen abrollen lässt.
+Beim rollenden Rad ist die feste Polbahn die Strasse, die bewegliche der Radumfang. Beim geführten Stab hat $Z$ die Koordinaten $(L cos alpha, L sin alpha)$, liegt also immer im Abstand $L$ von der Ecke $O$: Die feste Polbahn ist ein Viertelkreis mit Radius $L$. Aus Sicht des Stabes sieht man $Z$ stets unter einem rechten Winkel auf die Strecke $A B$: Die bewegliche Polbahn ist der Kreis mit Durchmesser $A B$ (Satz des Thales), Radius $L\/2$. Man kann die Stabbewegung also erzeugen, indem man einen kleinen Kreis im doppelt so grossen abrollen lässt.
 
 #fg("k03_polbahnen", [Der geführte Stab: Der Thaleskreis (bewegliche Polbahn) rollt im Viertelkreis mit Radius $L$ (feste Polbahn) ab. Die Punkte auf dem Viertelkreis sind die Momentanzentren bei verschiedenen Neigungen.])
 
@@ -250,7 +250,7 @@ Bei einfachen Problemen liest man die Polbahnen aus der Zeichnung. Bei schwierig
   _Beweglich._ Wir führen ein körperfestes System $A xi eta$ ein ($xi$ entlang des Stabes von $A$ nach $B$, $eta$ senkrecht dazu). Der Vektor $arrow(A Z) = (0, L sin phi)$ hat dort die Komponenten $xi_Z = L sin^2 phi = (L\/2)(1 - cos 2 phi)$ und $eta_Z = L sin phi cos phi = (L\/2) sin 2 phi$. Elimination von $phi$: $(xi_Z - L\/2)^2 + eta_Z^2 = (L\/2)^2$. Das ist der Kreis um die Stabmitte mit Radius $L\/2$.
 ]
 
-Allgemein heißt das: Die ebene Bewegung eines starren Körpers lässt sich als *Rollbewegung der beweglichen Polbahn auf der festen* auffassen. Man kann sich den starren Körper (hier den Stab) in Gedanken durch die bewegliche Polbahn (den kleinen Kreis) ersetzen und das Bezugssystem durch die feste (den großen Kreis): Die Stabbewegung ist dann das Abrollen des kleinen Kreises im großen.
+Allgemein heisst das: Die ebene Bewegung eines starren Körpers lässt sich als *Rollbewegung der beweglichen Polbahn auf der festen* auffassen. Man kann sich den starren Körper (hier den Stab) in Gedanken durch die bewegliche Polbahn (den kleinen Kreis) ersetzen und das Bezugssystem durch die feste (den grossen Kreis): Die Stabbewegung ist dann das Abrollen des kleinen Kreises im grossen.
 
 === Systeme aus mehreren starren Körpern
 
@@ -264,7 +264,7 @@ Technische Mechanismen (Getriebe, Fachwerke mit entferntem Stab, Kurbeltriebe) b
 ]
 
 #bsp[Fachwerk-Mechanismus][
-  Ein ebenes Fachwerk aus 9 gelenkig verbundenen Stäben sei in $A$ drehbar und in $B$ horizontal verschiebbar gelagert; in der gegebenen Lage ist Stab 4 entfernt, und $B$ erhält die horizontale Geschwindigkeit $v$. Die Stäbe 5 bis 9 bilden zusammen einen starren Körper $K$. Zusammen mit den Stäben 1, 2, 3 gibt es also vier starre Körper und damit vier Momentanzentren. Zwei davon (die der Stäbe 1 und 2) fallen mit dem ruhenden Lager $A$ zusammen. Daraus folgt: Die Geschwindigkeit in $D$ steht senkrecht auf Stab $A D$. $D$ gehört auch zu $K$; also liegt das Momentanzentrum $Z_K$ auf der Geraden durch $A$ und $D$. Außerdem kennen wir die Geschwindigkeit von $B in K$ und damit die Senkrechte dazu. Der Schnittpunkt beider Geraden ist $Z_K$ (Konstruktion wie in der ersten Abbildung des letzten Abschnitts). Damit hat man $omega_K$, $vv_D$ und $omega_2$. Die Geschwindigkeit von $C$ liefert dann der Satz der projizierten Geschwindigkeiten, und das Momentanzentrum von Stab $C E$ ergibt sich aus den Senkrechten zu $vv_E$ und $vv_C$.
+  Ein ebenes Fachwerk aus 9 gelenkig verbundenen Stäben sei in $A$ drehbar und in $B$ horizontal verschiebbar gelagert; in der gegebenen Lage ist Stab 4 entfernt, und $B$ erhält die horizontale Geschwindigkeit $v$. Die Stäbe 5 bis 9 bilden zusammen einen starren Körper $K$. Zusammen mit den Stäben 1, 2, 3 gibt es also vier starre Körper und damit vier Momentanzentren. Zwei davon (die der Stäbe 1 und 2) fallen mit dem ruhenden Lager $A$ zusammen. Daraus folgt: Die Geschwindigkeit in $D$ steht senkrecht auf Stab $A D$. $D$ gehört auch zu $K$; also liegt das Momentanzentrum $Z_K$ auf der Geraden durch $A$ und $D$. Ausserdem kennen wir die Geschwindigkeit von $B in K$ und damit die Senkrechte dazu. Der Schnittpunkt beider Geraden ist $Z_K$ (Konstruktion wie in der ersten Abbildung des letzten Abschnitts). Damit hat man $omega_K$, $vv_D$ und $omega_2$. Die Geschwindigkeit von $C$ liefert dann der Satz der projizierten Geschwindigkeiten, und das Momentanzentrum von Stab $C E$ ergibt sich aus den Senkrechten zu $vv_E$ und $vv_C$.
 ]
 
 #satz[Parallelogrammregel][
@@ -289,6 +289,58 @@ Der Spezialfall ist uns schon begegnet: Das Viergelenk mit zwei gleich langen Ku
   _Rechnung mit dem SdpG._ Der Pleuelwinkel $beta$ gegen die Gerade erfüllt $sin beta = (r\/l) sin phi$. Der Einheitsvektor von $A$ nach $B$ ist $(-cos beta, sin beta)$. $vv_A = (v_A, 0)$ hat dort die Projektion $-v_A cos beta$, $vv_B = omega r (-sin phi, cos phi)$ die Projektion $omega r sin(phi + beta)$. Gleichsetzen:
   $ v_A = -omega r (sin(phi + beta)) / (cos beta). $
   Das Minuszeichen sagt: Für kleines positives $phi$ bewegt sich der Kolben auf $O$ zu. Für $phi = 0$ ist $v_A = 0$ (Totpunkt), und für $l >> r$ ist $beta approx 0$ und $|v_A| approx omega r sin phi$.
+]
+
+=== Geschwindigkeiten berechnen: ein Beispiel auf drei Wegen
+
+Fast jede Kinematikaufgabe in der Ebene läuft auf dieselbe Frage hinaus: Man kennt die Bewegung eines Teils und sucht Geschwindigkeiten und Winkelgeschwindigkeiten der anderen. Dafür gibt es drei Werkzeuge. Sie liefern dasselbe, sind aber verschieden schnell.
+
+#table(columns: (auto, 1fr, 1fr), stroke: none, inset: (x: 6pt, y: 6pt),
+  table.hline(stroke: 0.7pt),
+  [*Werkzeug*], [*nimm es, wenn*], [*es liefert*],
+  table.hline(stroke: 0.4pt),
+  [Satz der projizierten Geschwindigkeiten], [zwei Punkte desselben Körpers bekannt sind und vom zweiten die _Richtung_ der Geschwindigkeit feststeht], [den Betrag der zweiten Geschwindigkeit, nicht $omega$],
+  [Momentanzentrum], [man die Richtungen in zwei Punkten kennt und die Geometrie einfach ist], [$omega$ und jede Geschwindigkeit als «$omega$ mal Abstand»],
+  [Kinematenformel in Komponenten], [die Geometrie schief ist oder man sicher rechnen will], [alles, mit Vorzeichen],
+  table.hline(stroke: 0.7pt),
+)
+
+#rezept[Kinematenformel in der Ebene][
+  + Koordinaten wählen und die Punkte des Körpers als Zahlenpaare hinschreiben.
+  + Den Bezugspunkt $B$ nehmen, dessen Geschwindigkeit man kennt. Verbindungsvektor $arrow(B A) = (r_x, r_y)$ bilden (Ziel minus Start).
+  + Mit $vom = omega ve_z$ ($omega > 0$ im Gegenuhrzeigersinn) ist $vom times arrow(B A) = (-omega r_y, omega r_x)$, also
+    $ v_(A x) = v_(B x) - omega r_y, wide v_(A y) = v_(B y) + omega r_x. $
+  + Die Führung von $A$ einsetzen (zum Beispiel $v_(A y) = 0$). Zwei Gleichungen, zwei Unbekannte.
+  + Vorzeichen deuten: $omega < 0$ heisst Drehung im Uhrzeigersinn.
+]
+
+#pagebreak(weak: true)
+#bsp[Schubkurbel mit Zahlen][
+  Kurbel $O B$ mit $r = 0.2$ m, Pleuel $B A$ mit $l = 0.4$ m, der Kolben $A$ läuft auf der $x$-Achse durch $O$. Die Kurbel dreht mit $omega = 10$ rad/s im Gegenuhrzeigersinn. Gesucht sind $v_A$ und die Winkelgeschwindigkeit $omega_P$ des Pleuels in der Lage $phi = 60°$.
+  #fg("v_kurbel", [Die Lage zum betrachteten Zeitpunkt, mit den Geschwindigkeiten von $B$ und $A$ (massstäblich).])
+
+  *Lage.* $B = (r cos phi, r sin phi) = (0.100, 0.173)$ m. Der Kolben liegt auf der $x$-Achse im Abstand $l$ von $B$:
+  $ x_A = r cos phi + sqrt(l^2 - r^2 sin^2 phi) = 0.100 + sqrt(0.16 - 0.03) = 0.461 "m". $
+
+  *Kurbelzapfen.* $B$ läuft auf einem Kreis um $O$: $v_B = omega r = 2$ m/s, senkrecht zu $O B$, in Komponenten
+  $ vv_B = omega r (-sin phi, cos phi) = (-1.732, 1.000) "m/s". $
+
+  *Weg 1, Kinematenformel.* $arrow(B A) = (0.461 - 0.100, 0 - 0.173) = (0.361, -0.173)$ m. Die Führung verlangt $v_(A y) = 0$:
+  $ v_(A y) = 1.000 + omega_P dot 0.361 = 0 quad => quad omega_P = -2.77 "rad/s", $
+  $ v_(A x) = -1.732 - omega_P dot (-0.173) = -1.732 - 0.480 = -2.21 "m/s". $
+  Der Kolben läuft nach links (auf $O$ zu), das Pleuel dreht im Uhrzeigersinn.
+
+  *Weg 2, Projektion.* Einheitsvektor längs des Pleuels: $ve = arrow(B A) \/ l = (0.901, -0.433)$. Die Anteile längs $B A$ sind gleich:
+  $ v_(A x) dot 0.901 = (-1.732) dot 0.901 + 1.000 dot (-0.433) = -1.994 quad => quad v_(A x) = -2.21 "m/s". $
+
+  *Weg 3, Momentanzentrum.* $Z$ liegt auf den Senkrechten zu den Geschwindigkeiten: auf der Geraden durch $O$ und $B$ (senkrecht zu $vv_B$) und auf der Senkrechten in $A$ (senkrecht zu $vv_A$). Also $x_Z = x_A = 0.461$ m und $y_Z = x_Z tan 60° = 0.798$ m. Die Abstände sind $overline(Z B) = 0.721$ m und $overline(Z A) = 0.798$ m:
+  $ |omega_P| = v_B / overline(Z B) = 2 / 0.721 = 2.77 "rad/s", wide v_A = |omega_P| dot overline(Z A) = 2.21 "m/s". $
+
+  *Ein beliebiger Punkt des Pleuels*, zum Beispiel die Mitte $M$: Weil die Geschwindigkeit längs eines starren Stabs linear verläuft, ist
+  $ vv_M = (vv_A + vv_B)/2 = (-1.97, 0.50) "m/s", wide |vv_M| = 2.03 "m/s". $
+
+  *Kontrolle durch Ableiten.* $x_A (phi) = r cos phi + sqrt(l^2 - r^2 sin^2 phi)$ nach der Zeit abgeleitet:
+  $ dot(x)_A = -omega r sin phi (1 + (r cos phi)/sqrt(l^2 - r^2 sin^2 phi)) = -10 dot 0.173 dot (1 + 0.277) = -2.21 "m/s". $
 ]
 
 === Anwendung: Planetengetriebe

@@ -4,7 +4,7 @@ import './menu.js';
 
 /* the five scripts, with the PDFs that live next to their sources in this repository */
 const SUBJECTS = [
-  { group: 'Mechanik 1', anim: 'mechanik', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 159, size: '11.7 MB', lang: 'Deutsch',
+  { group: 'Mechanik 1', anim: 'mechanik', pdf: 'mechanik1/Mechanik1_Lernskript.pdf', pages: 169, size: '12.1 MB', lang: 'Deutsch',
     desc: 'Kinematik des Punktes und des starren Körpers, Kräfte und Momente, Statik, Fachwerke, Reibung, Seile, Beanspruchung.' },
   { group: 'Analysis 1', anim: 'analysis', pdf: 'analysis1/Analysis1_Lernskript.pdf', pages: 171, size: '6.5 MB', lang: 'Deutsch',
     desc: 'In der Reihenfolge der Vorlesung, ein Kapitel pro Woche (Woche 1 bis 14): Folgen und Funktionen, Differentialrechnung, komplexe Zahlen, Kurven, Integralrechnung, Reihen und Taylor, Volumen, Schwerpunkte und Trägheitsmomente, uneigentliche Integrale. Mit der vollständig gelösten Basisprüfung Sommer 2026 und einem Resümee für die Prüfung. Dazu ein Übungsheft mit 5 Aufgaben pro Woche und ausführlichen Lösungen.',

@@ -145,8 +145,8 @@ def tuer():
         p = H + P(xa, 0); f.arrow(p + P(0, 1.5), p + P(0, 0.12), c=F, lw=1.7); f.text(p + P(0, 1.5), r"$\mathbfit{F}$", c=F, dx=0.3, dy=0.0)
         f.dim(H + P(0, -0.25), p + P(0, -0.25), "$a$", off=-0.35, size=8.5)
         if big:
-            f.arc(H, 3.0, -4, -40, col=M, lw=1.8, arrow=True)
-            f.cap((x0 + 2.2, 0.15), "an der Klinke: großer Hebelarm, Tür geht auf", size=8.4)
+            f.arc(H, 3.0, -4, -31, col=M, lw=1.8, arrow=True)
+            f.cap((x0 + 2.2, 0.15), "an der Klinke: grosser Hebelarm, Tür geht auf", size=8.4)
         else:
             f.arc(H, 1.0, -6, -24, col=M, lw=1.4, arrow=True)
             f.cap((x0 + 2.2, 0.15), "neben dem Scharnier: Tür bewegt sich kaum", size=8.4)
@@ -279,7 +279,7 @@ def kran():
     f.dot(B, z=6); f.text(A, "$A$", dx=-0.4, dy=0.25); f.text(B, "$B$", dx=0.3, dy=0.3)
     x0 = 11.8
     f.cap((x0, 4.4), "$\\mathbf{v}_B \\perp AB$, die Last zeigt nach unten:", size=8.6)
-    f.cap((x0, 3.95), "Winkel zwischen ihnen größer als $90^\\circ$", size=8.6)
+    f.cap((x0, 3.95), "Winkel zwischen ihnen grösser als $90^\\circ$", size=8.6)
     f.cap((x0, 3.0), "$\\mathcal{P} = \\omega M_z = -G\\,\\omega L\\cos\\alpha < 0$", size=9.5)
     f.cap((x0, 2.05), "Die Last bremst den Arm,", size=8.6); f.cap((x0, 1.6), "während er sie hebt.", size=8.6)
     f.save("k05_kran")

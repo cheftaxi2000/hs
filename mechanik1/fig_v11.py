@@ -126,7 +126,7 @@ def rauheit():
         if abs(xs[i] - c[0]) < R - 0.2: f.dot((xs[i], lo[i]), 0.07, c=F, z=6)
     f.circle(c, R, fc="none", ec=F, lw=1.0, z=7)
     f.text(c + P(0, 1.2), "Klotz", size=8.5); f.text(c + P(0, -1.3), "Unterlage", size=8.5)
-    f.cap((3.0, 0.35), "Berührung, stark vergrößert:", size=8.5)
+    f.cap((3.0, 0.35), "Berührung, stark vergrössert:", size=8.5)
     f.cap((10.6, -0.25), "Kontakt nur an wenigen Spitzen (rot), die sich verhaken", size=8.5)
     f.save("k12_rauheit")
 
@@ -340,7 +340,7 @@ def sechs():
     F_((0, 3.4, 0), "$T$", 0.3, 0.15, mom=True); F_((0, 0, 3.0), "$M_z$", 0.4, 0.05, mom=True); F_((-3.8, 0, 0), "$M_y$", 0.4, 0.1, mom=True)
     f.text(Q(0, -2.0, bh) + P(0, 0.35), "Balken (linker Teil)", size=8, c=GREY)
     x0 = 11.4
-    f.cap((x0, 4.7), "Am Schnitt wirken 6 Größen:", size=8.8)
+    f.cap((x0, 4.7), "Am Schnitt wirken 6 Grössen:", size=8.8)
     f.cap((x0, 4.0), "$N$: Normalkraft (längs der Achse)", size=8.6, c=F)
     f.cap((x0, 3.55), "$Q_y, Q_z$: Querkräfte (in der Schnittfläche)", size=8.6, c=F)
     f.cap((x0, 2.85), "$T$: Torsionsmoment (um die Achse)", size=8.6, c=M)

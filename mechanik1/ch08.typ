@@ -9,22 +9,22 @@ Dazu brauchen wir zuerst einige Begriffe: Ruhelage, Bindungen und Bindungskräft
 == Ruhe und Ruhelage
 
 #defn[Ruhe, Ruhelage][
-  Ein System ist *in Ruhe*, wenn $vv_M = bold(0)$ für alle seine Punkte gilt. Gilt das nur zu einem Zeitpunkt, heißt es *in momentaner Ruhe*. Eine *Ruhelage* ist eine Lage mit folgender Eigenschaft: Befindet sich das System einmal in dieser Lage in Ruhe, so _bleibt_ es dort in Ruhe.
+  Ein System ist *in Ruhe*, wenn $vv_M = bold(0)$ für alle seine Punkte gilt. Gilt das nur zu einem Zeitpunkt, heisst es *in momentaner Ruhe*. Eine *Ruhelage* ist eine Lage mit folgender Eigenschaft: Befindet sich das System einmal in dieser Lage in Ruhe, so _bleibt_ es dort in Ruhe.
 ]
 
 #fg("k08_ruhelage", [Das Pendel in senkrechter Lage ist in einer Ruhelage: Lässt man es dort los, bleibt es hängen. Am Umkehrpunkt steht es nur einen Augenblick lang still und kehrt gleich wieder um. Das ist momentane Ruhe, aber keine Ruhelage.])
 
-Statik fragt nach Ruhelagen, nicht nach Augenblicken des Stillstands. Das Pendel ist beim größten Ausschlag $phi_0$ nur momentan in Ruhe; seine Ruhelage ist die senkrechte Lage. Statt «Ruhelage» sagt man oft auch *Gleichgewichtslage*. Der Zusatz in der Definition ist wichtig: Die Lage bleibt nur dann eine Ruhelage, wenn sich die angreifenden Kräfte und die Lagerung nicht ändern. Ob eine Ruhelage _stabil_ ist (das Pendel kehrt nach einer kleinen Störung zurück) oder _labil_ (ein auf der Spitze stehender Stab kippt weg), ist eine weitere Frage, die wir hier nicht behandeln.
+Statik fragt nach Ruhelagen, nicht nach Augenblicken des Stillstands. Das Pendel ist beim grössten Ausschlag $phi_0$ nur momentan in Ruhe; seine Ruhelage ist die senkrechte Lage. Statt «Ruhelage» sagt man oft auch *Gleichgewichtslage*. Der Zusatz in der Definition ist wichtig: Die Lage bleibt nur dann eine Ruhelage, wenn sich die angreifenden Kräfte und die Lagerung nicht ändern. Ob eine Ruhelage _stabil_ ist (das Pendel kehrt nach einer kleinen Störung zurück) oder _labil_ (ein auf der Spitze stehender Stab kippt weg), ist eine weitere Frage, die wir hier nicht behandeln.
 
 #woche(9, [Bindungen], [118–141])
 == Bindungen und Bindungskräfte
 
-Ein System kann sich meist nicht frei bewegen. Es liegt auf, ist gelagert, und seine Teile sind durch Gelenke verbunden. Solche Einschränkungen der Bewegungsfreiheit heißen *Bindungen*. Jede Bindung erzwingt ihre Einschränkung durch Kräfte oder Momente, die *Bindungskräfte*.
+Ein System kann sich meist nicht frei bewegen. Es liegt auf, ist gelagert, und seine Teile sind durch Gelenke verbunden. Solche Einschränkungen der Bewegungsfreiheit heissen *Bindungen*. Jede Bindung erzwingt ihre Einschränkung durch Kräfte oder Momente, die *Bindungskräfte*.
 
 #table(columns: (auto, 1fr), stroke: none, inset: (x: 6pt, y: 6pt),
   table.hline(stroke: 0.7pt),
   [*Innere Bindung*], [schränkt die Bewegung von Teilen des Systems _relativ zueinander_ ein (ein Gelenk zwischen zwei Stäben, die Starrheit eines Körpers). Die zugehörigen Kräfte sind innere Bindungskräfte.],
-  [*Äußere Bindung*], [schränkt die Bewegung von Randpunkten gegenüber der Umgebung ein (Lager, Unterlage). Die Kräfte heißen äußere Bindungskräfte oder *Lagerkräfte*.],
+  [*Äussere Bindung*], [schränkt die Bewegung von Randpunkten gegenüber der Umgebung ein (Lager, Unterlage). Die Kräfte heissen äussere Bindungskräfte oder *Lagerkräfte*.],
   [*Einseitige Bindung*], [kann durch eine wirkliche Bewegung gelöst werden (der Körper hebt von der Unterlage ab, das Seil wird schlaff). Die Bindungskraft hat ein vorgeschriebenes Vorzeichen (nur Druck bzw. nur Zug).],
   [*Vollständige Bindung*], [kann nicht gelöst werden (Gelenk, Führung in einer Nut).],
   table.hline(stroke: 0.7pt),
@@ -33,7 +33,7 @@ Ein System kann sich meist nicht frei bewegen. Es liegt auf, ist gelagert, und s
 Jeder Komponente der Bindungskräfte und -momente («Bindungskomponente») entspricht eine (linear unabhängige) Gleichung zwischen den Bewegungszuständen der verbundenen Körper. Zwei Beispiele, die man sich merken sollte:
 
 - *Innere Bindung.* Zwei Stäbe $A B$ und $B C$ sind in $B$ durch ein reibungsfreies Gelenk verbunden. Der Stab $A B$ übt auf $B C$ die Gelenkkraft ${B | vF}$ aus, umgekehrt übt $B C$ auf $A B$ die Reaktion ${B | -vF}$ aus. Beide Angriffspunkte liegen im betrachteten System der zwei Stäbe: ${B | vF}$ und ${B | -vF}$ sind innere Bindungskräfte.
-- *Äußere Bindung.* Ein Gegenstand auf einer Unterlage: An den Berührungspunkten übt die Unterlage die *Auflagerkräfte* auf ihn aus. Quer-, Längs- und Kugellager einer rotierenden Welle sind äußere Bindungen des Systems Welle; ihre Kräfte heißen *Lagerkräfte*.
+- *Äussere Bindung.* Ein Gegenstand auf einer Unterlage: An den Berührungspunkten übt die Unterlage die *Auflagerkräfte* auf ihn aus. Quer-, Längs- und Kugellager einer rotierenden Welle sind äussere Bindungen des Systems Welle; ihre Kräfte heissen *Lagerkräfte*.
 
 #fg("k08_bindungen", [Links eine einseitige Bindung: Die Unterlage kann nur drücken (nach oben), der Körper kann abheben. Rechts eine vollständige Bindung: Die Nut hält in beide Richtungen quer zur Nut, längs der Nut ist der Klotz frei beweglich.])
 
@@ -42,7 +42,7 @@ Jeder Komponente der Bindungskräfte und -momente («Bindungskomponente») entsp
 ]
 
 #defn[Reibungsfreie Bindung][
-  In einer (unnachgiebigen) Bindung heißen Bindungskräfte parallel zu den in der Bindung erlaubten Geschwindigkeiten *Reibungskräfte*, entsprechend Bindungsmomente *Reibungsmomente*. Verschwinden sie alle, heißt die Bindung *reibungsfrei*. Eine reibungsfreie Unterlage kann also nur senkrecht zu sich selbst drücken. Reibung behandeln wir in Kapitel 12.
+  In einer (unnachgiebigen) Bindung heissen Bindungskräfte parallel zu den in der Bindung erlaubten Geschwindigkeiten *Reibungskräfte*, entsprechend Bindungsmomente *Reibungsmomente*. Verschwinden sie alle, heisst die Bindung *reibungsfrei*. Eine reibungsfreie Unterlage kann also nur senkrecht zu sich selbst drücken. Reibung behandeln wir in Kapitel 12.
 ]
 #fg("k08_reibfrei", [Links eine reibungsfreie Unterlage: Sie kann nur senkrecht zu sich drücken. Rechts eine raue Unterlage: Die Kontaktkraft $vR$ hat zusätzlich einen Anteil $vF_R$ längs der Fläche, die Reibungskraft (Kapitel 12).])
 
@@ -52,12 +52,12 @@ Zur Definition der Reibung: In einer Bindung (zwischen starren Körpern, unnachg
 == Virtuelle Bewegungszustände
 
 #defn[Virtueller Bewegungszustand][
-  Ein *virtueller Bewegungszustand* ist eine Menge _gedachter_ Geschwindigkeiten $tilde(vv)$ der Punkte eines Systems in einer festen Lage. Er hat mit der wirklichen Bewegung nichts zu tun und darf beliebig gewählt werden. Er heißt *zulässig*, wenn er mit den inneren und äußeren Bindungen verträglich ist.
+  Ein *virtueller Bewegungszustand* ist eine Menge _gedachter_ Geschwindigkeiten $tilde(vv)$ der Punkte eines Systems in einer festen Lage. Er hat mit der wirklichen Bewegung nichts zu tun und darf beliebig gewählt werden. Er heisst *zulässig*, wenn er mit den inneren und äusseren Bindungen verträglich ist.
 ]
 
 Die *virtuelle Leistung* einer Kraft ist, genau wie in Kapitel 5, $tilde(PP) = vF dot.c tilde(vv)$. Für einen starren Körper mit virtueller Kinemate ${tilde(vv)_B, tilde(vom)}$ ist $tilde(PP) = tilde(vv)_B dot.c vR + tilde(vom) dot.c vM_B$.
 
-*Was zulässig heißt, hängt von den Bindungen ab.* Liegt ein Rad auf einer starren Unterlage, ist die virtuelle Geschwindigkeit des Berührungspunkts nur zulässig, wenn sie in der Tangentialebene liegt; jede andere würde die Unterlage durchdringen oder zum Abheben führen (die Bindung lösen). Bei einem starren Körper müssen die virtuellen Geschwindigkeiten außerdem dem Satz der projizierten Geschwindigkeiten genügen. Bei Mechanismen aus mehreren Körpern bestimmt man einen zulässigen virtuellen Bewegungszustand mit der Kinematik von Kapitel 3: Geben wir zum Beispiel an einem ebenen System aus zwei gelenkig verbundenen starren Stäben $A B$ und $B C$ die virtuelle Geschwindigkeit des Punkts $C$ vor (horizontal, Betrag $v$), so ist der ganze virtuelle Bewegungszustand eindeutig bestimmt: Stab $A B$ dreht um das Lager $A$, und Stab $B C$ dreht momentan um sein Momentanzentrum.
+*Was zulässig heisst, hängt von den Bindungen ab.* Liegt ein Rad auf einer starren Unterlage, ist die virtuelle Geschwindigkeit des Berührungspunkts nur zulässig, wenn sie in der Tangentialebene liegt; jede andere würde die Unterlage durchdringen oder zum Abheben führen (die Bindung lösen). Bei einem starren Körper müssen die virtuellen Geschwindigkeiten ausserdem dem Satz der projizierten Geschwindigkeiten genügen. Bei Mechanismen aus mehreren Körpern bestimmt man einen zulässigen virtuellen Bewegungszustand mit der Kinematik von Kapitel 3: Geben wir zum Beispiel an einem ebenen System aus zwei gelenkig verbundenen starren Stäben $A B$ und $B C$ die virtuelle Geschwindigkeit des Punkts $C$ vor (horizontal, Betrag $v$), so ist der ganze virtuelle Bewegungszustand eindeutig bestimmt: Stab $A B$ dreht um das Lager $A$, und Stab $B C$ dreht momentan um sein Momentanzentrum.
 
 #fg("k08_zulaessig", [Drei virtuelle Geschwindigkeiten $tilde(vv)$ für einen Klotz auf einer starren Unterlage. Nur die linke ist mit der Bindung verträglich. Die mittlere würde die Unterlage durchdringen, die rechte hebt den Klotz ab und löst damit die einseitige Bindung. Als gedachte Bewegung darf man trotzdem jede wählen; die rechte benutzt man gezielt, wenn man die Normalkraft $N$ ausrechnen will.])
 
@@ -70,7 +70,7 @@ Die *virtuelle Leistung* einer Kraft ist, genau wie in Kapitel 5, $tilde(PP) = v
 == Das Prinzip der virtuellen Leistungen
 
 #satz[Grundprinzip der Statik (PdvL)][
-  Ein beliebig abgegrenztes materielles System befindet sich genau dann in einer Ruhelage, wenn in dieser Lage die *virtuelle Gesamtleistung aller inneren und äußeren Kräfte* (einschließlich der Bindungskräfte) bei *jedem* virtuellen Bewegungszustand null ist:
+  Ein beliebig abgegrenztes materielles System befindet sich genau dann in einer Ruhelage, wenn in dieser Lage die *virtuelle Gesamtleistung aller inneren und äusseren Kräfte* (einschliesslich der Bindungskräfte) bei *jedem* virtuellen Bewegungszustand null ist:
   #gl($ tilde(PP) = 0 quad "für alle virtuellen Bewegungszustände." $)
 ]
 
@@ -100,21 +100,105 @@ Bernoulli hat das PdvL stillschweigend bei der Bewegung eines physikalischen Pen
   Beachte, wie gezielt jede gewählte Bewegung genau eine Unbekannte liefert. Eine dritte Bewegung, die virtuelle Drehung um den Schwerpunkt, würde die Lage der Wirkungslinie von $vN$ liefern.
 ]
 
+== Mit dem PdvL rechnen, Schritt für Schritt
+
+=== Die Idee
+
+Beim Freischneiden bekommt man für jeden Körper drei Gleichungen, in denen oft mehrere Unbekannte zugleich stecken. Das PdvL erlaubt, _eine einzige_ Unbekannte gezielt herauszugreifen:
+
++ Man löst genau die Bindung, deren Kraft man sucht, und trägt diese Kraft als äussere Kraft ein. Aus dem ruhenden Tragwerk wird so ein Mechanismus mit einer Bewegungsmöglichkeit.
++ Man bewegt diesen Mechanismus in Gedanken. Alle übrigen Bindungen bleiben erhalten, deshalb leisten ihre Kräfte nichts.
++ Die Gesamtleistung der Lasten und der einen gesuchten Kraft ist null. Das ist _eine_ Gleichung mit _einer_ Unbekannten.
+
+Die Grösse der gedachten Bewegung ist egal: $tilde(omega)$ oder $tilde(v)$ kürzt sich am Schluss.
+
+=== Die zwei Zutaten: Geschwindigkeiten und Leistungen
+
+*Geschwindigkeiten.* Ein starrer Körper in der Ebene macht in jedem Augenblick entweder eine Translation (alle Punkte haben dasselbe $tilde(vv)$) oder eine Drehung um sein Momentanzentrum $Z$ (ein Punkt im Abstand $d$ von $Z$ hat die Geschwindigkeit $tilde(omega) d$, senkrecht zur Verbindung mit $Z$). Ein gelenkiges Lager ist sofort das Momentanzentrum des angeschlossenen Körpers.
+
+*Leistungen.* Nur der Anteil der Geschwindigkeit _längs_ der Kraft zählt:
+
+#table(columns: (auto, 1fr, 1fr), stroke: none, inset: (x: 6pt, y: 6pt),
+  table.hline(stroke: 0.7pt),
+  [*Belastung*], [*virtuelle Leistung*], [*Vorzeichen*],
+  table.hline(stroke: 0.4pt),
+  [Kraft $F$], [$F dot tilde(v)_parallel$ ($tilde(v)_parallel$: Anteil des Angriffspunkts längs $F$)], [plus, wenn der Punkt sich in Kraftrichtung bewegt, sonst minus],
+  [Moment $M$], [$M dot tilde(omega)$ des Körpers, an dem es angreift], [plus, wenn $M$ und $tilde(omega)$ gleich drehen],
+  [Streckenlast], [wie die Resultierende, aber je starrem Körper einzeln], [wie bei der Kraft],
+  table.hline(stroke: 0.7pt),
+)
+
+=== Welche Bindung löst man?
+
+#table(columns: (1fr, 1.6fr), stroke: none, inset: (x: 6pt, y: 6pt),
+  table.hline(stroke: 0.7pt),
+  [*Gesucht*], [*Ersetze*],
+  table.hline(stroke: 0.4pt),
+  [Lagerkraft eines Rollenlagers], [Lager entfernen, Kraft antragen],
+  [eine Komponente am festen Gelenk], [Führung, die nur diese Richtung freigibt],
+  [Einspannmoment], [Einspannung durch ein Gelenk ersetzen und $M_E$ antragen],
+  [Stabkraft im Fachwerk], [Stab herausnehmen, an beiden Knoten $S$ als Zug antragen],
+  [Seilkraft, Federkraft], [Seil oder Feder durchschneiden, beide Schnittkräfte antragen],
+  [Biegemoment in einem Querschnitt], [dort ein Gelenk einbauen und beidseits $M$ antragen],
+  table.hline(stroke: 0.7pt),
+)
+
+#rezept[Eine Bindungskraft mit dem PdvL][
+  + Skizze des Systems. Die gesuchte Bindung lösen und die Kraft (oder das Moment) mit angenommener Richtung eintragen.
+  + Den entstandenen Mechanismus bewegen: Momentanzentrum jedes beweglichen Körpers bestimmen, ein $tilde(omega)$ (oder $tilde(v)$) frei wählen.
+  + Die Geschwindigkeiten _aller Angriffspunkte_ durch dieses $tilde(omega)$ ausdrücken. Die ausgelenkte Lage zeichnen.
+  + Für jede Kraft und jedes Moment die Leistung mit Vorzeichen hinschreiben.
+  + $tilde(PP) = 0$ setzen, $tilde(omega)$ kürzen, auflösen.
+  + Ein negatives Ergebnis heisst: Die Kraft zeigt entgegen der angenommenen Richtung.
+]
+
+#bsp[Balken auf zwei Stützen: Lagerkraft in B][
+  Der Balken $A B$ (Länge $L$) trägt im Abstand $a$ von $A$ die Last $F$. Gesucht ist $B$.
+  #fg("v_pdvl_balken", [Links das System. Rechts ist das Rollenlager entfernt und durch die Kraft $B$ ersetzt. Der Balken kann jetzt um $A$ drehen (Auslenkung stark übertrieben gezeichnet).])
+  *Kinematik.* $A$ ist Gelenk, also Momentanzentrum. Mit $tilde(omega)$ im Gegenuhrzeigersinn bewegt sich der Lastangriffspunkt mit $tilde(omega) a$ nach oben, der Punkt $B$ mit $tilde(omega) L$ nach oben.
+
+  *Leistungen.* $B$ zeigt nach oben, die Geschwindigkeit auch: $+B tilde(omega) L$. $F$ zeigt nach unten, die Geschwindigkeit nach oben: $-F tilde(omega) a$. Die Lagerkraft in $A$ leistet nichts, weil $A$ ruht.
+  $ tilde(PP) = B tilde(omega) L - F tilde(omega) a = 0, $
+  $ tilde(omega) (B L - F a) = 0, $
+  $ B = F a/L. $
+  Das ist genau die Momentenbedingung um $A$. Für $A_y$ löst man das Lager in $A$ (vertikal) und dreht um $B$.
+]
+
+#block(breakable: false)[
+#bsp[Kragarm: Einspannmoment und Einspannkraft][
+  Ein Kragarm der Länge $L$ ist links in $A$ eingespannt und trägt am freien Ende die Last $F$ nach unten.
+
+  *Einspannmoment.* Die Einspannung wird durch ein Gelenk ersetzt, das Moment $M_A$ wird (im Gegenuhrzeigersinn) angetragen. Virtuelle Drehung $tilde(omega)$ um $A$: Das Ende geht mit $tilde(omega) L$ nach oben.
+  $ tilde(PP) = M_A tilde(omega) - F tilde(omega) L = 0 quad => quad M_A = F L. $
+
+  *Vertikale Einspannkraft.* Jetzt wird nur die vertikale Verschiebung freigegeben, Drehen bleibt verboten. Virtuelle Translation $tilde(v)$ nach oben:
+  $ tilde(PP) = A_y tilde(v) - F tilde(v) = 0 quad => quad A_y = F. $
+  Das Moment leistet hier nichts, weil sich der Balken nicht dreht.
+]
+]
+
+#fehler[
+  - Zwei Bindungen auf einmal lösen: Dann stehen zwei Unbekannte in der Gleichung.
+  - Die Bewegung verletzt eine Bindung, die man nicht gelöst hat, und deren Kraft fehlt in der Bilanz.
+  - $tilde(omega)$ mal Abstand zum _falschen_ Punkt rechnen: Es zählt immer der Abstand zum Momentanzentrum des Körpers, auf dem der Angriffspunkt liegt.
+  - Die Leistung eines Moments vergessen, wenn sich sein Körper mitdreht.
+]
+
 == Der Hauptsatz der Statik
 
-Wählt man als virtuellen Bewegungszustand eine *Starrkörperbewegung des ganzen Systems* (als wäre es eingefroren), so leisten die inneren Kräfte insgesamt nichts: Sie treten paarweise als $vF, -vF$ auf, und bei einer Starrkörperbewegung heben sich ihre Leistungen auf. Übrig bleibt die Leistung der äußeren Kräfte, $tilde(PP) = tilde(vv)_O dot.c vR^((a)) + tilde(vom) dot.c vM_O^((a))$. Soll sie für _jede_ Kinemate $\{tilde(vv)_O, tilde(vom)\}$ verschwinden, so folgt:
+Wählt man als virtuellen Bewegungszustand eine *Starrkörperbewegung des ganzen Systems* (als wäre es eingefroren), so leisten die inneren Kräfte insgesamt nichts: Sie treten paarweise als $vF, -vF$ auf, und bei einer Starrkörperbewegung heben sich ihre Leistungen auf. Übrig bleibt die Leistung der äusseren Kräfte, $tilde(PP) = tilde(vv)_O dot.c vR^((a)) + tilde(vom) dot.c vM_O^((a))$. Soll sie für _jede_ Kinemate $\{tilde(vv)_O, tilde(vom)\}$ verschwinden, so folgt:
 
 #fg("k08_innen", [Warum die inneren Kräfte beim Hauptsatz herausfallen. Im Gelenk $B$ wirken $vF$ auf den einen und $-vF$ auf den anderen Stab. Bei einer Starrkörperbewegung des ganzen Systems haben beide Seiten des Gelenks dieselbe virtuelle Geschwindigkeit $tilde(vv)$, und ihre Leistungen heben sich auf.])
 
 #satz[Hauptsatz der Statik][
-  Alle *äußeren* Kräfte (einschließlich der äußeren Bindungskräfte), die auf ein materielles System in einer Ruhelage wirken, müssen notwendigerweise im Gleichgewicht sein:
+  Alle *äusseren* Kräfte (einschliesslich der äusseren Bindungskräfte), die auf ein materielles System in einer Ruhelage wirken, müssen notwendigerweise im Gleichgewicht sein:
   #gl($ vR^((a)) = bold(0), wide vM_O^((a)) = bold(0). $)
 ]
 
 Das sind die *Gleichgewichtsbedingungen*: im Raum 6 skalare Gleichungen, in der Ebene 3.
 
 #warum[Beweis des Hauptsatzes][
-  Wir erteilen dem System in seiner Ruhelage eine beliebige momentane Starrkörperbewegung als virtuellen Bewegungszustand. Er darf die äußeren Bindungen durchaus verletzen. Nach dem PdvL muss die Gesamtleistung aller inneren und äußeren Kräfte null sein. Nach dem Reaktionsprinzip enthalten die inneren Kräfte mit jeder Kraft auch ihre Reaktion, sie bilden also eine Nullgruppe: $vR^((i)) = bold(0)$ und $vM_O^((i)) = bold(0)$. Nach der Leistungsformel für starre Körper liefern sie bei einer Starrkörperbewegung keinen Beitrag. Übrig bleibt $tilde(PP) = tilde(vv)_O dot.c vR^((a)) + tilde(vom) dot.c vM_O^((a)) = 0$ für alle Kinematen $\{tilde(vv)_O, tilde(vom)\}$. Das geht nur, wenn $vR^((a)) = bold(0)$ und $vM_O^((a)) = bold(0)$.
+  Wir erteilen dem System in seiner Ruhelage eine beliebige momentane Starrkörperbewegung als virtuellen Bewegungszustand. Er darf die äusseren Bindungen durchaus verletzen. Nach dem PdvL muss die Gesamtleistung aller inneren und äusseren Kräfte null sein. Nach dem Reaktionsprinzip enthalten die inneren Kräfte mit jeder Kraft auch ihre Reaktion, sie bilden also eine Nullgruppe: $vR^((i)) = bold(0)$ und $vM_O^((i)) = bold(0)$. Nach der Leistungsformel für starre Körper liefern sie bei einer Starrkörperbewegung keinen Beitrag. Übrig bleibt $tilde(PP) = tilde(vv)_O dot.c vR^((a)) + tilde(vom) dot.c vM_O^((a)) = 0$ für alle Kinematen $\{tilde(vv)_O, tilde(vom)\}$. Das geht nur, wenn $vR^((a)) = bold(0)$ und $vM_O^((a)) = bold(0)$.
 ]
 
 #bsp[Klotz auf der schiefen Ebene mit dem Hauptsatz][
@@ -124,15 +208,15 @@ Das sind die *Gleichgewichtsbedingungen*: im Raum 6 skalare Gleichungen, in der 
 ]
 
 #merke[
-  Der Hauptsatz ist *notwendig, aber im Allgemeinen nicht hinreichend*. Er gilt für jedes System, auch für verformbare und für Mechanismen. Aber aus dem Gleichgewicht der äußeren Kräfte am Gesamtsystem folgt noch nicht, dass auch jedes Teil in Ruhe bleibt. Für *einen einzelnen starren Körper* dagegen ist er auch hinreichend.
+  Der Hauptsatz ist *notwendig, aber im Allgemeinen nicht hinreichend*. Er gilt für jedes System, auch für verformbare und für Mechanismen. Aber aus dem Gleichgewicht der äusseren Kräfte am Gesamtsystem folgt noch nicht, dass auch jedes Teil in Ruhe bleibt. Für *einen einzelnen starren Körper* dagegen ist er auch hinreichend.
 ]
 
-Die genaue Aussage ist: Für einen *einzelnen starren Körper* bilden der Hauptsatz und die etwaigen Bedingungen in den äußeren Bindungen (Richtung der Normalkraft bei einseitiger Bindung, Standfestigkeit, Haftreibungsgesetz) einen vollständigen Satz notwendiger _und hinreichender_ Bedingungen für eine Ruhelage. Besteht das System aus mehreren starren Bestandteilen, schreibt man den Hauptsatz für _jeden_ Bestandteil einzeln an. Beim System der zwei Stäbe wären das 6 Gleichungen (eben) bzw. 12 (räumlich). Dann erkennt man den Fehler sofort: An jedem getrennten Stab wirkt ein Kräftepaar mit Moment $!= 0$, die Momentenbedingung kann nicht erfüllt werden. Bei deformierbaren Systemen führt der Grenzübergang auf Differentialgleichungen des Gleichgewichts (Mechanik 2).
+Die genaue Aussage ist: Für einen *einzelnen starren Körper* bilden der Hauptsatz und die etwaigen Bedingungen in den äusseren Bindungen (Richtung der Normalkraft bei einseitiger Bindung, Standfestigkeit, Haftreibungsgesetz) einen vollständigen Satz notwendiger _und hinreichender_ Bedingungen für eine Ruhelage. Besteht das System aus mehreren starren Bestandteilen, schreibt man den Hauptsatz für _jeden_ Bestandteil einzeln an. Beim System der zwei Stäbe wären das 6 Gleichungen (eben) bzw. 12 (räumlich). Dann erkennt man den Fehler sofort: An jedem getrennten Stab wirkt ein Kräftepaar mit Moment $!= 0$, die Momentenbedingung kann nicht erfüllt werden. Bei deformierbaren Systemen führt der Grenzübergang auf Differentialgleichungen des Gleichgewichts (Mechanik 2).
 
-#fg("k08_schere", [Gleichgewicht der äußeren Kräfte, aber keine Ruhelage: Zwei gelenkig verbundene Stäbe auf reibungsfreier Ebene (Draufsicht), belastet mit $vF$ und $-vF$ auf derselben Wirkungslinie. Die äußeren Kräfte bilden eine Nullgruppe, trotzdem klappt die Anordnung zusammen. Erst das Gleichgewicht an jedem einzelnen Stab würde das aufdecken.])
+#fg("k08_schere", [Gleichgewicht der äusseren Kräfte, aber keine Ruhelage: Zwei gelenkig verbundene Stäbe auf reibungsfreier Ebene (Draufsicht), belastet mit $vF$ und $-vF$ auf derselben Wirkungslinie. Die äusseren Kräfte bilden eine Nullgruppe, trotzdem klappt die Anordnung zusammen. Erst das Gleichgewicht an jedem einzelnen Stab würde das aufdecken.])
 
 #intu[
-  Newtons erstes Gesetz in der Sprache der Statik: Sind die äußeren Kräfte an einem starren Körper im Gleichgewicht, ändert sich seine Bewegung nicht. Das ist Ruhe, aber auch gleichförmige Translation oder gleichförmige Drehung um eine Achse durch den Massenmittelpunkt. «Gleichgewicht» heißt also streng genommen: keine Änderung des Bewegungszustands. Die Statik behandelt den Fall, in dem dieser Zustand die Ruhe ist.
+  Newtons erstes Gesetz in der Sprache der Statik: Sind die äusseren Kräfte an einem starren Körper im Gleichgewicht, ändert sich seine Bewegung nicht. Das ist Ruhe, aber auch gleichförmige Translation oder gleichförmige Drehung um eine Achse durch den Massenmittelpunkt. «Gleichgewicht» heisst also streng genommen: keine Änderung des Bewegungszustands. Die Statik behandelt den Fall, in dem dieser Zustand die Ruhe ist.
 ]
 
 #rezept[Welches Werkzeug wofür?][
@@ -174,7 +258,7 @@ Die genaue Aussage ist: Für einen *einzelnen starren Körper* bilden der Haupts
 #aufg(fig: "a08_waage", fw: 6cm)[Waage mit dem PdvL][
   Ein Balken ist in $A$ gelenkig gelagert. Rechts hängt im Abstand $L$ die Last $F$, links im Abstand $x$ die Last $2F$. Das Eigengewicht wird vernachlässigt.
 
-  Für welches $x$ ist der Balken in Ruhe, und wie groß ist die Lagerkraft?
+  Für welches $x$ ist der Balken in Ruhe, und wie gross ist die Lagerkraft?
 ][
   _Ruhelage._ Der einzige zulässige Bewegungszustand ist die Rotation $tilde(omega)$ um $A$. Das rechte Ende hat die Schnelligkeit $L tilde(omega)$ nach oben (gegen $F$), der linke Angriffspunkt $x tilde(omega)$ nach unten (mit $2F$):
   $ tilde(PP) = (2 F x - F L) tilde(omega) = 0 quad => quad x = L/2. $
@@ -190,5 +274,5 @@ Die genaue Aussage ist: Für einen *einzelnen starren Körper* bilden der Haupts
   - Jede verhinderte Bewegungsmöglichkeit gehört zu genau einer Bindungskomponente.
   - PdvL: Ruhelage $<=>$ $tilde(PP) = 0$ für alle virtuellen Bewegungszustände.
   - Zulässig plus reibungsfrei: Bindungskräfte leisten nichts. Bindung lösen: genau diese Kraft kommt ins Spiel.
-  - Hauptsatz: $vR^((a)) = bold(0)$, $vM_O^((a)) = bold(0)$ für die äußeren Kräfte. Notwendig; für den einzelnen starren Körper auch hinreichend.
+  - Hauptsatz: $vR^((a)) = bold(0)$, $vM_O^((a)) = bold(0)$ für die äusseren Kräfte. Notwendig; für den einzelnen starren Körper auch hinreichend.
 ]
