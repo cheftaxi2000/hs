@@ -6,6 +6,26 @@
 
 == Taylorpolynome und Taylorreihen
 
+=== Die Grundidee, Schritt für Schritt
+
+#idee[Eine Funktion wie $e^x$ kann man nicht von Hand ausrechnen: Was ist $e^(0.5)$? Ein *Polynom* dagegen braucht nur Plus und Mal. Taylor ersetzt deshalb die schwierige Funktion durch ein Polynom, das in der Nähe eines Punktes fast dasselbe tut.]
+
+Das Besondere an $e^x$: Bei $x_0 = 0$ kennen wir alles. Der Wert ist $1$, die Steigung ist $1$, die Krümmung ($f''$) ist $1$, und so weiter. Gesucht ist der Wert ein Stück daneben, bei $x = 0.5$. Jetzt verlangt man vom Polynom Schritt für Schritt mehr:
+
+#table(columns: (auto, 1fr, auto, auto), stroke: none, inset: (x: 5pt, y: 6pt), align: (left, left, right, right),
+  table.hline(stroke: 0.7pt),
+  [*Polynom*], [*stimmt bei $0$ überein in*], [*Wert bei $0.5$*], [*Fehler*],
+  table.hline(stroke: 0.4pt),
+  [$P_0 = 1$], [Funktionswert], [$1.000000$], [$0.648721$],
+  [$P_1 = 1 + x$], [... und Steigung], [$1.500000$], [$0.148721$],
+  [$P_2 = 1 + x + x^2/2$], [... und Krümmung], [$1.625000$], [$0.023721$],
+  [$P_3 = 1 + x + x^2/2 + x^3/6$], [... und dritter Ableitung], [$1.645833$], [$0.002888$],
+  [$P_4 = P_3 + x^4/24$], [... und vierter Ableitung], [$1.648438$], [$0.000284$],
+  table.hline(stroke: 0.7pt),
+)
+
+Der wahre Wert ist $e^(0.5) = 1.648721 dots$ Jedes neue Glied verkleinert den Fehler etwa um den Faktor zehn. Drei Fragen bleiben, und sie sind der Inhalt dieses Kapitels: *Woher kommen die Zahlen* $1, 1, 1/2, 1/6, 1/24$? *Wie gross ist der Fehler*, wenn man den wahren Wert nicht kennt? Und was passiert, wenn man *nie aufhört*?
+
 === Ableitungen bestimmen die Koeffizienten
 
 #idee[Welches Polynom vom Grad $n$ passt am besten zu $f$ in der Nähe von $x_0$? Die Antwort: das Polynom, das mit $f$ im Punkt $x_0$ übereinstimmt *und* dieselbe Steigung, dieselbe Krümmung und so weiter bis zur $n$-ten Ableitung hat.]
@@ -15,12 +35,23 @@ $ P(0) = a_0, quad P'(0) = a_1, quad P''(0) = 2 a_2, quad P'''(0) = 3 dot 2 dot 
 Jeder Koeffizient bestimmt genau eine Ableitung im Entwicklungspunkt. Fordert man $P^((k))(0) = f^((k))(0)$, so folgt
 $ a_k = (f^((k))(0))/k!. $
 
+Am Polynom vierten Grades sieht man, woher die Fakultät kommt. Man leitet ab und setzt jedes Mal $x = 0$ ein. Alle Glieder, die noch ein $x$ enthalten, verschwinden dann, und genau eines bleibt übrig:
+$ P(x) &= a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 && quad => P(0) = a_0 \
+  P'(x) &= a_1 + 2 a_2 x + 3 a_3 x^2 + 4 a_4 x^3 && quad => P'(0) = a_1 \
+  P''(x) &= 2 a_2 + 3 dot 2 a_3 x + 4 dot 3 a_4 x^2 && quad => P''(0) = 2 a_2 \
+  P'''(x) &= 3 dot 2 a_3 + 4 dot 3 dot 2 a_4 x && quad => P'''(0) = 6 a_3 \
+  P^((4))(x) &= 4 dot 3 dot 2 a_4 && quad => P^((4))(0) = 24 a_4 $
+Beim $k$-maligen Ableiten von $x^k$ rutscht der Exponent nacheinander nach vorn: $k (k - 1) dots 2 dot 1 = k!$. Darum muss man durch $k!$ teilen.
+
+#merke[*Warum $(x - x_0)$ statt $x$?* Will man das Polynom um einen anderen Punkt $x_0$ bauen, schreibt man es in Potenzen von $(x - x_0)$. Dann verschwinden beim Einsetzen von $x = x_0$ wieder alle Glieder bis auf eines, und die Rechnung von oben funktioniert unverändert: $a_k = f^((k))(x_0)\/k!$. Die Grösse $x - x_0$ ist der *Abstand vom bekannten Punkt*. Je kleiner er ist, desto besser die Näherung.]
+
 #intu[*Wo ist das Auto in einer Sekunde?* Kennst du nur den Ort, ist die beste Schätzung: am selben Ort ($P_0$). Kennst du auch die Geschwindigkeit $v$, schätzt du Ort $+ v t$ ($P_1$). Kennst du zusätzlich die Beschleunigung $a$, wird es Ort $+ v t + 1/2 a t^2$ ($P_2$), die Formel aus der Physik. Jede weitere Ableitung macht die Vorhersage genauer, und je weiter man in die Zukunft schaut, desto mehr Ableitungen braucht man. Genau das ist ein Taylorpolynom: eine Vorhersage aus dem, was man an einer einzigen Stelle über die Funktion weiss.]
 
 === Taylorpolynom
 
 #defn[Taylorpolynom vom Grad $n$ um $x_0$][
-  $ P_n (x) = sum_(k=0)^n (f^((k))(x_0))/k! (x - x_0)^k = f(x_0) + f'(x_0)(x - x_0) + (f''(x_0))/2! (x - x_0)^2 + dots + (f^((n))(x_0))/n! (x - x_0)^n $
+  $ P_n (x) &= sum_(k=0)^n (f^((k))(x_0))/k! (x - x_0)^k \
+    &= f(x_0) + f'(x_0)(x - x_0) + (f''(x_0))/2! (x - x_0)^2 + dots + (f^((n))(x_0))/n! (x - x_0)^n $
   $P_1$ ist die Tangente, $P_2$ die Schmiegparabel.
 ]
 
@@ -45,6 +76,25 @@ $ a_k = (f^((k))(0))/k!. $
   *Anwendung:* $sqrt(4.2) approx 2 + 0.05 - 0.000625 = 2.049375$. Der exakte Wert ist $2.049390 dots$
 ]
 
+==== Die Koeffizienten mit einer Tabelle finden
+
+Wenn man die allgemeine Formel für alle Koeffizienten sucht, rechnet man einige Ableitungen aus, ohne die Zahlen zusammenzufassen, und sucht das Muster.
+
+#bsp[$ln(1 + x)$ um $x_0 = 0$][
+  #table(columns: (auto, 1fr, auto, auto), stroke: none, inset: (x: 5pt, y: 6pt), align: (center, left, right, right),
+    [*$k$*], [*$f^((k))(x)$*], [*$f^((k))(0)$*], [*$a_k = f^((k))(0)\/k!$*],
+    table.hline(stroke: 0.4pt),
+    [$0$], [$ln(1 + x)$], [$0$], [$0$],
+    [$1$], [$(1 + x)^(-1)$], [$1$], [$1$],
+    [$2$], [$-1 dot (1 + x)^(-2)$], [$-1$], [$-1\/2$],
+    [$3$], [$+1 dot 2 dot (1 + x)^(-3)$], [$2$], [$1\/3$],
+    [$4$], [$-1 dot 2 dot 3 dot (1 + x)^(-4)$], [$-6$], [$-1\/4$],
+  )
+  *Muster:* Das Vorzeichen wechselt, also $(-1)^(k+1)$. Im Zähler steht $(k - 1)!$. Für $k >= 1$ gilt damit
+  $ f^((k))(0) = (-1)^(k+1) (k - 1)!, wide a_k = ((-1)^(k+1) (k - 1)!)/k! = (-1)^(k+1)/k. $
+  Gekürzt wurde mit $k! = k dot (k - 1)!$. Also $ln(1 + x) = x - x^2/2 + x^3/3 - x^4/4 + dots$
+]
+
 === Restglied: Wie gut ist die Näherung?
 
 #satz[Taylorformel mit Restglied nach Lagrange][Ist $f$ $(n+1)$-mal differenzierbar, so gilt $f(x) = P_n (x) + R_n (x)$ mit
@@ -59,11 +109,62 @@ für ein $xi$ zwischen $x_0$ und $x$.]
   (Wir haben $e^(0.1) < 3$ grob abgeschätzt.) Der wahre Fehler ist $1.10517 - 1.105 = 0.00017$.
 ]
 
+==== Was bedeutet $xi$, und wie schätzt man den Fehler ab?
+
+Die Zahl $xi$ (griechisch «xi») liegt irgendwo zwischen $x_0$ und $x$. *Man kennt sie nicht und muss sie auch nicht kennen.* Man fragt nur: Wie gross kann die Ableitung dort *höchstens* sein? Daraus folgt eine sichere obere Schranke für den Fehler.
+
+#rezept[Fehlerschranke mit dem Restglied][
+  + Die *nächste* Ableitung $f^((n+1))$ bestimmen (eine mehr, als im Polynom steckt).
+  + Eine Zahl $M$ finden mit $|f^((n+1))(xi)| <= M$ für *alle* $xi$ zwischen $x_0$ und $x$. Lieber grosszügig und einfach abschätzen als genau und kompliziert. Für $sin$ und $cos$ geht immer $M = 1$.
+  + Einsetzen: $display(|R_n (x)| <= M/(n + 1)! |x - x_0|^(n+1)).$
+]
+
+#bsp[$sin(0.5)$ mit Schranke][
+  $sin x approx x - x^3\/6$, also $sin(0.5) approx 0.5 - 0.020833 = 0.479167$.
+
+  Weil das $x^4$-Glied des Sinus null ist, ist dieses Polynom gleichzeitig $P_3$ und $P_4$. Man darf also das schärfere Restglied $R_4$ nehmen. Die fünfte Ableitung ist $cos$, also $M = 1$:
+  $ |R_4| <= 1/5! dot 0.5^5 = 0.03125/120 = 0.00026. $
+  Somit liegt $sin(0.5)$ sicher zwischen $0.47891$ und $0.47943$. Tatsächlich ist $sin(0.5) = 0.479426$.
+]
+
+#bsp[Wie viele Glieder braucht man?][
+  Gesucht ist $e = e^1$ mit einem Fehler unter $0.001$. Alle Ableitungen sind $e^x$, und für $0 < xi < 1$ gilt $e^xi < 3$. Also
+  $ |R_n (1)| <= 3/(n + 1)!. $
+  Jetzt probiert man $n$ durch:
+  $ n = 5: quad 3/720 = 0.0042 quad "(zu gross)", wide n = 6: quad 3/5040 = 0.0006 quad "(genügt)". $
+  $ P_6 (1) = 1 + 1 + 1/2 + 1/6 + 1/24 + 1/120 + 1/720 = 2.71806. $
+  Der wahre Wert ist $2.71828$.
+]
+
+#bsp[Bis zu welchem Winkel gilt $sin x approx x$?][
+  $x$ ist das Polynom $P_2$ (das $x^2$-Glied ist null). Mit $M = 1$:
+  $ |R_2| <= (|x|^3)/6 < 0.001 quad <=> quad |x|^3 < 0.006 quad <=> quad |x| < 0.18. $
+  Bis etwa $10 degree$ ist der Fehler also kleiner als $0.001$. Deshalb darf man beim Pendel für kleine Ausschläge $sin phi approx phi$ setzen.
+]
+
+#trick[Bei alternierenden Reihen geht es schneller][
+  Wechseln die Glieder das Vorzeichen und werden ihre Beträge immer kleiner (gegen $0$), so ist der Fehler höchstens so gross wie das *erste weggelassene Glied* (Leibniz-Kriterium). Man braucht dann weder $xi$ noch $M$. Bei $sin(0.5)$: erstes weggelassenes Glied $0.5^5\/120 = 0.00026$, dieselbe Schranke wie oben.
+]
+
 === Taylorreihe
 
 #defn[Taylorreihe][Das «Taylorpolynom vom Grad unendlich»:
 $ f(x) = sum_(k=0)^oo (f^((k))(x_0))/k! (x - x_0)^k. $
 Sie stellt $f$ dort dar, wo sie konvergiert und das Restglied gegen $0$ geht. Bei allen Funktionen in dieser Vorlesung ist das innerhalb des Konvergenzradius der Fall.]
+
+Ein *Taylorpolynom* hat endlich viele Glieder und ist eine Näherung. Die *Taylorreihe* hat unendlich viele, und dann stellen sich zwei Fragen nacheinander:
++ *Konvergiert die Reihe* bei diesem $x$ überhaupt? Das beantwortet der Konvergenzradius (Kapitel 11).
++ Wenn ja: *Ist ihr Wert wirklich $f(x)$?* Das ist der Fall genau dann, wenn $R_n (x) -> 0$ für $n -> oo$.
+
+#bsp[Warum $e^x$ wirklich gleich seiner Reihe ist][
+  Für ein festes $x$ liegt $xi$ zwischen $0$ und $x$, also $e^xi <= e^(|x|)$. Damit
+  $ |R_n (x)| <= e^(|x|) dot (|x|^(n+1))/(n + 1)! -> 0 quad "für" n -> oo, $
+  denn die Fakultät wächst schneller als jede Potenz (Kapitel 1). Also gilt $e^x = sum x^k\/k!$ für *jedes* $x in RR$.
+]
+
+#warum[Die zweite Frage ist nicht überflüssig][
+  Die Funktion $f(x) = e^(-1\/x^2)$ mit $f(0) = 0$ ist bei $0$ so unglaublich flach, dass *alle* Ableitungen dort null sind. Ihre Taylorreihe ist also $0 + 0 + 0 + dots$ und konvergiert überall, aber gegen die falsche Funktion: Für $x != 0$ ist $f(x) > 0$. In dieser Vorlesung kommen solche Fälle sonst nicht vor, aber es zeigt, dass «Reihe konvergiert» und «Reihe ist gleich $f$» zwei verschiedene Aussagen sind.
+]
 
 #formel[Die wichtigsten Taylorreihen (um $x_0 = 0$)][
   #table(columns: (1fr, auto), stroke: none, inset: (x: 4pt, y: 5pt),
@@ -79,6 +180,17 @@ Sie stellt $f$ dort dar, wo sie konvergiert und das Restglied gegen $0$ geht. Be
 ]
 
 #merke[*Symmetrie:* Bei einer ungeraden Funktion ($sin$, $tan$, $arctan$, $sinh$) fehlen alle geraden Potenzen, bei einer geraden Funktion ($cos$, $cosh$) alle ungeraden (Entwicklung um $0$). Das ist eine schnelle Kontrolle.]
+
+#bsp[Die Binomialreihe benutzen: $sqrt(1 + x)$][
+  Für beliebiges $alpha$ ist $binom(alpha, k)$ so definiert: oben $k$ Faktoren, die bei $alpha$ beginnen und je um $1$ kleiner werden, unten $k!$:
+  $ binom(alpha, k) = (alpha (alpha - 1) dots (alpha - k + 1))/k!, wide binom(alpha, 0) = 1. $
+  Für $sqrt(1 + x) = (1 + x)^(1\/2)$ ist $alpha = 1\/2$:
+  $ binom(1\/2, 1) &= 1/2 \
+    binom(1\/2, 2) &= (1\/2 dot (-1\/2))/2 = -1/8 \
+    binom(1\/2, 3) &= (1\/2 dot (-1\/2) dot (-3\/2))/6 = 1/16 $
+  $ sqrt(1 + x) = 1 + x/2 - x^2/8 + x^3/16 - dots $
+  Probe mit $x = 0.2$: $1 + 0.1 - 0.005 + 0.0005 = 1.0955$. Der wahre Wert ist $sqrt(1.2) = 1.09545$.
+]
 
 === Taylorreihen mit bekannten Reihen
 
@@ -112,6 +224,47 @@ Vorsicht: Die Problemstelle kann auch komplex sein. $1\/(1 + x^2)$ ist auf ganz 
   - $x^2 e^(-x) = x^2 (1 - x + x^2/2 - dots) = x^2 - x^3 + x^4/2 - dots$
   - $e^(-x^2) = 1 - x^2 + x^4/2! - x^6/3! + dots$ (in $e^u$ einfach $u = -x^2$ einsetzen).
   - $sin(x)\/x = 1 - x^2/3! + x^4/5! - dots$ (Reihe durch $x$ teilen). Daraus sofort $lim_(x -> 0) sin(x)\/x = 1$.
+]
+
+==== Der Werkzeugkasten: aus bekannten Reihen neue bauen
+
+Fast jede Prüfungsaufgabe löst man, ohne eine einzige hohe Ableitung zu bilden. Man nimmt eine Reihe aus der Tabelle und verändert sie. Innerhalb des Konvergenzbereichs ist alles Folgende erlaubt:
+
+#block(breakable: false)[
+#table(columns: (auto, 1fr), stroke: none, inset: (x: 6pt, y: 6.5pt), align: (left, left),
+  table.hline(stroke: 0.7pt),
+  [*Operation*], [*Beispiel*],
+  table.hline(stroke: 0.4pt),
+  [*Einsetzen* \ $x$ ersetzen], [$display(e^(3x) = sum (3x)^k/k! = 1 + 3x + 9/2 x^2 + dots)$],
+  [*Mit $x^m$ malnehmen*], [$display(x^2 cos x = x^2 - x^4/2 + x^6/24 - dots)$],
+  [*Addieren*], [$display((e^x + e^(-x))/2 = 1 + x^2/2 + x^4/24 + dots = cosh x)$: die ungeraden Glieder heben sich weg.],
+  [*Ableiten* \ Glied für Glied], [$display(dif/(dif x) (x - x^3/6 + x^5/120) = 1 - x^2/2 + x^4/24)$: aus $sin$ wird $cos$.],
+  [*Integrieren* \ Glied für Glied], [siehe unten. *Konstante nicht vergessen:* beide Seiten bei $x = 0$ vergleichen.],
+  table.hline(stroke: 0.7pt),
+)
+]
+
+#bsp[$arctan x$ durch Integrieren][
+  Die Reihe von $arctan$ direkt zu bestimmen wäre mühsam. Seine *Ableitung* ist aber einfach, und sie ist eine geometrische Reihe mit $q = -x^2$:
+  $ dif/(dif x) arctan x = 1/(1 + x^2) = 1 - x^2 + x^4 - x^6 + dots quad (|x| < 1). $
+  Gliedweise integrieren:
+  $ arctan x = C + x - x^3/3 + x^5/5 - x^7/7 + dots $
+  Bei $x = 0$ ist $arctan 0 = 0$, also $C = 0$.
+]
+
+#bsp[Ein Integral, das anders nicht geht][
+  Gesucht ist $integral_0^1 (sin x)\/x dif x$. Der Integrand hat keine elementare Stammfunktion. Mit der Reihe wird der Integrand zum Polynom:
+  $ integral_0^1 (sin x)/x dif x &= integral_0^1 (1 - x^2/6 + x^4/120 - x^6/5040 + dots) dif x \
+    &= 1 - 1/18 + 1/600 - 1/35280 + dots $
+  Die Reihe alterniert. Nach drei Gliedern ($0.94611$) ist der Fehler höchstens $1\/35280 = 0.00003$.
+]
+
+#trick[Hohe Ableitungen aus der Reihe ablesen][
+  Der Koeffizient vor $(x - x_0)^k$ ist $a_k = f^((k))(x_0)\/k!$. Umgestellt:
+  $ f^((k))(x_0) = k! dot a_k. $
+  *Beispiel:* Gesucht ist $f^((10))(0)$ für $f(x) = e^(-x^2)$. Aus $e^(-x^2) = sum (-x^2)^m\/m!$ gehört $x^(10)$ zu $m = 5$, also $a_(10) = -1\/5!$. Damit
+  $ f^((10))(0) = -(10!)/(5!) = -30240. $
+  Kommt eine Potenz in der Reihe nicht vor, ist die entsprechende Ableitung $0$ (hier alle ungeraden).
 ]
 
 === Koeffizientenvergleich
@@ -149,7 +302,36 @@ Vorsicht: Die Problemstelle kann auch komplex sein. $1\/(1 + x^2)$ ist auf ganz 
   Mit l'Hôpital bräuchte man für den zweiten Grenzwert viermal Ableiten.
 ]
 
+#bsp[Ausführlich: welche Glieder überleben?][
+  $ lim_(x -> 0) (e^(x^2) - 1 - x sin x)/x^4 $
+  Der Nenner hat Grad $4$, also braucht jeder Teil des Zählers alle Glieder bis $x^4$:
+  $ e^(x^2) &= 1 + x^2 + x^4/2 + dots \
+    x sin x &= x (x - x^3/6 + dots) = x^2 - x^4/6 + dots $
+  Einsetzen und nach Potenzen ordnen:
+  $ e^(x^2) - 1 - x sin x &= (1 - 1) + (x^2 - x^2) + (x^4/2 + x^4/6) + dots \
+    &= 2/3 x^4 + dots $
+  Nach dem Kürzen mit $x^4$ bleibt der Grenzwert $2\/3$. Alle weiteren Glieder enthalten noch ein $x$ und gehen gegen $0$.
+]
+
 #rezept[Wie viele Glieder braucht man?][So viele, bis nach dem Kürzen ein Glied übrig bleibt, das nicht verschwindet. Steht im Nenner $x^4$, muss man im Zähler alle Reihen mindestens bis $x^4$ mitnehmen.]
+
+=== Überblick: Welche Aufgabe, welcher Weg?
+
+#block(breakable: false)[
+#table(columns: (1fr, 1.25fr), stroke: none, inset: (x: 6pt, y: 6pt), align: (left, left),
+  table.hline(stroke: 0.7pt),
+  [*Gefragt ist*], [*Weg*],
+  table.hline(stroke: 0.4pt),
+  [Taylorpolynom kleinen Grades, einfache Funktion], [ableiten, bei $x_0$ einsetzen, durch $k!$ teilen],
+  [Produkt, Verkettung, Bruch], [bekannte Reihen einsetzen und ausmultiplizieren],
+  [ganze Reihe mit allgemeinem Glied], [auf $1\/(1 - q)$, $ln(1 + z)$, $e^u$, $sin u$ umformen; sonst Muster aus der Tabelle],
+  [Entwicklungspunkt $x_0 != 0$], [$u = x - x_0$ setzen, also $x = x_0 + u$, und um $u = 0$ entwickeln],
+  [Fehler einer Näherung], [Restglied abschätzen; bei alternierender Reihe das erste weggelassene Glied],
+  [$f^((k))(x_0)$ für grosses $k$], [Reihe bilden, $k! dot a_k$ ablesen],
+  [Grenzwert $0\/0$ oder Integral ohne Stammfunktion], [Reihe einsetzen, kürzen bzw. gliedweise integrieren],
+  table.hline(stroke: 0.7pt),
+)
+]
 
 == Wo man das im Alltag und im Beruf braucht
 
@@ -184,6 +366,21 @@ Vorsicht: Die Problemstelle kann auch komplex sein. $1\/(1 + x^2)$ ist auf ganz 
   $e^x - 1 = x + x^2/2 + x^3/6 + dots$ und $ln(1 + x) = x - x^2/2 + x^3/3 - dots$. Also
   $ e^x - 1 - ln(1+x) - x^2 = (x - x) + (x^2/2 + x^2/2 - x^2) + (x^3/6 - x^3/3) + dots = -x^3/6 + dots $
   Der Grenzwert ist $-1\/6$.
+]
+
+#aufg[Fehlerschranke][
+  Berechne $cos(0.3)$ mit $P_2$ um $0$ und gib eine möglichst gute Fehlerschranke an.
+][
+  $P_2 (0.3) = 1 - 0.09\/2 = 0.955$. Weil das $x^3$-Glied des Kosinus null ist, gilt $P_2 = P_3$, und man darf $R_3$ verwenden. Die vierte Ableitung ist $cos$, also $M = 1$:
+  $ |R_3| <= (0.3^4)/4! = 0.0081/24 = 0.00034. $
+  Also $cos(0.3) = 0.955 plus.minus 0.00034$. (Wahr: $0.955336$.)
+]
+
+#aufg[Hohe Ableitung][
+  Bestimme $f^((5))(0)$ für $f(x) = x^3 e^(2x)$.
+][
+  $ x^3 e^(2x) = x^3 (1 + 2x + (2x)^2/2 + dots) = x^3 + 2 x^4 + 2 x^5 + dots $
+  Also $a_5 = 2$ und $f^((5))(0) = 5! dot 2 = 240$.
 ]
 
 #aufg[Integral mit Reihe][

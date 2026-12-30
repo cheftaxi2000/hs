@@ -76,6 +76,20 @@ Existiert der Grenzwert, heisst das Integral *konvergent*, sonst *divergent*. An
   - $integral_1^oo 1/(x^2 + x) dif x$: $1\/(x^2 + x) <= 1\/x^2$, konvergent. (Mit Partialbrüchen findet man den Wert $ln 2$.)
 ]
 
+#rezept[Konvergenz prüfen, ohne eine Stammfunktion zu haben][
+  + *Kritische Stelle suchen:* $oo$ oder ein Pol. Nur dort kann etwas schiefgehen.
+  + *Verhalten an dieser Stelle schätzen:* Welcher Term dominiert? Für $x -> oo$ die höchste Potenz, für $x -> 0$ die *kleinste*.
+  + Mit $1\/x^p$ vergleichen und die Vermutung mit einer Ungleichung beweisen.
+]
+
+#bsp[Dasselbe $f$, zwei kritische Stellen: $f(x) = 1/(sqrt(x) + x^2)$][
+  *Bei $0$:* Dort dominiert $sqrt(x)$, denn $x^2$ ist viel kleiner. Es ist $f(x) <= 1\/sqrt(x)$, und $integral_0^1 x^(-1\/2) dif x = 2$ ist endlich ($p = 1\/2 < 1$).
+
+  *Bei $oo$:* Dort dominiert $x^2$. Es ist $f(x) <= 1\/x^2$, und $integral_1^oo x^(-2) dif x = 1$ ist endlich ($p = 2 > 1$).
+
+  Beide Teile konvergieren, also konvergiert $integral_0^oo f(x) dif x$.
+]
+
 #alltag[
   - *Fluchtgeschwindigkeit.* Um eine Rakete der Masse $m$ aus dem Schwerefeld der Erde zu bringen, muss man gegen die Kraft $G M m\/r^2$ bis ins Unendliche Arbeit leisten. Das Integral $integral_R^oo G M m\/r^2 dif r = G M m\/R$ ist endlich (vom Typ $1\/x^2$). Setzt man diese Arbeit gleich der Bewegungsenergie $1/2 m v^2$, folgt $v = sqrt(2 G M\/R) approx 11.2$ km/s. Wer so schnell startet, kommt nie zurück.
   - *Gabriels Horn.* Dreht man $y = 1\/x$ für $x >= 1$ um die $x$-Achse, entsteht ein unendlich langes Horn mit dem endlichen Volumen $pi integral_1^oo 1\/x^2 dif x = pi$, aber unendlicher Oberfläche (sie ist grösser als $2 pi integral_1^oo 1\/x dif x$). Man könnte es also mit Farbe füllen, aber nicht anmalen.

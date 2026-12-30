@@ -29,6 +29,18 @@
 
 #text(size: 9pt, style: "italic")[Korrektur gegenüber der Vorlage: Dort sind «links-» und «rechtsgekrümmt» vertauscht. Probe: Der Einheitskreis $vr = (cos t, sin t)$ wird gegen den Uhrzeigersinn durchlaufen, also links herum, und die Formel ergibt $k = (sin^2 t + cos^2 t)\/1 = 1 > 0$.]
 
+#warum[Woher kommt die Formel?][
+  Krümmung heisst: *Richtungsänderung pro zurückgelegtem Weg*, $k = dif theta \/ dif s$. Dabei ist $theta$ der Winkel der Tangente zur $x$-Achse und $s$ die Bogenlänge. Beides leitet man zuerst nach der Zeit $t$ ab.
+
+  *Richtung:* $tan theta = dot(y)\/dot(x)$, also $theta = arctan(dot(y)\/dot(x))$ (bis auf ein Vielfaches von $pi$). Mit Ketten- und Quotientenregel:
+  $ dot(theta) = 1/(1 + (dot(y)\/dot(x))^2) dot (dot.double(y) dot(x) - dot(y) dot.double(x))/dot(x)^2 = (dot(x) dot.double(y) - dot.double(x) dot(y))/(dot(x)^2 + dot(y)^2). $
+  *Weg:* Die Geschwindigkeit ist $dot(s) = sqrt(dot(x)^2 + dot(y)^2)$.
+
+  *Quotient:*
+  $ k = dot(theta)/dot(s) = (dot(x) dot.double(y) - dot.double(x) dot(y))/(dot(x)^2 + dot(y)^2)^(3\/2). $
+  Das Teilen durch $dot(s)$ sorgt dafür, dass es egal ist, wie schnell man die Kurve durchfährt. Nur ihre Form zählt.
+]
+
 #merke[Für eine explizite Kurve $y = f(x)$ (also $x = t$, $dot(x) = 1$, $dot.double(x) = 0$) vereinfacht sich die Formel zu
 $ k(x) = (f''(x))/(1 + f'(x)^2)^(3\/2). $
 Das Vorzeichen von $k$ ist das von $f''$, passend zu «$f'' > 0$ heisst linksgekrümmt» aus der Kurvendiskussion.]

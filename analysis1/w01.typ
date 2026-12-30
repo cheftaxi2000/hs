@@ -82,6 +82,21 @@ Man schreibt $lim_(n -> oo) a_n = L$ oder $a_n -> L$. Eine Folge ohne Grenzwert 
   Gegeben sei $epsilon > 0$. Wir wollen $|1\/n - 0| = 1\/n < epsilon$. Das gilt genau dann, wenn $n > 1\/epsilon$. Wähle also $N$ als eine natürliche Zahl grösser als $1 \/ epsilon$. Für $epsilon = 0.001$ ist das $N = 1001$. Damit ist $1\/n -> 0$ bewiesen.
 ]
 
+#rezept[Konvergenz mit $epsilon$ beweisen][
+  + Den Grenzwert $L$ vermuten.
+  + $|a_n - L|$ hinschreiben und so weit wie möglich vereinfachen.
+  + Die Ungleichung $|a_n - L| < epsilon$ *nach $n$ auflösen*.
+  + Antworten: «Wähle $N$ grösser als diese Schranke.»
+]
+
+#bsp[$a_n = (3n + 1)/(n + 2) -> 3$][
+  $ |a_n - 3| &= lr(| (3n + 1 - 3 (n + 2))/(n + 2) |) && quad | "Hauptnenner" \
+    &= lr(| (-5)/(n + 2) |) = 5/(n + 2) $
+  Jetzt nach $n$ auflösen:
+  $ 5/(n + 2) < epsilon quad <=> quad n + 2 > 5/epsilon quad <=> quad n > 5/epsilon - 2. $
+  Zum Beispiel für $epsilon = 0.01$: $n > 498$, also $N = 499$. Weil man so zu *jedem* $epsilon$ ein $N$ findet, ist $a_n -> 3$ bewiesen.
+]
+
 Wenn die Glieder über jede Schranke wachsen ($forall M space exists N space forall n >= N: a_n > M$), schreibt man $lim a_n = oo$ und sagt, die Folge *divergiert bestimmt* gegen $oo$. Das ist trotzdem Divergenz: $oo$ ist keine Zahl.
 
 ==== Wie hängen Konvergenz, Beschränktheit und Monotonie zusammen?
@@ -151,6 +166,28 @@ kann alles herauskommen. Beispiel: $n - n = 0 -> 0$, aber $n^2 - n -> oo$, obwoh
   )
   Die letzte Zeile ist eine Rangliste des Wachstums: $ln n << n^k << q^n << n! << n^n$.
 ]
+
+=== Rekursiv definierte Folgen
+
+Bei $a_(n+1) = g(a_n)$ kann man nicht einfach «$n -> oo$ einsetzen». Man geht in zwei Schritten vor, und *die Reihenfolge ist wichtig*.
+
+#rezept[Grenzwert einer rekursiven Folge][
+  + *Zuerst Konvergenz zeigen:* beschränkt (mit vollständiger Induktion) und monoton. Dann existiert der Grenzwert $a$.
+  + *Dann $a$ berechnen:* Mit $a_n -> a$ geht auch $a_(n+1) -> a$. Also in der Rekursion beide durch $a$ ersetzen und $a = g(a)$ lösen.
+  + Unmögliche Lösungen ausschliessen (zum Beispiel negative Werte bei lauter positiven Gliedern).
+]
+
+#bsp[$a_1 = 1$, $a_(n+1) = sqrt(2 + a_n)$][
+  Die ersten Glieder $1$, $1.732$, $1.932$, $1.983$, $1.996$ lassen den Grenzwert $2$ vermuten.
+
+  *Beschränkt ($a_n < 2$), mit Induktion:* $a_1 = 1 < 2$. Gilt $a_n < 2$, so ist $a_(n+1) = sqrt(2 + a_n) < sqrt(4) = 2$.
+
+  *Monoton wachsend:* Alle Glieder sind positiv, also darf man die Quadrate vergleichen:
+  $ a_(n+1)^2 - a_n^2 = 2 + a_n - a_n^2 = (2 - a_n)(1 + a_n) > 0. $
+  *Grenzwert:* Wachsend und beschränkt, also konvergent. Aus $a = sqrt(2 + a)$ folgt $a^2 - a - 2 = 0$ mit den Lösungen $2$ und $-1$. Weil alle Glieder positiv sind, ist $a = 2$.
+]
+
+#fehler[Schritt 2 ohne Schritt 1 kann völlig falsch sein. Für $a_(n+1) = 2 a_n$ mit $a_1 = 1$ liefert $a = 2a$ den «Grenzwert» $0$, aber die Folge $1, 2, 4, 8, dots$ divergiert.]
 
 === Arithmetische Folgen und Reihen
 
