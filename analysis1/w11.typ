@@ -268,6 +268,58 @@ Der Fehler beim Abbrechen nach dem $n$-ten Glied ist höchstens so gross wie das
   - $display(sum (k + 1)/(k^3 + 2))$: verhält sich wie $k\/k^3 = 1\/k^2$; genauer $(k+1)\/(k^3+2) <= 2k\/k^3 = 2\/k^2$. Konvergent.
 ]
 
+=== Die Kriterien richtig anwenden
+
+Die Sätze sind kurz, die Schwierigkeit liegt im Rechnen. Zwei Techniken braucht man immer wieder.
+
+*1. Beim Quotientenkriterium Fakultäten und Potenzen abbauen:*
+$ (k + 1)! = (k + 1) dot k!, wide 2^(k+1) = 2 dot 2^k, wide (1 + 1/k)^k -> e. $
+
+#bsp[Quotientenkriterium mit Fakultäten][
+  Konvergiert $display(sum_(k=1)^oo k!/k^k)$?
+
+  $ a_(k+1)/a_k &= ((k + 1)!)/(k + 1)^(k+1) dot k^k/k! && quad | "Kehrbruch malnehmen" \
+    &= ((k + 1) dot k!)/((k + 1)^k (k + 1)) dot k^k/k! && quad | "abbauen" \
+    &= k^k/(k + 1)^k && quad | "kürzen" \
+    &= 1/(1 + 1\/k)^k -> 1/e $
+  $1\/e approx 0.37 < 1$, also konvergent.
+]
+
+*2. Beim Vergleichskriterium eine passende Reihe bauen.* Zuerst *raten*: Nur die höchsten Potenzen ansehen. Dann die Vermutung mit einer Ungleichung *beweisen*:
+
+#table(columns: (1fr, 1fr, 1fr), stroke: none, inset: (x: 5pt, y: 6pt), align: (left, left, left),
+  table.hline(stroke: 0.7pt),
+  [*Vermutung*], [*zu zeigen*], [*Bruch ... machen*],
+  table.hline(stroke: 0.4pt),
+  [konvergent], [$a_k <= b_k$], [*grösser:* Zähler vergrössern, Nenner verkleinern],
+  [divergent], [$a_k >= b_k$], [*kleiner:* Zähler verkleinern, Nenner vergrössern],
+  table.hline(stroke: 0.7pt),
+)
+
+#bsp[Konvergenz mit Majorante][
+  Konvergiert $display(sum_(k=1)^oo (3k + 2)/(k^3 - k + 5))$?
+
+  *Vermutung:* $k\/k^3 = 1\/k^2$, also konvergent.
+
+  *Zähler vergrössern:* $3k + 2 <= 3k + 2k = 5k$.
+
+  *Nenner verkleinern:* $k^3 - k + 5 >= k^3\/2$, denn $k^3\/2 - k + 5 > 0$ für alle $k >= 1$.
+
+  Zusammen $a_k <= (5k)/(k^3\/2) = 10/k^2$. Weil $sum 10\/k^2$ konvergiert, konvergiert auch unsere Reihe.
+]
+
+#bsp[Divergenz mit Minorante][
+  Konvergiert $display(sum_(k=2)^oo (k - 1)/(k^2 + 3))$?
+
+  *Vermutung:* $k\/k^2 = 1\/k$, also divergent.
+
+  *Zähler verkleinern:* $k - 1 >= k\/2$ für $k >= 2$.
+
+  *Nenner vergrössern:* $k^2 + 3 <= 4 k^2$.
+
+  Zusammen $a_k >= (k\/2)/(4 k^2) = 1/(8k)$. Weil $sum 1\/(8k)$ divergiert, divergiert auch unsere Reihe.
+]
+
 == Potenzreihen
 
 #defn[Potenzreihe][
@@ -323,6 +375,29 @@ Der Fehler beim Abbrechen nach dem $n$-ten Glied ist höchstens so gross wie das
 ]
 
 #fehler[Bei Reihen, in denen nur jede zweite Potenz vorkommt (z. B. $sum x^(2k) \/ 4^k$), ist $a_(k+1)$ in der Formel nicht der nächste vorhandene Koeffizient. Am sichersten wendet man dann das Quotientenkriterium direkt auf die ganzen Glieder an: $|x^(2k+2)\/4^(k+1) dot 4^k\/x^(2k)| = |x|^2\/4 < 1 <=> |x| < 2$.]
+
+#rezept[Konvergenzbereich vollständig bestimmen][
+  + Die Reihe in die Form $sum a_k (x - x_0)^k$ bringen und $x_0$ ablesen.
+  + Konvergenzradius $rho$ berechnen.
+  + Offenes Intervall $(x_0 - rho, x_0 + rho)$ notieren.
+  + *Beide Randpunkte einzeln* in die ursprüngliche Reihe einsetzen. Es entsteht eine Zahlenreihe, die man mit den Kriterien oben prüft.
+  + Konvergente Randpunkte mit eckiger Klammer dazunehmen.
+]
+
+#bsp[Mit einem Faktor vor dem $x$][
+  Gesucht ist der Konvergenzbereich von $display(sum_(k=1)^oo (2x - 3)^k/(k dot 5^k))$.
+
+  *Schritt 1.* Vor dem $x$ darf keine Zahl stehen, also $2$ ausklammern: $2x - 3 = 2 (x - 3\/2)$. Damit
+  $ sum_(k=1)^oo 2^k/(k dot 5^k) (x - 3/2)^k, wide x_0 = 3/2, wide a_k = 2^k/(k dot 5^k). $
+  *Schritt 2.*
+  $ |a_k/a_(k+1)| = 2^k/(k 5^k) dot ((k + 1) 5^(k+1))/2^(k+1) = 5/2 dot (k + 1)/k -> 5/2. $
+  *Schritt 3.* $3/2 - 5/2 = -1$ und $3/2 + 5/2 = 4$, also sicher konvergent in $(-1, 4)$.
+
+  *Schritt 4.*
+  - $x = 4$: $2x - 3 = 5$, die Reihe wird $sum 5^k\/(k 5^k) = sum 1\/k$. Divergent.
+  - $x = -1$: $2x - 3 = -5$, die Reihe wird $sum (-1)^k\/k$. Konvergent nach Leibniz.
+  *Ergebnis:* Konvergenzbereich $[-1, 4)$.
+]
 
 #satz[Rechnen mit Potenzreihen][Innerhalb des Konvergenzradius darf man Potenzreihen gliedweise ableiten und integrieren. Der Konvergenzradius bleibt dabei gleich:
 $ dif/(dif x) sum a_k x^k = sum k a_k x^(k-1), wide integral_0^x sum a_k t^k dif t = sum a_k/(k+1) x^(k+1). $]

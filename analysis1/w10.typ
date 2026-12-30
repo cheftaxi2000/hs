@@ -8,6 +8,25 @@
 
 #idee[Ableiten ist Handwerk: Mit den Regeln bekommt man jede Ableitung. Integrieren ist eher Detektivarbeit: Man muss erkennen, aus welcher Regel ein Integrand «entstanden» ist. Die partielle Integration ist die Produktregel rückwärts, die Substitution die Kettenregel rückwärts, und für Brüche gibt es die Partialbruchzerlegung.]
 
+=== Welche Methode? Der Entscheidungsweg
+
+Beim Ableiten sagt die Form der Funktion, welche Regel gilt. Beim Integrieren muss man *ausprobieren*, und zwar in einer sinnvollen Reihenfolge:
+
+#table(columns: (auto, 1fr, 1fr), stroke: none, inset: (x: 5pt, y: 6pt), align: (left, left, left),
+  table.hline(stroke: 0.7pt),
+  [], [*Frage*], [*Dann*],
+  table.hline(stroke: 0.4pt),
+  [1], [Steht es direkt in der Tabelle, eventuell nach Umformen (Bruch aufteilen, Potenz schreiben)?], [direkt integrieren],
+  [2], [Ist irgendwo eine innere Funktion, deren Ableitung daneben steht? $x e^(x^2)$, $(ln x)\/x$], [Substitution],
+  [3], [Ein Bruch aus zwei Polynomen?], [Partialbruchzerlegung],
+  [4], [Nur Potenzen von $sin$ und $cos$?], [Umformen (weiter unten)],
+  [5], [Ein Produkt zweier verschiedener Sorten? $x e^x$, $x^2 cos x$, $ln x$], [partielle Integration],
+  [6], [Eine Wurzel wie $sqrt(1 - x^2)$?], [trigonometrische Substitution],
+  table.hline(stroke: 0.7pt),
+)
+
+#merke[*Immer prüfen:* Die Ableitung des Ergebnisses muss wieder den Integranden ergeben. Damit findet man in der Prüfung fast jeden Fehler selbst.]
+
 === Partielle Integration
 
 #satz[Partielle Integration][
@@ -55,6 +74,10 @@
 
 #intu[Die Kettenregel rückwärts. Man sucht im Integranden eine «innere Funktion» $g(x)$, deren Ableitung $g'(x)$ als Faktor danebensteht. Dann ersetzt man $g(x)$ durch eine neue Variable $u$, und $g'(x) dif x$ wird zu $dif u$.]
 
+#warum[Weshalb man $dif x$ mit ersetzen muss][
+  $dif x$ ist die Breite der schmalen Streifen, die das Integral aufsummiert. Mit $u = g(x)$ wird die Achse gedehnt oder gestaucht: Ein Stück der Breite $dif x$ wird zu einem Stück der Breite $dif u = g'(x) dif x$. Wer nur $g(x)$ durch $u$ ersetzt und $dif x$ stehen lässt, rechnet mit Streifen der falschen Breite.
+]
+
 #rezept[Substitution][
   + Substitution wählen: $u = g(x)$, meist die innere Funktion, ein Exponent oder ein Wurzelinhalt.
   + Ableiten: $(dif u)\/(dif x) = g'(x)$, nach $dif x$ auflösen: $dif x = (dif u)\/g'(x)$.
@@ -78,6 +101,15 @@
   (Die Vorlage geht hier den Umweg über $x = sqrt(u - 1)$. Das ist nicht falsch, aber unnötig: Es genügt, $x dif x$ als Ganzes zu ersetzen.)
 ]
 
+#bsp[Unbestimmtes Integral: am Schluss zurücksubstituieren][
+  Gesucht ist $integral x\/sqrt(x^2 + 9) dif x$. Unter der Wurzel steht eine innere Funktion, ihre Ableitung $2x$ ist bis auf den Faktor $2$ vorhanden.
+  $ u &= x^2 + 9, wide dif u = 2 x dif x, wide x dif x = 1/2 dif u \
+    integral x/sqrt(x^2 + 9) dif x &= 1/2 integral u^(-1\/2) dif u \
+    &= 1/2 dot 2 sqrt(u) + C \
+    &= sqrt(x^2 + 9) + C $
+  Ohne Grenzen muss man am Ende wieder $x$ schreiben. *Probe:* $(sqrt(x^2 + 9))' = (2x)/(2 sqrt(x^2 + 9)) = x\/sqrt(x^2 + 9)$.
+]
+
 #formel[Substitutionen, die man direkt sehen sollte][
   #table(columns: (1fr, 1fr), stroke: none, inset: (x: 4pt, y: 5pt),
     [*Linear:* $integral f(a x + b) dif x = 1/a F(a x + b) + C$], [z. B. $integral e^(3x - 1) dif x = 1/3 e^(3x - 1) + C$],
@@ -92,6 +124,50 @@
   $x = sin u$, $dif x = cos u dif u$, Grenzen $u = 0$ bis $u = pi\/2$:
   $ integral_0^(pi\/2) cos u dot cos u dif u = integral_0^(pi\/2) (1 + cos 2u)/2 dif u = [u/2 + (sin 2u)/4]_0^(pi\/2) = pi/4. $
   Kein Zufall: Das ist die Fläche eines Viertels des Einheitskreises.
+]
+
+=== Potenzen von Sinus und Kosinus
+
+#block(breakable: false)[
+Entscheidend ist, ob ein Exponent *ungerade* ist. Gebraucht werden nur drei Formeln:
+$ sin^2 x + cos^2 x = 1, wide sin^2 x = (1 - cos 2x)/2, wide cos^2 x = (1 + cos 2x)/2. $
+]
+
+#rezept[$integral sin^m x cos^n x dif x$][
+  - *Ein Exponent ungerade:* Von dieser Funktion *einen* Faktor abspalten (er wird zu $dif u$). Den geraden Rest mit $sin^2 + cos^2 = 1$ in die andere Funktion umschreiben. Dann $u$ substituieren.
+  - *Beide gerade:* Mit den Halbwinkelformeln die Potenz halbieren, so oft, bis nur noch erste Potenzen dastehen.
+]
+
+#bsp[Ungerader Exponent: $integral sin^3 x dif x$][
+  Einen Sinus abspalten, den Rest in Kosinus schreiben:
+  $ integral sin^3 x dif x &= integral (1 - cos^2 x) sin x dif x && quad | u = cos x, space dif u = -sin x dif x \
+    &= -integral (1 - u^2) dif u \
+    &= -u + u^3/3 + C \
+    &= -cos x + (cos^3 x)/3 + C $
+]
+
+#bsp[Gemischt: $integral sin^2 x cos^3 x dif x$][
+  Der Kosinus hat den ungeraden Exponenten. Also $u = sin x$, $dif u = cos x dif x$:
+  $ integral sin^2 x cos^3 x dif x &= integral sin^2 x (1 - sin^2 x) cos x dif x \
+    &= integral (u^2 - u^4) dif u \
+    &= (sin^3 x)/3 - (sin^5 x)/5 + C $
+]
+
+#bsp[Beide gerade: $integral sin^4 x dif x$][
+  Zuerst die Potenz halbieren:
+  $ sin^4 x = ((1 - cos 2x)/2)^2 = 1/4 (1 - 2 cos 2x + cos^2 2x). $
+  Das letzte Glied ist noch eine Potenz, also nochmals: $cos^2 2x = (1 + cos 4x)\/2$. Damit
+  $ sin^4 x &= 3/8 - 1/2 cos 2x + 1/8 cos 4x \
+    integral sin^4 x dif x &= (3x)/8 - (sin 2x)/4 + (sin 4x)/32 + C $
+]
+
+#warum[Die Reduktionsformel, für beliebig hohe Potenzen][
+  Man schreibt $sin^n x = sin^(n-1) x dot sin x$ und integriert partiell:
+  $ I_n &= -sin^(n-1) x cos x + (n - 1) integral sin^(n-2) x cos^2 x dif x \
+    &= -sin^(n-1) x cos x + (n - 1) (I_(n-2) - I_n). $
+  Wie beim Bumerang taucht $I_n$ rechts wieder auf. Auflösen:
+  $ I_n = -(sin^(n-1) x cos x)/n + (n - 1)/n I_(n-2). $
+  Für $n = 2$: $I_2 = -(sin x cos x)\/2 + x\/2$.
 ]
 
 === Integrale rationaler Funktionen
@@ -144,7 +220,32 @@
   $ integral (x - 4 - 2/(x - 2) + 6/(x + 2)) dif x = x^2/2 - 4x - 2 ln|x - 2| + 6 ln|x + 2| + C. $
 ]
 
-#bsp[Mit quadratischem Faktor: $integral 1/(x(x^2 + 1)) dif x$][
+#bsp[Doppelte Nullstelle, jeder Schritt][
+  Gesucht: $display(integral (x + 5)/((x - 1)^2 (x + 1)) dif x)$
+
+  Der Zählergrad ist kleiner als der Nennergrad, also keine Polynomdivision. Die doppelte Nullstelle $1$ bekommt *zwei* Brüche:
+  $ (x + 5)/((x - 1)^2 (x + 1)) = A/(x - 1) + B/(x - 1)^2 + C/(x + 1). $
+  Mit dem Hauptnenner $(x - 1)^2 (x + 1)$ multiplizieren:
+  $ x + 5 = A (x - 1)(x + 1) + B (x + 1) + C (x - 1)^2. $
+  - $x = 1$: $6 = 2B$, also $B = 3$.
+  - $x = -1$: $4 = 4C$, also $C = 1$.
+  - Für $A$ gibt es keine eigene Nullstelle. Koeffizient von $x^2$: $0 = A + C$, also $A = -1$.
+  Jeden Bruch einzeln integrieren:
+  $ integral dots dif x = -ln|x - 1| - 3/(x - 1) + ln|x + 1| + C. $
+]
+
+#bsp[Nenner ohne reelle Nullstellen][
+  Gesucht: $display(integral (2x + 5)/(x^2 + 4x + 13) dif x)$
+
+  $p^2 - 4q = 16 - 52 < 0$: Der Nenner lässt sich nicht zerlegen. Dann teilt man den *Zähler* in zwei Teile. Der erste ist die Ableitung des Nenners ($2x + 4$), der Rest ist eine Zahl:
+  $ (2x + 5)/(x^2 + 4x + 13) = underbrace((2x + 4)/(x^2 + 4x + 13), "gibt" ln) + underbrace(1/(x^2 + 4x + 13), "gibt" arctan). $
+  Für den zweiten Teil quadratisch ergänzen: $x^2 + 4x + 13 = (x + 2)^2 + 3^2$. Also
+  $ integral (2x + 5)/(x^2 + 4x + 13) dif x = ln(x^2 + 4x + 13) + 1/3 arctan((x + 2)/3) + C. $
+]
+
+#bsp[Mit quadratischem Faktor][
+  Gesucht: $display(integral 1/(x(x^2 + 1)) dif x)$
+
   Ansatz $display(1/(x(x^2+1)) = A/x + (B x + C)/(x^2 + 1))$, also $1 = A(x^2 + 1) + (B x + C) x$.
   - $x = 0$: $A = 1$.
   - Koeffizient von $x^2$: $0 = A + B$, also $B = -1$. Koeffizient von $x$: $0 = C$.
